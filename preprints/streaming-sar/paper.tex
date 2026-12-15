@@ -17,16 +17,16 @@
 \hypersetup{pdfauthor={Fossett Laboratory},pdftitle={Minimum Streaming State for Sampled Oscillatory Filters}}
 \maketitle
 \begin{abstract}
-We estimate the minimum number of complex coordinates a causal processor must retain to approximate a sampled oscillatory finite impulse response filter. The error criterion bounds the output sequence error for every input of unit energy. Under uniform separation of one phase gradient modulo sampling periods and a lower bound on the active spectral density, the leading state count equals the largest occupied phase-space volume over time cuts, in lattice units. Overlapping images contribute once to this volume. A continuous encoder and a linear forecast processor have the same leading cost. For lag proportional to $H$, the normalized remainder at fixed tolerance is $O(\sqrt{\log H/H})$. The limit law extends to tolerances of order $H^{-\kappa}$ for $0<\kappa<1/2$. A scalar chirp violates the law at the endpoint. A second example exhibits distinct limits along odd and even grids when both gradients alias. For a specified straight-track radar filter, numerical certificates place the state cost between 6039 and 9024 at 5\% relative induced error. In a separate GOTCHA spotlight experiment at FFT length 4096, geometry-based row selection reduced the number of accumulated pixels by one third and median paired CPU processing time by 13--23\% at nearly equal image error.
+We estimate the minimum number of complex coordinates a causal processor must retain to approximate a sampled oscillatory finite impulse response filter. The error criterion bounds the output sequence error for every input of unit energy. We assume a consistent lag extension, a terminal tap norm bound, uniform separation of one phase gradient modulo sampling periods and a positive lower bound on the active spectral density. Under these hypotheses the leading state count equals the largest occupied phase-space volume over time cuts, in lattice units. Overlapping images contribute once to this volume. A continuous encoder and a linear forecast processor have the same leading cost. For lag proportional to $H$, the normalized remainder at fixed positive tolerance below the density threshold is $O(\sqrt{\log H/H})$. The limit law extends to tolerances of order $H^{-\kappa}$ for $0<\kappa<1/2$. A scalar chirp violates the law for sufficiently small multiples of $H^{-1/2}$. A second example exhibits distinct limits along odd and even grids when both gradients alias. For a specified straight-track radar filter, conditional numerical certificates place the state cost between 6039 and 9024 at 5\% relative induced error. Conventional FFT interpolation gave smaller relative output errors on both recorded inputs. In a separate GOTCHA spotlight experiment at FFT length 4096, geometry-based row selection with thin factorization reduced the number of accumulated pixels by one third and median paired CPU processing time by 13--23\% at nearly equal image error.
 \end{abstract}
 \begin{IEEEkeywords}
 Causal approximation, Hankel operators, oscillatory filters, state dimension, synthetic aperture radar.
 \end{IEEEkeywords}
 \section{Introduction}
 \input{study/opening}
-Exact linear realization relates memory to ranks of past-to-future matrices \cite{dewilde}. Time-varying Hankel approximation controls the error across cuts \cite{veen}. Balanced truncation gives full-stream error estimates \cite{sandberg}. We use a direct forecast projection to make the accumulation of error explicit. For stationary filters, a sufficiently small polynomial tail also allows classical balanced truncation since the total rank grows only polynomially.
+Exact linear realization relates memory to ranks of past-to-future matrices \cite{dewilde}. Time-varying Hankel approximation controls the error across cuts \cite{veen}. Balanced truncation gives full-stream error estimates \cite{sandberg}. The continuous lower bound adapts the antipodal argument for Bernstein widths \cite{width}. We use a direct forecast projection to make the accumulation of error explicit. For stationary filters, a sufficiently small polynomial tail also allows classical balanced truncation since the total rank grows only polynomially.
 
-The geometrical question has precedents in channel dimension \cite{landau} and Fourier concentration \cite{marceca}. For a scalar quadratic phase, separate row and column modulations leave a Fourier kernel. The lag constraint still couples its two indices. Replacing this triangle by independent input and output intervals changes the leading count. Time-frequency localization \cite{cordero} and semiclassical sampling \cite{stefanov} explain how a smooth phase transports local frequencies and how sampling identifies frequencies. We use those ideas twice, for different operators. The lower estimate uses the original sharp lag boundary. The upper estimate moves a small part of that boundary within the error budget before counting at a much lower threshold. The endpoint example shows why that distinction matters.
+Singular value distribution results such as those for generalized locally Toeplitz sequences \cite{glt} describe limiting fractions at fixed continuity thresholds. Such convergence alone cannot control the count above a threshold tending to zero, as required for the forecast construction. The geometrical question has precedents in channel dimension \cite{landau} and Fourier concentration \cite{marceca}. For a scalar quadratic phase, separate row and column modulations leave a Fourier kernel. The lag constraint still couples its two indices. Replacing this triangle by independent input and output intervals changes the leading count. Time-frequency localization \cite{cordero} and semiclassical sampling \cite{stefanov} explain how a smooth phase transports local frequencies and how sampling identifies frequencies. We use those ideas twice, for different operators. The lower estimate uses the original sharp lag boundary. The upper estimate moves a small part of that boundary within the error budget before counting at a much lower threshold. The endpoint example shows why that distinction matters.
 
 Line-by-line radar focusing has also been studied with learned state-space surrogates \cite{stream}. Here the filter is prescribed. We ask what can be guaranteed uniformly over the input space, without a distribution of scenes.
 The distinction between the two error criteria is important for radar. A gain bound controls absolute error per unit input. A particular scene may give a weak output, in which case even a small absolute error matters. We report both an operator calculation and per-scene comparisons. The spotlight experiment illustrates the benefit and cost of retaining partial sums in fewer coordinates. Its terminal image schedule differs from the line-output schedule in the theorem.
@@ -55,7 +55,7 @@ Sum from rest to any horizon. Each input occurs in at most $M$ histories, so the
 \end{proof}
 
 \section{The geometric state law}
-Fix $d\ge1$. Input and output channels lie on origin-zero lattices of mesh $1/H$ in fixed rectangular boxes $B,V$ of dimension $d-1$. For $d=1$ there is one channel. The maximum lag is $N=TH+O(1)$ for fixed $T>0$. At a cut set $x=(i/H,v)$ and $y=(j/H,b)$ with $i,j\ge0$. The lag is $i+j+1$. Define
+Fix $d\ge1$. Input and output channels lie on origin-zero lattices of mesh $1/H$ in fixed rectangular boxes $B,V$ of dimension $d-1$. For $d=1$ there is one channel. The maximum lag is $N=TH+O(1)$ for fixed $T>0$. At a cut the output rows and input columns are indexed respectively by $x=(i/H,v)$ and $y=(j/H,b)$ with $i,j\ge0$. The lag is $i+j+1$. Define
 \[
  D=\{(x,y):x_1,y_1\ge0,\ x_1+y_1\le T,\ v\in V,\ b\in B\}.
 \]
@@ -69,7 +69,7 @@ Use frequencies in $\T^d=\mathbb R^d/(2\pi\Z)^d$. Define
 \[
  F=(x,\phi_x\bmod 2\pi),\qquad G=(y,-\phi_y\bmod 2\pi).
 \]
-Assume $G$ is injective with uniformly Lipschitz inverse on the neighborhood. At any cut we may instead impose this condition on $F$ and use the adjoint. In that case transpose the active domain, use phase $-\phi$ and conjugate amplitude with variables exchanged. In the definitions below this gives $c_t=\mu(G(D))$ and density at $(y,\theta)$ summed over $x$ with $G(x,y)=(y,\theta)$, with the same absolute determinant. With $\dd\mu=\dd x\dd\theta/(2\pi)^d$, set
+Assume $G$ is injective with uniformly Lipschitz inverse on the neighborhood. In particular, for points sharing $y$ we have $d_{\T}(\phi_y(x,y),\phi_y(x',y))\ge c_*|x-x'|$ with $c_*>0$ uniform and $d_{\T}$ Euclidean distance modulo periods. At any cut we may instead impose this condition on $F$ and use the adjoint. In that case transpose the active domain, use phase $-\phi$ and conjugate amplitude with variables exchanged. In the definitions below this gives $c_t=\mu(G(D))$ and density at $(y,\theta)$ summed over $x$ with $G(x,y)=(y,\theta)$, with the same absolute determinant. With $\dd\mu=\dd x\dd\theta/(2\pi)^d$, set
 \begin{align*}
  c_t&=\mu(F(D)),\qquad C_H=\sup_t c_t,\\
  g(x,\theta)&=(2\pi)^d
@@ -80,14 +80,14 @@ Assume $g\ge s^2$ almost everywhere on $F(D)$ for fixed $s>0$. Thus overlapping 
 
 Assume the filter extends consistently through lag $N+\eta H$ for fixed small $\eta>0$ with the same local formulas, and that every individual tap matrix within $\eta H$ of $N$ has norm at most $B_0/\sqrt H$, uniformly in time. For a stationary realization require a stationary extension.
 \begin{theorem}\label{main}
-For fixed $0\le\kappa<1/2$ and $0<b_0 H^{-\kappa}\le\tau_H\le\tau_0<s$,
+Under the hypotheses of this section, for fixed $0\le\kappa<1/2$ and $0<b_0 H^{-\kappa}\le\tau_H\le\tau_0<s$,
 \begin{align*}
  C_H-O(H^{-1/2})&\le m(\tau_H)/H^d\\
  &\le C_H+O(H^{\kappa-1/2}\sqrt{\log H}).
 \end{align*}
 The same bounds hold for linear processors and, under the stationary hypotheses, for stationary linear processors.
 \end{theorem}
-This is an absolute tolerance. A relative specification requires multiplying by the full filter gain and checking the resulting inequalities.
+The constants are uniform over cuts but can depend on the uniform geometric and derivative bounds, the extension width $\eta$, $B_0$, $b_0$, $\kappa$ and the gap $s-\tau_0$. This is an absolute tolerance. A relative specification requires multiplying by the full filter gain and checking the resulting inequalities.
 \input{spectral}
 \input{applications}
 \input{references}
