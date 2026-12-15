@@ -1,0 +1,110 @@
+\section{Examples and limits of the hypotheses}
+\subsection{A chirp at critical accuracy}
+Take taps $H^{-1/2}\exp(\ii\pi\alpha k^2/H)$ for $0\le k\le H$, $0<\alpha<1$. The phase at a cut is $\pi\alpha(x+y+1/H)^2$. Its mixed derivative is $2\pi\alpha$. Both gradients separate on a small neighborhood and the density is $1/\alpha$. The triangle has area $1/2$, so $m/H\to\alpha/2$ for fixed $0<\tau<1/\sqrt{\alpha}$. At zero error the antidiagonal gives rank $H$.
+
+\begin{proposition}
+At $\tau=b/\sqrt H$, $0<b<1/2$, the same family satisfies $\liminf m/H\ge1-\alpha$. Thus for $\alpha<2/3$ the state law fails at $\kappa=1/2$ and at all higher exponents.
+\end{proposition}
+\begin{proof}
+Reverse rows of $\sqrt H J_t$ and remove diagonal phases. The result is the lower triangular matrix with entries $e^{\ii\pi\alpha(n-j)^2/H}$ for $0\le j\le n<H$. Indeed the lag becomes $H-(n-j)$. Restrict to orthonormal Fourier columns $H^{-1/2}e^{\ii n\omega}$ at grid frequencies $2\pi l/H$ separated by fixed $\epsilon>0$ from $[0,2\pi\alpha]$ on the circle. The multiplier in row $n$ is $\sum_{k=0}^n a_k$ where
+\[
+ a_k=e^{\ii\pi\alpha k^2/H-\ii k\omega},\qquad
+ d_k=(1-e^{\ii\pi\alpha(2k+1)/H-\ii\omega})^{-1}.
+\]
+Uniformly for retained frequencies $d_k$ is bounded with first and second differences $O_\epsilon(H^{-1})$ and $O_\epsilon(H^{-2})$. Summing $a_k=d_k(a_k-a_{k+1})$ bounds all partial sums by a constant. A second summation by parts on $\sum_{k=1}^n(d_k-d_{k-1})a_k$ therefore yields
+\[
+ \sum_{k=0}^n a_k=d_0-d_n a_{n+1}+O_\epsilon(H^{-1}).
+\]
+The first term scales orthogonal columns by magnitudes at least $1/2$. After restoring the Fourier column, the second has entries
+\[
+ -H^{-1/2} e^{\ii\pi\alpha(n+1)^2/H} e^{-\ii\omega}d_n .
+\]
+Freeze $d_n$ at the first row in each block of $\lceil\sqrt H\rceil$ rows. Apart from the displayed separable factors the resulting rows repeat within blocks, giving rank $O(\sqrt H)$. Each entry changes by $O_\epsilon(H^{-1})$. The combined remainder thus has bounded squared Hilbert--Schmidt norm. Discard its singular directions above $(1/2-b)/2$ and intersect with the kernel of the frozen matrix. This loses $O_{\epsilon,b}(1)+O(\sqrt H)$ dimensions. On the remaining subspace the gain exceeds $b$. The initial column fraction tends to $1-\alpha-\epsilon/\pi$ for small $\epsilon$. Apply Lemma~\ref{finite} and send $\epsilon$ to zero.
+\end{proof}
+
+\subsection{A varying clock}
+For integer output and input times $o,p$ use taps
+\[
+ H^{-1/2}e^{\ii\pi H\alpha[f(o/H)-f(p/H)]^2},
+ \qquad 0\le o-p\le H,
+\]
+where $f(r)=r+\varepsilon\sin r$, $\varepsilon=1/4$ and $\alpha=1/2$. At cut $r=t/H$ the mixed derivative divided by $2\pi$ equals $\alpha f'(r+x+1/H)f'(r-y)$. It is positive and at most $25/32$. Thus the gradient spans are less than a period, and the density exceeds one. The limiting maximum volume occurs at $r=0$. Indeed after dropping the $O(1/H)$ shift, integrate $\alpha f'(r+x)f'(r-y)$ over the unit triangle. Symmetry cancels the sine terms and the coefficients of $\cos r$ and $\cos 2r$ are positive since $\cos x$ and $\cos(x-y)$ are positive there. The limit is
+\[
+ \alpha\int_0^1 (1+\varepsilon\cos x)
+ (1-x+\varepsilon\sin(1-x))\dd x\simeq0.3780724 .
+\]
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=\columnwidth,height=5.5cm,log basis x=2,
+xlabel={Maximum lag $H$ (samples)},ylabel={Cut count divided by $H$},
+xtick={32,128,512,2048},xticklabels={32,128,512,2048},
+ymin=0.19,ymax=1.02,legend style={at={(0.5,-0.34)},anchor=north,font=\footnotesize},legend columns=1,grid=major]
+\addplot[blue,mark=*] table[x=H,y expr=\thisrow{scalar}/\thisrow{H}] {study/counts.dat};
+\addlegendentry{Uniform clock, $\tau=0.05$}
+\addplot[orange!80!black,mark=square*] table[x=H,y expr=\thisrow{varying}/\thisrow{H}] {study/counts.dat};
+\addlegendentry{Varying clock, $\tau=0.05$}
+\addplot[black,mark=triangle*] table[x=H,y expr=\thisrow{endpoint}/\thisrow{H}] {study/counts.dat};
+\addlegendentry{Uniform clock, $\tau=0.25/\sqrt H$}
+\addplot[blue,dashed] coordinates {(32,0.25) (2048,0.25)};
+\addplot[orange!80!black,dashed] table[x=H,y=volume] {study/counts.dat};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Numerical lower counts at the cut following time zero for $\alpha=1/2$. Dashed lines show the fixed-tolerance predictions. The endpoint bound is one-sided.}
+\label{fig}
+\end{figure}
+We computed the singular values of each sharp cut in complex double precision and the integral by Gauss--Legendre quadrature at orders 64 and 128. At $H=2048$ the uniform and varying fixed-threshold counts were 660 and 921, respectively (Fig.~\ref{fig}). The uniform critical count was 1791. The smallest observed threshold distance across all runs exceeded $6\times10^{-6}$. These numerical counts do not certify roundoff or finite optimality.
+
+\subsection{Finite forecast processors}
+We compared two realizations of the uniform chirp at absolute budget $\tau=0.25$. The sharp design uses Lemma~\ref{finite} directly. For the smooth design let $w=0.15\sqrt H$ and $M=H+\lceil6w\rceil$. Put $a_k=\Phi((H+1/2-k)/w)$ for $1\le k\le M$. The instantaneous term is unchanged. Charge
+\[
+ D=H^{-1/2}\sum_{k=1}^M |a_k-1_{k\le H}|
+\]
+for smoothing, then retain singular values above $(\tau-D)/\sqrt M$. For the sharp design $M=H$ and $D=0$. With $m$ retained vectors, the analytic upper formula is $U=D+\sqrt M\,\sigma_{m+1}$, using zero for an empty tail.
+
+For arbitrary drives on samples $0,\ldots,H-1$, form the error matrix $E$ against the original filter through sample $2H-1$ and the map $Z$ to stored coordinates after that sample. The original future is zero. With no more inputs the forecast update loses at least the emitted energy at every step. The error gain for this class of drives therefore lies between $L_b=\|E\|$ and $U_b=\|[E^\top,Z^\top]^\top\|$. We formed the columns by translating a single impulse response and used the largest eigenvalues of the corresponding Gram matrices.
+\begin{table}[t]
+\caption{Forecast dimension and numerical sequence error estimates. The last column applies to arbitrary drive lengths in exact arithmetic.}
+\centering
+\begin{tabular}{rlrrrr}
+\hline
+$H$ & Boundary & $m$ & $L_b$ & $U_b$ & $U$\\
+\hline
+\input{study/forecast}
+\end{tabular}
+\end{table}
+At $H=512$, smoothing reduced the retained dimension from 447 to 185 under the same budget. The sharp design achieved smaller measured errors. The comparison uses one threshold rule for each boundary and does not optimize either processor at matched achieved error. These evaluations of the bounds use floating point arithmetic.
+
+\subsection{Two-sided aliasing}
+Tensor the $\alpha=1/2$ chirp taps with
+$D_{lq}=H^{-1/2}e^{4\pi\ii lq/H}$, $0\le l,q<H$. The new phase adds $4\pi vb$ and retains a nonsingular mixed Hessian, but both maps identify points half a spatial interval apart. With $g_0=\gcd(H,2)$, the geometric sum gives $(DD^*)_{ll'}=1_{H\mid 2(l-l')}$. There are $H/g_0$ nonzero singular values, all $\sqrt{g_0}$. Use this many independent scalar processors at tolerance $\tau/\sqrt{g_0}$ after unitary coordinate changes. Conversely the actual cut repeats the scaled scalar spectrum, so the lower count applies even to continuous nonlinear encoders. At fixed $0<\tau<\sqrt 2$,
+\[
+ m/H^2=1/(4g_0)+O(\sqrt{\log H/H}).
+\]
+The subsequential limits are $1/4$ and $1/8$.
+
+\subsection{Spherical focusing}
+Consider a normalized spherical propagation model with $T=2$, $V=[0,R]$, $B=[0,S]$, $\rho=\rho_0+\Delta v$, $z=x_1+y_1-1+1/H$, $h=(\rho^2+z^2)^{1/2}$ and $\phi=\nu h$, $\nu=\nu_0+\gamma b$. All parameters are positive. Use $A=1$ and lag $0$ through $2H$. The mixed determinant is $\gamma\Delta\nu\rho/h^2$. Hence a positive uniform density floor exists. The input gradient up to sign is $(\nu z/h,\gamma h)$. Sufficient strict separation conditions are
+\[
+ (\nu_0+\gamma S)/\rho_0<\pi,\qquad
+ \gamma R\Delta\sqrt{1+\rho_0^{-2}}<2\pi .
+\]
+The first component determines $z/\rho$ at fixed $b$. Along that ray the second spans less than a period. Compactness and invertibility extend separation to a small neighborhood. For individual taps the spatial mixed derivative $\gamma\Delta\rho/h$ stays positive. Partition a smooth extension into small spatial boxes with input gradient span below one period, apply the smooth product estimate in dimension one on each box and restrict to the channel intervals. The extra $H^{-1/2}$ normalization supplies the terminal tap bound.
+
+The predicted state fraction per $H^2$ is the integral over $(x_1,v)$ of the normalized torus area swept by $(\nu z/h,\Delta\nu\rho/h)$ as $(y_1,b)$ ranges over the allowed section, with the vanishing lag shift dropped. The shift perturbs volume by $O(1/H)$ by the face estimate. For example, if also $\Delta(\nu_0+\gamma S)<2\pi$, neither output frequency wraps in its chosen fundamental interval. At fixed $x$ the two components recover $\nu$ and $z/\rho$ by polar coordinates after dividing the second by $\Delta$. The volume then equals
+\begin{multline*}
+ \frac{\Delta[(\nu_0+\gamma S)^2-\nu_0^2]}{2(2\pi)^2}
+ \int_0^R\int_0^2
+ \frac{\ell\rho}{\rho^2+(\ell-1)^2}\dd\ell\dd v .
+\end{multline*}
+This follows by integrating the mixed determinant first in $b$ and then along the lag slices $x_1+y_1=\ell$. With wrapping, integrating the determinant counts multiplicity and can overestimate storage.
+
+\input{radar}
+\section{Discussion}
+The state estimate concerns information carried between samples. A dense implementation stores bases and multiplies matrices at each update. The theorem gives no bound on device throughput or energy. The examples also separate three distinct regimes. A fixed admissible error gives a geometric limit, a sufficiently small critical error can expose more singular directions, and exact realization can require the entire delay line.
+
+The experimental saving came from avoiding one third of the pixel updates and reconstructing the missing rows once. Recomputing the steering basis consumed most of the gain on Arm with a direct singular value decomposition. Reducing that setup cost mattered even at identical state dimension. For the line-output model the relative image errors on the recorded inputs favor conventional FFT processing. Neither experiment establishes a flight capability or a timing advantage on an embedded GPU.
+
+\section*{Acknowledgment}
+\subsection*{Tool and computational resource disclosure}
+OpenAI Codex generated text and mathematical arguments throughout the article, including the proof and radar sections, and wrote experimental code and the figure and table generation scripts. Separate model runs checked arguments. Lean checked the finite cut lower bound for continuous encoders, the projected recurrence under the forecast identities, and selected numerical implications. The continuous case uses the Borsuk--Ulam proof in \url{https://github.com/akopjan/HamSandwich} at revision 76202db. The asymptotic estimates and matrix enclosures remain outside Lean. CPU experiments ran locally and on Washington University's Compute2 cluster. Computational energy and monetary cost were not measured.

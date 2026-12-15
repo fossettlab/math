@@ -1,0 +1,12 @@
+name = "StreamingSAR"
+defaultTargets = ["StreamingSAR"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.31.0"
+
+[[lean_lib]]
+name = "StreamingSAR"
+srcDir = "streaming-sar"
+roots = ["Energy", "Windows", "Imaging", "FiniteBound", "Realization", "Coordinates", "SpectralCut", "CutBounds", "FiniteTheorem", "Antipodes", "Agreement"]

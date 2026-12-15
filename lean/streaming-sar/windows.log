@@ -1,0 +1,2 @@
+'shift_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'history_energy' depends on axioms: [propext, Classical.choice, Quot.sound]

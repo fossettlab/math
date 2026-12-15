@@ -1,0 +1,22 @@
+{
+  "data_3dsar_pass1_az001_HH.mat": {
+    "url": "https://raw.githubusercontent.com/dm6718/RITSAR/0e36d2ed50a92304c9b2c92ad1e1e46e042011e5/examples/data/AFRL/pass1/HH/data_3dsar_pass1_az001_HH.mat",
+    "sha256": "976b8299135af619147e013a4777437bc97cd74be3a570a8a1e7dc06c7c2b3b1",
+    "bytes": 403232
+  },
+  "data_3dsar_pass1_az002_HH.mat": {
+    "url": "https://raw.githubusercontent.com/dm6718/RITSAR/0e36d2ed50a92304c9b2c92ad1e1e46e042011e5/examples/data/AFRL/pass1/HH/data_3dsar_pass1_az002_HH.mat",
+    "sha256": "da9ca5a28761585c86769fb49582807a09ef6974a76f6ae17d979d2fa99e4edc",
+    "bytes": 403232
+  },
+  "data_3dsar_pass1_az003_HH.mat": {
+    "url": "https://raw.githubusercontent.com/dm6718/RITSAR/0e36d2ed50a92304c9b2c92ad1e1e46e042011e5/examples/data/AFRL/pass1/HH/data_3dsar_pass1_az003_HH.mat",
+    "sha256": "875aab9ba687d0e3b13921651aa76d6967581d00f55c7430cd091465816203bc",
+    "bytes": 406624
+  },
+  "data_3dsar_pass1_az004_HH.mat": {
+    "url": "https://raw.githubusercontent.com/dm6718/RITSAR/0e36d2ed50a92304c9b2c92ad1e1e46e042011e5/examples/data/AFRL/pass1/HH/data_3dsar_pass1_az004_HH.mat",
+    "sha256": "893683af22e5d6fc739d6155661e70737bbfc7bf22d6529db215e17dee13f2dd",
+    "bytes": 403232
+  }
+}

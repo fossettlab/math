@@ -1,0 +1,87 @@
+\section{Counting at a sharp lag boundary}
+We prove the lower half of Theorem~\ref{main}. Uniform derivative and inverse bounds give finitely many boxes of fixed minimum size on which $F$ is bi-Lipschitz. All constants below are uniform over cuts. An $r$-neighborhood of each image face has volume $O(r)$, by covering the original face with $O(r^{1-2d})$ balls. Local invertibility puts the boundary of a chart image in the image of the boundary. The same volume estimate on a spatial grid has error $O(1/H)$ by thickening each grid point to a cell.
+
+To make the uniformity precise, shrink the neighborhood once so its closure is compactly contained in the original one. On that closure the derivative of either phase map has least singular value bounded below by a common $a>0$, by the block form of the derivative and the hypothesis on $\phi_{xy}$. Take boxes small enough that the derivative varies by less than $a/2$ and the lifted frequency varies by less than $\pi$ in each coordinate. Subtracting the linearization at the box center in the segment integral for two points gives a lower Lipschitz constant $a/2$. The upper derivative bound gives the opposite inequality. A fixed covering with smaller nested boxes therefore supplies uniform support margins and a uniform multiplicity bound even when the phase varies with time.
+
+Extend matrices by zero on the lattice. Put $L=\sqrt H$ and use packets indexed by $z=(p/H,\theta)$,
+\[
+ \psi_z(k)=w_L(k-p)e^{\ii k\cdot\theta},\quad
+ \dd z=\dd\#(p)\dd\theta/(2\pi)^d,
+\]
+where $\#$ is counting measure. Here $w_L$ is a sampled smooth compact bump scaled by $L$ and normalized in $\ell^2$. Later we use a normalized Gaussian. For $Wf(z)=\langle\psi_z,f\rangle$ with the first argument conjugated, Fourier orthogonality and $\sum_p|w_L(k-p)|^2=1$ give $W^*W=I$. Hence $\int\|K\psi_z\|^2\dd z=\|K\|_{\HH}^2$ for Hilbert--Schmidt $K$.
+
+\subsection{Replacing the boundary}
+Choose a real smooth partition of unity $\chi_r$ near $D$ supported with margins inside inverse boxes $U_r$. Write $B_r$ for \eqref{entries} with amplitude $\chi_r A$ on the extended lattice without a sharp cutoff. Define
+\[
+ m_r=1_{F(D\cap U_r)},\quad P_r=W^*m_rW,\quad J'=\sum_r P_r B_r.
+\]
+The $P_r$ are positive contractions. We claim
+\begin{align}
+ \|J_t-J'\|_{\HH}^2&=O(H^d/L),\label{replace}\\
+ \int\|(P_r-m_r(z)I)\psi_z\|^2\dd z&=O(H^d/L).\label{mask}
+\end{align}
+First analyze each sharply restricted $B_r$ with $W$. Freeze its domain indicator at $(p/H,y)$ instead of $(k/H,y)$. Parseval in $\theta$ bounds the squared cost by $O(H^{-d})$ times the number of pairs within $O(1/L)$ of a face, including rounding. This is $O(H^d/L)$. For every fixed $j$ the smooth column satisfies
+\[
+ |(WB_r)(z,y)|\le C_j(L/H)^{d/2}
+ (1+L\,d_{\T}(\theta,\phi_x(p/H,y)))^{-j}.
+\]
+Here $d_{\T}$ denotes torus distance. After demodulation by the center gradient, scaled derivatives of the remaining bump are bounded since $L^2/H=1$. Taking $j$ lattice differences along a coordinate of largest frequency mismatch gives the estimate. The center lies in the same box whenever the packet meets the support, for large $H$.
+
+Replace the frozen indicator by $m_r(z)$. In a dyadic angular shell of radius $R/L$, starting with the ball $R=1$, disagreement requires a pair within $O(R/L)$ of a face by inverse Lipschitz continuity and the support margin. There are $O(H^{2d}R/L)$ such pairs, each with angular measure $O((R/L)^d)$. Squaring the column bound and summing over shells gives \eqref{replace} after applying $W^*$. For \eqref{mask} contract $W^*$ and integrate $|\langle\psi_z,\psi_{z'}\rangle|^2$ over differing masks. Spatial centers are within $O(1/L)$, and the overlap decays faster than any inverse power of $R$ by the same difference argument. Only $O(H^d R/L)$ center measure lies near the face. For each center there are $O(L^d)$ possible spatial neighbors with angular measure $O((R/L)^d)$ each. Summation gives \eqref{mask}.
+
+\subsection{The smooth product and the count}
+Let $g_{rl}$ denote the density formula with numerator $\chi_r\chi_l|A|^2$ and no domain indicator. With normalized angular measure, the kernel of $B_r B_l^*$ at $k,k+e$ is
+\[
+ \int_{\T^d}e^{-\ii e\cdot\theta}g_{rl}(k/H,\theta)
+ \frac{\dd\theta}{(2\pi)^d}+O_j(H^{-1}(1+|e|)^{-j}).
+\]
+To verify this, apply Poisson summation in $y$. The lattice density cancels $H^{-d}$. For $|e|\le cH$ with $c$ small, nonzero aliases have phase gradients bounded below in magnitude by a constant times the alias length in the phase scaled by $H$. Repeated integration by parts gives arbitrary inverse powers of both $H$ and alias length. More explicitly, with $X=k/H$ and $v=e/H$ the phase in alias $n$, before multiplication by $H$, is
+\[
+ \Psi_n(y)=\phi(X,y)-\phi(X+v,y)-2\pi n\cdot y.
+\]
+For $|v|$ small its gradient differs from $-2\pi n$ by $O(|v|)$. For $|v|$ bounded away from zero the inverse bound for $G$ yields $\|\nabla\Psi_n\|\ge c_1 |v|$ for every $n$ on the joint support, and the bound grows linearly in $|n|$ for large $|n|$. Applying the transpose of $\nabla\Psi_n\cdot\nabla/(\ii H|\nabla\Psi_n|^2)$ repeatedly to the compact amplitudes makes the nonstationary alias sum absolutely convergent with arbitrary decay. Choose more than $d+j+2$ integrations for a remainder of order $H^{-1}(1+|e|)^{-j}$.
+
+For the zero alias at small offsets the exponent is $-\ii e$ dotted with the average of $\phi_x$ along the row segment. Its derivative in $y$ remains invertible for sufficiently small $c$. On nested boxes with fixed support margins, the average differs from $\phi_x(X,\cdot)$ by $O_j(|e|/H)$ in $C^{j+2}$ by integration along the segment. Shrink the boxes so the derivatives stay close to one invertible matrix on each box. Change variables to the average and periodize. Differentiating the inverse maps shows that the pushed-forward density differs from $g_{rl}$ by $O_j(|e|/H)$ in every fixed $C^j$ norm. The compact support margins allow extension by zero. For $e\ne0$, integrate $j+1$ times along $e/|e|$ to bound the coefficient difference by $O_j(H^{-1}|e|^{-j})$. At zero it vanishes. For $|e|>cH$, separation of $G$ keeps the difference of input gradients uniformly away from every period on the joint support. The same integrations give rapid decay, as does the smooth diagonal density.
+
+Row and column sums now bound all product norms, hence each $\|B_r\|$. Acting on $\psi_z$, the product differs from $g_{rl}(z)\psi_z$ by $O(1/L)$ in norm. Translation by $e$ costs $O(|e|/L)$ in window norm and freezing the spatial argument costs $O((L+|e|)/H)$, summable against the Fourier coefficients. The integrated squared cost is $O(H^d/L^2)$ by bounded spatial support. Apply \eqref{mask} first on the right of each product, then use the smooth estimate and apply \eqref{mask} on the left. Because the partition sums to one on each active branch, $\sum_{r,l}m_rm_lg_{rl}=g$. Thus
+\[
+ \int\|(J'J'^*-g(z)I)\psi_z\|^2\dd z=O(H^d/L).
+\]
+Choose $\tau_0<\sigma<s$. Away from image faces the almost-everywhere density bound holds by continuity. Discarding grid cells meeting faces costs $O(H^{d-1})$. On the remaining image the projection onto eigenvalues at most $\sigma^2$ has integrated packet mass $O(H^d/L)$ by the gap $s^2-\sigma^2$. Specifically let $Q$ project onto eigenvalues of $J'J'^*$ above $\sigma^2$. On the good image,
+\[
+ (s^2-\sigma^2)^2\|(I-Q)\psi_z\|^2
+ \le\|(J'J'^*-g(z)I)\psi_z\|^2 .
+\]
+Integrating the complementary mass and using $\|\psi_z\|=1$ gives
+\[
+ \mathrm{rank}\,Q=\int\|Q\psi_z\|^2\dd z
+ \ge H^d c_t-O(H^d/L).
+\]
+The trace identity therefore gives at least $H^dc_t-O(H^d/L)$ singular values above $\sigma$. Intersect the corresponding right space with the right space of $J_t$ at or below $\tau_H$. Each orthonormal direction in the intersection contributes at least $(\sigma-\tau_0)^2$ to \eqref{replace}. Lemma~\ref{finite} proves the lower bound.
+
+\section{Approximation at a smaller threshold}
+Write $\Phi$ for the standard normal distribution function. Multiply the extended positive-lag taps by $\Phi((N-k)/w)$ at lag $k$, where $w=cH^{1/2-\kappa}$ and $c>0$ is small. Stop at $M=N+\lceil B_1\sqrt{H\log H}\rceil$. The absolute weight changes sum to $O(1+w)$ by integral comparison. Away from the terminal neighborhood the Gaussian tails beat any polynomial, including the tap norms from \eqref{entries}. Each lag acts by a shift and a time-dependent multiplication, so the induced error is at most $O(B_0(1+w)/\sqrt H)$ plus negligible terms. Choose $c$ to spend less than half the budget for large $H$.
+
+Let $K$ be a tapered cut and $\delta=H^{\kappa-1/2}\sqrt{\log H}$. For the left singular projection $P$ above $\lambda=H^{-2}$,
+\[
+ \mathrm{rank}\,P=\int\|P\psi_z\|^2\dd z
+ \le\int\min(1,\lambda^{-2}\|K^*\psi_z\|^2)\dd z .
+\]
+Use $w_L(k)$ proportional to $\exp(-|k|^2/(2L^2))$. The $K_0\delta$ neighborhood of $F(D)$ costs at most $H^d(c_t+O(\delta))$. Include all frequencies near physical row edges within $O(\sqrt{H\log H})$ lattice sites, including the extra lines. This costs $O(H^d\delta)$. Farther outside, summing squared Gaussian tails at each row before applying the polynomial norm bound makes the contribution arbitrarily small in inverse powers of $H$.
+
+For a remaining center $X=p/H$ and column $y$ with time index $j$, write
+\[
+ u=(k-p)/\sqrt H,\quad a=(N-p_1-j-1)/\sqrt H,\quad h=w/\sqrt H.
+\]
+Restrict to $|u|\le R\sqrt{\log H}$ with $R$ large to beat any prescribed inverse power. If $a<-A_1\sqrt{\log H}$ with $A_1$ sufficiently larger than $R$, the taper is negligible there. Otherwise the center pair is within $O(\sqrt{\log H/H})$ of $D$. Choose $B_1>A_1+R+2$ so the terminal truncation misses this window. The mismatch between $\phi_x(X,y)$ and $\theta$ is at least $K_0\delta/2$ modulo periods for $K_0$ large.
+
+After demodulation the sampled model terms, up to polynomial normalization and conjugation, have the form
+\[
+ p_0(u)e^{-|u|^2/2+\ii u^\top Q u/2}\Phi((a-u_1)/h).
+\]
+Here $Q$ is a bounded real symmetric Hessian and $p_0$ is a polynomial of fixed degree with bounded coefficients. Indeed an order-$m$ phase expansion after multiplication by $H$ has remainder $O(H^{(1-m)/2}|u|^{m+1})$. Terms above quadratic start at $O(H^{-1/2}(\log H)^{3/2})$ on the window. Expanding their exponential and the amplitude to sufficiently high fixed orders gives any required inverse power even after absolute summation. Extend each model sum to the lattice by Gaussian tails.
+
+For real $t,b$, integration along a horizontal ray gives $|\Phi(t+\ii b)|\le e^{b^2/2}$. For the Fourier transform at $\xi$ translate by $-\ii\rho h^2\xi$. The Fourier factor contributes $e^{-\rho h^2|\xi|^2}$. Reserving an integrable Gaussian on the real axis costs at most $e^{C\rho^2 h^4|\xi|^2}$ for the quadratic factors, and the distribution function costs at most $e^{\rho^2h^2|\xi|^2/2}$. Gaussian decay justifies each contour translation. Taking $\rho$ small and absorbing the polynomial gives $C'e^{-c'h^2|\xi|^2}$ uniformly in $a$. Poisson summation samples this estimate at
+$\sqrt H(\theta-\phi_x+2\pi l)$, $l\in\Z^d$. Since $h^2H\delta^2=c^2\log H$, increasing $K_0$ beats every required polynomial. The other aliases are summable since $Hh^2$ grows polynomially.
+
+For clarity, choose the target column inner product bound $H^{-P}$ with $P>2d+10$. Choose expansion orders first to cover $P$ and the fixed powers of $H$ from sampling and normalization. Next take $R$ large enough for all Gaussian tails, then $A_1,B_1$ for the truncation, and finally $K_0$ for frequency separation. All constants can depend on the fixed tolerance parameters. The bound on the trace from the remaining centers is at most $O(H^{2d+4-2P})$, including $\lambda^{-2}$. Here we counted $O(H^d)$ columns and $O(H^d)$ interior centers with normalized frequency measure. Thus the remaining trace contribution is $o(H^d\delta)$. For a swapped orientation count right vectors and use the corresponding left space for forecasting. Lemma~\ref{finite} applied to the tapered filter adds $\sqrt M\lambda=o(H^{-\kappa})$ error. This proves Theorem~\ref{main}.

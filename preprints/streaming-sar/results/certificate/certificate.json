@@ -1,0 +1,14 @@
+{
+  "grid": 4096,
+  "states": 9024,
+  "cap": 0.28,
+  "hashes": {
+    "model.npz": "c31e6b7663377db46f9ae021f1fb49e0038738f23e7148e5add95cb3cbc40de2",
+    "verify_gap.py": "c731a3001eee3298bb6672ee443f126760be8ab66de52d955946dfce7fb98398",
+    "verify.py": "4f0492df6fd6fffd022f3a1e9c0617b8dccd935e10b8eb80ad16039a98f97e60",
+    "gain.py": "5084d92be86c1c2fd7cd85db3cb8404e3bb372dc5cf3fc1a088d4e8d083f751e",
+    "certify.py": "c768e7996613e5cd2cc6a45ba01de881f5e38008893add53a54d758f82a77fb7",
+    "product.c": "b5053c61c240730a5a2103c945d883249a409ed98d9734c945026f257071f4d1",
+    "enclosure.c": "bbb9c7087ff285ada726b6e84ff204bc09799d5cd5c2bb54dd1ea7027184c8de"
+  }
+}

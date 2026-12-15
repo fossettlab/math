@@ -1,0 +1,60 @@
+name: Check streaming SAR
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y elan
+      - working-directory: lean
+        run: |
+          lake exe cache get
+          set -o pipefail
+          lake build 2>&1 | tee build-report
+          python ../examples/check_proofs.py build-report
+  paper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y latexmk texlive-publishers texlive-pictures texlive-latex-extra poppler-utils
+      - working-directory: preprints/streaming-sar
+        run: |
+          latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=build paper.tex
+          for file in paper.pdf build/paper.pdf; do
+            pdfinfo "$file" | grep -E '^Author: +Fossett Laboratory$'
+            pdftotext -f 1 -l 1 "$file" - | grep -Fx 'Fossett Laboratory'
+          done
+          if grep -E 'undefined references|undefined citations|multiply defined' build/paper.log; then exit 1; fi
+          cd certificate
+          sha256sum -c SHA256SUMS
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install numpy==2.5.5 scipy==1.18.1
+      - run: |
+          python preprints/streaming-sar/check.py
+          python preprints/streaming-sar/certificate/stream.py
+          python examples/pulse.py
+          python examples/check_release.py
+  topology:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: akopjan/HamSandwich
+          ref: 76202dbbb6610ffcebbccfbf7a56f833a4c2a376
+          path: dependency
+          persist-credentials: false
+      - run: sudo apt-get update && sudo apt-get install -y elan
+      - working-directory: dependency
+        run: lake exe cache get
+      - run: bash lean/topology/verify.sh dependency

@@ -1,0 +1,25 @@
+paper: preprints/streaming-sar/paper.pdf
+toolchain: leanprover/lean4:v4.31.0
+scope: partial
+main_theorem_formalized: false
+modules:
+  Energy: [one_step, forecast_budget]
+  Windows: [shift_energy, history_energy]
+  FiniteBound: [opposite_forecasts, finite_stream_error]
+  Imaging: [image_budget, node_margin, signed_margin, state_gap]
+  Realization: [linear_memory_lower, continuous_memory_lower, projected_recurrence]
+  Coordinates: [Forecast.coordinate_error]
+  SpectralCut: [Forecast.count_strong, Forecast.cut_energy, Forecast.weak_gain]
+  CutBounds: [Forecast.strong_gain, Forecast.kept_size, Forecast.kept_tail]
+  FiniteTheorem: [Forecast.linear_cut_lower, Forecast.continuous_cut_lower, Forecast.finite_upper]
+  Antipodes: [Forecast.complex_antipodes]
+  Agreement: [Forecast.sigma_eq_mathlib]
+topology:
+  toolchain: leanprover/lean4:v4.28.0
+  dependency: https://github.com/akopjan/HamSandwich
+  revision: 76202dbbb6610ffcebbccfbf7a56f833a4c2a376
+  verifier: topology/verify.sh
+  endpoints:
+    - Forecast.real_antipodes
+    - Forecast.continuous_state_bound
+    - Forecast.finite_upper

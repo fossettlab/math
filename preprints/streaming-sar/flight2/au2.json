@@ -1,0 +1,636 @@
+{
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "system": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "shape": [
+    1999,
+    1800
+  ],
+  "ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9,
+    10,
+    12,
+    13,
+    15,
+    16,
+    18,
+    20,
+    21,
+    23,
+    25,
+    26,
+    28,
+    30,
+    31,
+    33,
+    35,
+    36,
+    38,
+    40,
+    41,
+    43,
+    45,
+    47,
+    48,
+    50,
+    52,
+    53,
+    55,
+    57,
+    59,
+    60,
+    62,
+    64,
+    65,
+    67,
+    69,
+    70,
+    72,
+    74,
+    75,
+    77,
+    79,
+    80,
+    82,
+    83,
+    85,
+    86,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95
+  ],
+  "weight_norm": 7.643442873482148,
+  "grid": [
+    0.08586483279537971,
+    0.04210478978536192
+  ],
+  "band": [
+    15889325056.0,
+    17635048236.492416
+  ],
+  "metrics": {
+    "2048-full": {
+      "error": 0.17878750121003717,
+      "peak": 907,
+      "reference_peak": 907,
+      "to_full": 0.0
+    },
+    "2048-thin": {
+      "error": 0.17887950797354757,
+      "peak": 907,
+      "reference_peak": 907,
+      "to_full": 0.0068655152189508305
+    },
+    "4096-full": {
+      "error": 0.016677363251998867,
+      "peak": 907,
+      "reference_peak": 907,
+      "to_full": 0.0
+    },
+    "4096-thin": {
+      "error": 0.016761404421454892,
+      "peak": 907,
+      "reference_peak": 907,
+      "to_full": 0.002840442296190434
+    },
+    "16384-full": {
+      "error": 7.842123628108164e-05,
+      "peak": 907,
+      "reference_peak": 907,
+      "to_full": 0.0
+    },
+    "16384-thin": {
+      "error": 8.071739350421507e-05,
+      "peak": 907,
+      "reference_peak": 907,
+      "to_full": 3.0575693684941355e-05
+    }
+  },
+  "times": [
+    {
+      "case": "4096-full",
+      "repeat": 0,
+      "setup": 0.016,
+      "stream": 432.459834,
+      "expand": 0.000458,
+      "total": 432.476292
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 0,
+      "setup": 42.371459,
+      "stream": 325.424,
+      "expand": 0.048,
+      "total": 367.843459
+    },
+    {
+      "case": "16384-full",
+      "repeat": 0,
+      "setup": 0.026375,
+      "stream": 720.933458,
+      "expand": 0.0005,
+      "total": 720.960333
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 0,
+      "setup": 41.071917,
+      "stream": 657.580375,
+      "expand": 0.047833,
+      "total": 698.700125
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 1,
+      "setup": 41.503834,
+      "stream": 326.01875,
+      "expand": 0.043791,
+      "total": 367.566375
+    },
+    {
+      "case": "16384-full",
+      "repeat": 1,
+      "setup": 0.025791,
+      "stream": 718.819084,
+      "expand": 0.000416,
+      "total": 718.845291
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 1,
+      "setup": 41.488458,
+      "stream": 616.686667,
+      "expand": 0.047583,
+      "total": 658.222708
+    },
+    {
+      "case": "4096-full",
+      "repeat": 1,
+      "setup": 0.019917,
+      "stream": 433.359417,
+      "expand": 0.000791,
+      "total": 433.380125
+    },
+    {
+      "case": "16384-full",
+      "repeat": 2,
+      "setup": 0.023875,
+      "stream": 718.498583,
+      "expand": 0.000584,
+      "total": 718.523042
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 2,
+      "setup": 41.092125,
+      "stream": 602.735709,
+      "expand": 0.041708,
+      "total": 643.869542
+    },
+    {
+      "case": "4096-full",
+      "repeat": 2,
+      "setup": 0.019958,
+      "stream": 435.380125,
+      "expand": 0.000625,
+      "total": 435.400708
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 2,
+      "setup": 41.240375,
+      "stream": 324.125458,
+      "expand": 0.076917,
+      "total": 365.44275
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 3,
+      "setup": 41.623333,
+      "stream": 607.896625,
+      "expand": 0.051417,
+      "total": 649.571375
+    },
+    {
+      "case": "4096-full",
+      "repeat": 3,
+      "setup": 0.018917,
+      "stream": 434.582125,
+      "expand": 0.00075,
+      "total": 434.601792
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 3,
+      "setup": 41.661583,
+      "stream": 327.975667,
+      "expand": 0.044125,
+      "total": 369.681375
+    },
+    {
+      "case": "16384-full",
+      "repeat": 3,
+      "setup": 0.024833,
+      "stream": 737.952375,
+      "expand": 0.000708,
+      "total": 737.977916
+    },
+    {
+      "case": "4096-full",
+      "repeat": 4,
+      "setup": 0.018083,
+      "stream": 436.337375,
+      "expand": 0.000375,
+      "total": 436.355833
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 4,
+      "setup": 41.874625,
+      "stream": 380.99925,
+      "expand": 0.05025,
+      "total": 422.924125
+    },
+    {
+      "case": "16384-full",
+      "repeat": 4,
+      "setup": 0.024917,
+      "stream": 806.173666,
+      "expand": 0.000917,
+      "total": 806.1995
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 4,
+      "setup": 42.37475,
+      "stream": 609.3775,
+      "expand": 0.046333,
+      "total": 651.798583
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 5,
+      "setup": 41.204417,
+      "stream": 330.901083,
+      "expand": 0.045167,
+      "total": 372.150667
+    },
+    {
+      "case": "16384-full",
+      "repeat": 5,
+      "setup": 0.024041,
+      "stream": 716.12175,
+      "expand": 0.000625,
+      "total": 716.146416
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 5,
+      "setup": 41.30375,
+      "stream": 605.207041,
+      "expand": 0.0585,
+      "total": 646.569291
+    },
+    {
+      "case": "4096-full",
+      "repeat": 5,
+      "setup": 0.019833,
+      "stream": 435.734542,
+      "expand": 0.0005,
+      "total": 435.754875
+    },
+    {
+      "case": "16384-full",
+      "repeat": 6,
+      "setup": 0.020667,
+      "stream": 753.713708,
+      "expand": 0.000417,
+      "total": 753.734792
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 6,
+      "setup": 41.863166,
+      "stream": 611.37225,
+      "expand": 0.049375,
+      "total": 653.284791
+    },
+    {
+      "case": "4096-full",
+      "repeat": 6,
+      "setup": 0.022875,
+      "stream": 431.295042,
+      "expand": 0.000625,
+      "total": 431.318542
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 6,
+      "setup": 40.813291,
+      "stream": 332.475959,
+      "expand": 0.042625,
+      "total": 373.331875
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 7,
+      "setup": 41.243083,
+      "stream": 674.262334,
+      "expand": 0.046166,
+      "total": 715.551583
+    },
+    {
+      "case": "4096-full",
+      "repeat": 7,
+      "setup": 0.021167,
+      "stream": 443.07,
+      "expand": 0.000625,
+      "total": 443.091792
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 7,
+      "setup": 41.778167,
+      "stream": 327.699458,
+      "expand": 0.046875,
+      "total": 369.5245
+    },
+    {
+      "case": "16384-full",
+      "repeat": 7,
+      "setup": 0.023333,
+      "stream": 758.860625,
+      "expand": 0.000833,
+      "total": 758.884791
+    },
+    {
+      "case": "4096-full",
+      "repeat": 8,
+      "setup": 0.019125,
+      "stream": 496.913292,
+      "expand": 0.000458,
+      "total": 496.932875
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 8,
+      "setup": 41.35725,
+      "stream": 352.213,
+      "expand": 0.05025,
+      "total": 393.6205
+    },
+    {
+      "case": "16384-full",
+      "repeat": 8,
+      "setup": 0.022375,
+      "stream": 721.394958,
+      "expand": 0.000583,
+      "total": 721.417916
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 8,
+      "setup": 42.444542,
+      "stream": 611.420458,
+      "expand": 0.044125,
+      "total": 653.909125
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 9,
+      "setup": 41.471416,
+      "stream": 324.910334,
+      "expand": 0.044041,
+      "total": 366.425791
+    },
+    {
+      "case": "16384-full",
+      "repeat": 9,
+      "setup": 0.025333,
+      "stream": 719.571125,
+      "expand": 0.001,
+      "total": 719.597458
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 9,
+      "setup": 55.603791,
+      "stream": 622.767,
+      "expand": 0.042375,
+      "total": 678.413166
+    },
+    {
+      "case": "4096-full",
+      "repeat": 9,
+      "setup": 0.0185,
+      "stream": 432.668917,
+      "expand": 0.000667,
+      "total": 432.688084
+    },
+    {
+      "case": "16384-full",
+      "repeat": 10,
+      "setup": 0.022083,
+      "stream": 715.752417,
+      "expand": 0.000708,
+      "total": 715.775208
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 10,
+      "setup": 42.703958,
+      "stream": 610.709042,
+      "expand": 0.050375,
+      "total": 653.463375
+    },
+    {
+      "case": "4096-full",
+      "repeat": 10,
+      "setup": 0.018875,
+      "stream": 434.606833,
+      "expand": 0.000709,
+      "total": 434.626417
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 10,
+      "setup": 41.178208,
+      "stream": 326.472459,
+      "expand": 0.043708,
+      "total": 367.694375
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 11,
+      "setup": 40.752791,
+      "stream": 625.043125,
+      "expand": 0.043209,
+      "total": 665.839125
+    },
+    {
+      "case": "4096-full",
+      "repeat": 11,
+      "setup": 0.018458,
+      "stream": 437.641209,
+      "expand": 0.000791,
+      "total": 437.660458
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 11,
+      "setup": 41.060083,
+      "stream": 322.24025,
+      "expand": 0.051708,
+      "total": 363.352041
+    },
+    {
+      "case": "16384-full",
+      "repeat": 11,
+      "setup": 0.026208,
+      "stream": 718.969708,
+      "expand": 0.000625,
+      "total": 718.996541
+    },
+    {
+      "case": "4096-full",
+      "repeat": 12,
+      "setup": 0.017375,
+      "stream": 435.939917,
+      "expand": 0.000583,
+      "total": 435.957875
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 12,
+      "setup": 41.03425,
+      "stream": 323.433125,
+      "expand": 0.042833,
+      "total": 364.510208
+    },
+    {
+      "case": "16384-full",
+      "repeat": 12,
+      "setup": 0.021542,
+      "stream": 717.245375,
+      "expand": 0.000791,
+      "total": 717.267708
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 12,
+      "setup": 41.343334,
+      "stream": 605.462708,
+      "expand": 0.042958,
+      "total": 646.849
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 13,
+      "setup": 41.173792,
+      "stream": 327.2805,
+      "expand": 0.0435,
+      "total": 368.497792
+    },
+    {
+      "case": "16384-full",
+      "repeat": 13,
+      "setup": 0.0245,
+      "stream": 714.3485,
+      "expand": 0.000708,
+      "total": 714.373708
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 13,
+      "setup": 40.835583,
+      "stream": 604.848834,
+      "expand": 0.047666,
+      "total": 645.732083
+    },
+    {
+      "case": "4096-full",
+      "repeat": 13,
+      "setup": 0.02,
+      "stream": 432.677833,
+      "expand": 0.000792,
+      "total": 432.698625
+    },
+    {
+      "case": "16384-full",
+      "repeat": 14,
+      "setup": 0.021708,
+      "stream": 717.2955,
+      "expand": 0.000458,
+      "total": 717.317666
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 14,
+      "setup": 40.3475,
+      "stream": 604.54775,
+      "expand": 0.042875,
+      "total": 644.938125
+    },
+    {
+      "case": "4096-full",
+      "repeat": 14,
+      "setup": 0.02,
+      "stream": 434.301708,
+      "expand": 0.000708,
+      "total": 434.322416
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 14,
+      "setup": 41.33125,
+      "stream": 326.198875,
+      "expand": 0.043375,
+      "total": 367.5735
+    },
+    {
+      "case": "16384-thin",
+      "repeat": 15,
+      "setup": 41.397,
+      "stream": 615.615875,
+      "expand": 0.054625,
+      "total": 657.0675
+    },
+    {
+      "case": "4096-full",
+      "repeat": 15,
+      "setup": 0.024291,
+      "stream": 462.940667,
+      "expand": 0.000708,
+      "total": 462.965666
+    },
+    {
+      "case": "4096-thin",
+      "repeat": 15,
+      "setup": 42.13775,
+      "stream": 326.70875,
+      "expand": 0.05,
+      "total": 368.8965
+    },
+    {
+      "case": "16384-full",
+      "repeat": 15,
+      "setup": 0.025292,
+      "stream": 718.990333,
+      "expand": 0.000917,
+      "total": 719.016542
+    }
+  ]
+}

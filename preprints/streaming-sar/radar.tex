@@ -1,0 +1,139 @@
+\section{State cost and image error in two radar geometries}
+The output schedule matters. The first example emits a range line after every pulse. The second accumulates one spotlight image until the aperture ends. They share an accounting rule for persistent information but have different cut matrices. We use the first to examine the finite approximation guarantee and the second to measure the effect of storing fewer partial sums.
+
+\subsection{A finite line-output problem}
+Let $c=299792458$ m/s. With $0\le l<256$, $0\le q<258$ and $0\le k\le320$, define
+\begin{align*}
+ f_q&=6\cdot10^9+q(3\cdot10^9)/257,\\ r_l&=30+lc/(6\cdot10^9),\\
+ K_k[l,q]&=\frac{\exp(4\pi\ii f_q\sqrt{r_l^2+((160-k)/75)^2}/c)}
+ {\sqrt{258\cdot321}} .
+\end{align*}
+Here frequencies are in Hz and ranges in meters. Outside the displayed lags the tap is zero. At 150 pulses per second and 2 m/s this is a centered straight-track aperture shifted to produce causal outputs. Write $\beta$ for its induced sequence gain. The target is $\tau=0.05\beta$.
+
+One embedding into the spherical family uses $H=160n$, $R=256/160$, $S=257/160$, $\rho_0=225/16$, $\Delta=75c/(6\cdot10^9)$, $\nu_0=4\pi/\Delta$ and $\gamma=2\pi/(S\Delta)$. Use $RH$ rows, $SH+1$ frequencies and amplitude $H/\sqrt{(2H+1)(SH+1)}$ in \eqref{entries}. At $n=1$ the physical distance is $Hh/75$. The input separation conditions hold with a strict margin, whereas the output frequency can wrap. In fact the branch density has limiting infimum $\Delta\rho_0/6$ by substituting the mixed determinant. Theorem~\ref{main} applies for fixed absolute tolerances below the square root of this value. Converting a relative tolerance along the whole family additionally requires control of the gains. We use a finite certificate at $n=1$.
+
+\subsection{Finite certificate and its assumptions}
+For clarity we give the numerical premises separately from the deductions they support. For the stated taps the gain enclosures are $5.72<\beta<5.80$. The underlying frequency check removes a delay of 160 using symmetry, leaving an even cosine sum of degree 160. Sampling at 4096 equidistant points bounds its peak by the sample maximum divided by $\cos(160\pi/4096)$, by the real trigonometric Bernstein inequality applied to a rotated scalar compression. A single sampled gain gives the lower bound.
+
+For the converse, compress the reversed cut on its time indices with a $320\times40$ matrix $V$, using $V^\top$ on the left and $V$ on the right, with the channel identities implicit. The numerical premises are $\|V\|^2\le1.000001$, distance below $10^{-7}$ from the compressed cut to a matrix $B$, and
+\[
+ \|BB^*-0.085 I-F\Sigma F^*\|<0.000022.
+\]
+The diagonal sign matrix $\Sigma$ has 4201 negative entries among 10240. Orthogonality to the corresponding columns of $F$ leaves at least 6039 dimensions where the signed form is nonnegative. On this subspace the compressed adjoint has gain at least
+\[
+ \sqrt{0.085-0.000022}-10^{-7}>1.000001\cdot0.29.
+\]
+The singular value ideal inequality and Lemma~\ref{finite} give the lower endpoint.
+
+For achievability, divide the output into groups of 64 rows, of respective orders 38, 36, 34 and 33. Each group uses the stable transfer function
+\[
+ A_0+\sum_{j=1}^{p}\frac{zA_j}{1-zp_j},\qquad |p_j|<0.998,
+\]
+with $z$ a unit delay. Emit $A_0u$ plus the sum of the stored vectors, then update vector $j$ to $p_j$ times its old value plus $A_j u$. The cost is $64(38+36+34+33)=9024$.
+
+The verification treats stored binary64 values as exact coefficient data. It uses 160-bit MPFR for geometry and node evaluation and checks matrix products with explicit ordered binary64 fused operations. For a chain of $k$ roundings with unit roundoff $u=2^{-53}$, put $\gamma_k=ku/(1-ku)$. The component error in a real dot product is bounded by $\gamma_k$ times the sum of absolute products under the usual rounding model. Each real component combines two real dot products of length at most 256 per tile. The accumulation includes at most $41+40$ block contributions along a path. Allowing four additional roundings gives $2(256)+81+4=597<644$. Combining the two planes by Cauchy--Schwarz gives a complex factor bounded by $2\gamma_{644}<3\cdot10^{-13}$ for the short products. For the signed residual, a component bound of $10^{-9}$ and Frobenius bounds of 1000 on both factors give the operator allowance
+\[
+ 10240(2\cdot10^{-9})+2(3\cdot10^{-13})1000^2<0.000022 .
+\]
+The arithmetic assumes correctly rounded MPFR operations, round-to-nearest hardware with gradual underflow and correct indexing. The signs and proposal factors are checked by residuals.
+
+The numerical upper premises are an error cap of 0.2802 at 4096 phase nodes and a maximum gap of 0.711 in the unwrapped phase
+$\varphi=462\theta-2\arg q(e^{\ii\theta})$, where $q$ is the product of the 141 denominators. At a node, the test constructs the Gram slack $0.28^2I-\widehat E\widehat E^*$ for the computed error matrix $\widehat E$. For a proposed Cholesky factor $L$, proximity of the slack to $LL^*$ bounds the largest squared singular value by $0.28^2$ plus the residual norm. The verified slack allowance raises the node cap to 0.2801. The additional transfer evaluation allowance is below 0.0001. The phase is increasing since its derivative is 321 plus the sum of 141 positive Poisson kernels. To see why this grid suffices, take a unit scalar compression of the error attaining its maximum $M_e$ and form the real part after multiplication by $e^{-\ii\varphi/2}$ and a constant phase aligning the maximum. Call the result $r$. Both $r$ and a shifted cosine of $\varphi/2$, when multiplied by $|q|$, are real trigonometric polynomials of degree at most 231, since the numerator degree is at most 461.
+
+Near the maximum at $\theta_*$ we have
+$r(\theta)\ge M_e\cos((\varphi(\theta)-\varphi(\theta_*))/2)$
+up to the neighboring phase minima. Indeed if this fails to the right, shift the cosine maximum slightly to the left and increase its amplitude slightly above $M_e$ so that the cosine is still smaller at $\theta_*$ and still larger at the point of failure. The difference has alternating strict signs at the 462 extrema in one period, with two extra crossings in the interval containing these points. This exceeds the zero count after multiplication by $|q|$. Reflection proves the other direction. The nearest phase node retains at least $\cos(0.711/4)>0.984$ of the peak. Consequently
+\[
+ 6039\le m(0.05\beta)\le9024,\quad
+ \frac{M_e}{\beta}\le\frac{0.2802}{0.984\cdot5.72}<0.05.
+\]
+The deductions depend on the stated enclosures for the stored numerical witnesses. They concern exact arithmetic with those coefficients. They do not certify a floating-point deployment.
+
+For an input of realized gain $g_u=\|Ku\|/\|u\|>0$, the guarantee bounds relative output error by $0.05\beta/g_u$. To illustrate the distinction, we used 469 GOTCHA and 1999 Sandia RVR pulses from RITSAR \cite{ritsar,rvr}. For each original width $w$, we selected 258 centered samples at integer stride $\lfloor(w-1)/257\rfloor$. The fixed model does not use either acquisition trajectory. The realized gains were 0.833 and 0.719. Relative to full convolution, the stored recurrence had errors of 13.98\% and 18.03\% through the last nonzero reference line. Including all subsequent decay raised the errors to 14.02\% and 18.05\%. For each row with final state $s$, we added $s^*Gs$ to squared error, with $G_{ij}=(1-\overline p_i p_j)^{-1}$ by geometric summation. A 2048-point range FFT with cubic interpolation had less than 0.014\% error on both drives. The infinite-tail calculation treats the stored state as exact at the last reference line. These replays provide no evidence of an image-quality advantage for the recurrence.
+
+\subsection{Spotlight processing on the recorded geometry}
+We used four consecutive HH files from the first pass of the GOTCHA subset in RITSAR \cite{ritsar}. The 469 pulses each contain 424 measured complex frequency samples. For the recorded positions $(x_t,y_t,z_t)$, reference ranges $r_t$ and frequencies $f_q$, the direct reference at ground pixel $(x,y)$ is
+\begin{align*}
+ d_t&=\sqrt{(x_t-x)^2+(y_t-y)^2+z_t^2}-r_t,\\
+ I(x,y)&=\sum_{t,q}u_{tq}\exp(4\pi\ii f_qd_t/c).
+\end{align*}
+We centered a $96\times96$ grid at the origin, with spacings $c/(2\,\mathrm{span}(f))$ and $c/(4\bar f\,\mathrm{span}(y_t/r_t))$ along $x$ and $y$, respectively. The full control uses a centered inverse FFT with the frequency step determined by the endpoints, followed by four-point cubic interpolation and carrier phase restoration. Both designs use the same compiled kernel and double precision. The error metric is $\|\widehat I-I\|_{\mathrm F}/\|I\|_{\mathrm F}$. This comparison holds the range transform and interpolation fixed across methods, following the matched comparison principle in \cite{fastsar}.
+
+For reduced accumulation, construct the steering matrix
+\[
+ D_{j,(t,q)}=\exp(-4\pi\ii y_j f_q y_t/(cr_t))
+\]
+using every pulse and only the two frequency endpoints for basis construction. All frequencies enter image formation. Take the leading 64 left singular vectors $U$. Pivoted QR of $U^\top$ selects 64 rows $S$, as in discrete empirical interpolation \cite{qdeim}. With $T$ the missing rows, accumulate only $I_S$ and reconstruct $I_T$ once with $W=U_T U_S^{-1}$. Selection depends on the full flight geometry and no measured amplitudes. In the thin variant, factor $D^*=QR$ and take the left singular vectors of $R^*$, since $DD^*=R^*R$. Numerically different pivots can occur near ties.
+
+This experiment admits a simple state characterization of its own. For a terminal image emitted one step after the last pulse, write $A=[A_1\ \cdots\ A_P]$ for the complete linear map and $n_A(\tau)$ for its singular count above $\tau$. The final cut gives $m(\tau)\ge n_A(\tau)$ by the antipodal argument. Conversely take an orthonormal basis $U_*$ for the left singular directions above $\tau$ and accumulate $U_*^*A_t u_t$. Multiplication by $U_*$ at the end gives error at most $\tau$ and attains the count. A dense basis of this kind can be prohibitively expensive.
+
+The row algorithm instead uses the coordinate restriction $R_S$ and a fixed extension $E_S$ that copies observed rows and fills missing ones with $W$. Summing $R_S A_t u_t$ during the stream and applying $E_S$ at the end yields $E_S R_S A$. The approximation is an oblique projection since $R_S E_S=I$. It permits evaluation at selected pixels alone. The implemented operator also approximates the range transform. We assess the resulting composite map below. We make no optimality claim for the chosen row count.
+
+There are 6144 retained complex sums instead of 9216. The 2048 fixed complex entries of $W$ bring the combined count to 8192 before row indices and workspace. The output image, input storage, FFT buffers and transient factorization arrays are outside this count. Reducing state need not reduce peak process memory.
+
+\begin{table}[t]
+\centering
+\caption{GOTCHA replay. Error is relative complex image error in percent. Setup and total time are medians in ms. Saving is the median paired reduction in total time in percent relative to all rows at the same FFT length.}
+\label{native}
+\footnotesize
+\begin{tabular}{lr l rrrr}
+\hline
+CPU & FFT & Design & Error & Setup & Total & Saving\\
+\hline
+\input{native/paired}
+\end{tabular}
+\end{table}
+The Arm host used Apple Silicon and the Xeon host used one Intel Xeon Gold 6548Y+ CPU core. Table~\ref{native} uses 16 timed passes per design after warmup on each CPU. We cycled presentation order, including an equally spaced control. Each timed pass includes basis construction where needed, the full pulse stream and final reconstruction. Disk I/O and direct reference generation are excluded. Errors use the complex Frobenius norm relative to direct summation without phase or amplitude alignment. The label pivot denotes direct decomposition of $D$. The full and thin designs at length 4096 gave errors of 0.01161\% and 0.01163\%. The peak pixel agreed with the reference for the combined image and for each file contribution separately. The four contributions share geometry and scene. Replaying them does not add independent flights.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.97\columnwidth,height=5.65cm,xlabel={Cross-range position (m)},
+ylabel={Relative magnitude (dB)},grid=major,grid style={gray!20},
+legend style={font=\scriptsize,at={(0.5,-0.27)},anchor=north},legend columns=3]
+\addplot[black,thick] table[x=y,y=direct]{native/profile.dat};
+\addlegendentry{Reference}
+\addplot[blue,thick] table[x=y,y=full]{native/profile.dat};
+\addlegendentry{Full error}
+\addplot[orange!85!black,densely dashed,thick] table[x=y,y=thin]{native/profile.dat};
+\addlegendentry{Thin error}
+\end{axis}
+\end{tikzpicture}
+\caption{GOTCHA cross-range profile through the maximum of the direct image. Error curves show complex difference magnitudes at FFT length 4096. All curves use $20\log_{10}$ of magnitude divided by the direct peak. The error curves overlap at retained rows.}
+\end{figure}
+
+At FFT length 4096 the thin variant reduced total time in every paired pass, with savings of 11.8--15.3\% on Arm and 22.4--22.8\% on Xeon. The full control has slightly lower error at equal FFT length. At length 4096 the thin method also had lower median time and lower error than the full control at length 2048 on both machines. These comparisons concern the tested configurations. They do not imply that either implementation attains the optimal accuracy--time tradeoff.
+
+\subsection{Separating data dependence from geometry dependence}
+Let $A$ be the full direct matrix and $B$ the approximate matrix at the recorded geometry. For any input $u$, Cauchy--Schwarz on the residual columns gives
+\[
+ \|(B-A)u\|^2\le\|u\|^2\sum_j\|(B-A)e_j\|^2 .
+\]
+Every row of $A$ has norm $\sqrt{469\cdot424}$. Thus
+\[
+ \frac{\|B-A\|}{\|A\|}\le
+ \frac{\|B-A\|_{\HH}}{\sqrt{469\cdot424}} .
+\]
+We evaluated every column in pulse blocks, substituting individual Fourier exponentials into the cubic interpolant. For length 4096 the residual norms were 4.1192 for full interpolation, 0.2372 for thin row reconstruction applied to direct data, and 4.1455 for the combined method. These give numerical upper estimates of 0.924\%, 0.0532\% and 0.930\%, respectively. The inequality holds for exact matrices. The evaluation uses floating point and does not enclose roundoff.
+
+The row approximation is sensitive to spatial sampling. At length 4096, evenly spaced rounded row indices with the same square interpolation rule gave 347\% error relative to direct summation. Doubling the cross-range spacing at fixed pixel count and recomputing the thin basis raised the thin error relative to full FFT imaging from $1.68\times10^{-5}$ to 1.54. In this wider field the retained subspace was inadequate. A new field of view requires a fresh error assessment.
+
+\subsection{Transfer to Sandia RVR}
+We kept 64 of 96 rows and recomputed the basis using all 1999 Sandia pointing vectors and the frequency endpoints. Each pulse contributed all 1800 complex samples \cite{rvr}. We treated the vectors as offsets from the image center in the recorded focus plane coordinate system, with the plane normal defining the vertical axis. The AU2 specification labels the starting frequency in Hz (A). The RITSAR reader scales both that field and the chirp rate by $1/(2\pi)$ (R). We evaluated both conventions on their corresponding grids. These are two interpretations of one acquisition. We applied no residual video phase correction. The comparison tests agreement with the nominal direct sum under each convention and cannot establish physical calibration or scene fidelity.
+
+We evaluated the direct sum as a Fourier polynomial by interleaved Horner evaluation. Relative disagreement with explicit exponentials on a nine-pixel subgrid was below $10^{-12}$ in both cases. At FFT length 2048 both methods gave 17.87--17.97\% error. The ratio of transform length to samples per pulse is only $2048/1800$. At length 16384 that ratio approaches the GOTCHA ratio of $4096/424$.
+
+\begin{table}[t]
+\centering
+\caption{Sandia RVR. Full (F) and thin (T) image errors and median times. Saving is the median paired reduction in total time. Wins count faster thin passes out of 16.}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcrrrrrrr}
+\hline
+CPU & Scale & FFT & F (\%) & T (\%) & F (ms) & T (ms) & Save (\%) & Wins\\
+\hline
+\input{flight2/paired}
+\end{tabular}
+\end{table}
+
+At length 16384 both methods had less than 0.009\% error. The thin method saved 8.7--9.5\% on Arm and 16.0--16.3\% on Xeon by paired medians. One Arm pass was slower. The full method consistently had smaller error. Thus the saving holds at a common empirical error ceiling among the tested lengths. Intermediate lengths could change the comparison. No uniform operator bound for this acquisition follows from these measurements.

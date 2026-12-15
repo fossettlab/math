@@ -1,0 +1,12 @@
+{
+  "rvr.au2": {
+    "url": "https://raw.githubusercontent.com/dm6718/RITSAR/0e36d2ed50a92304c9b2c92ad1e1e46e042011e5/examples/data/Sandia/rvr.au2",
+    "sha256": "030309b9b8a0c83b385b29e1c6a94ceb5f36a42722a42ed5bcc03a551ad25277",
+    "bytes": 88176
+  },
+  "rvr.phs": {
+    "url": "https://raw.githubusercontent.com/dm6718/RITSAR/0e36d2ed50a92304c9b2c92ad1e1e46e042011e5/examples/data/Sandia/rvr.phs",
+    "sha256": "6819ef0d355c45457f2d5db7c55ec4cac3346bc476908e6d35c664eb69451c0a",
+    "bytes": 14392800
+  }
+}

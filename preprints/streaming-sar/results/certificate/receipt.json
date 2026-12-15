@@ -1,0 +1,16 @@
+{
+  "shift": "0.085",
+  "positive": 6039,
+  "negative": 4201,
+  "max_component": 2.2466750682070824e-13,
+  "dimension": 10240,
+  "files": {
+    "projection.npy": "eaddbe38152f84383a586b8b2632c94bf7832ae289f65c6dc70b994af6914731",
+    "sign.npy": "13fdaa2b9e5a160685f5dba8bc872bffe12829991387e475beb1855bdce8e24f",
+    "factor.npy": "a14e3128ae33b64b564ee00c964c12032c1b64c8ffdaf8dca7cd6b4af21bcf50",
+    "certify.py": "c768e7996613e5cd2cc6a45ba01de881f5e38008893add53a54d758f82a77fb7",
+    "product.c": "b5053c61c240730a5a2103c945d883249a409ed98d9734c945026f257071f4d1",
+    "build.sh": "f67dee79a134b75d2665ea76e5ebed2761cca2c415cf2929d1621368b83b05fb",
+    "search.py": "72667a0c4a8c31ee31d8e79044ffb8b840b61f7d9a580534062bb52d5c30b950"
+  }
+}
