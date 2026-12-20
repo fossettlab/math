@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 49 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 61 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -45,6 +45,28 @@ Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper'
 3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
 
 No Lean theorem here constructs the sampled chirp and derives these inputs from its taps. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
+
+### Appendix A of the chirp paper
+
+The finite reduction in [Sampled.lean](Sampled.lean), `Chirp.sampled_reduction`, starts from the reversed $2H$ by $2H$ cut of any tap sequence padded after lag $2H$. The original row is $2H-1-i$, so physical lag $2H-i+s$ equals $H-(n-s)$ with $n=i-H$. The sharp support check uses the stronger cutoff after $H$. The model uses arbitrary finite sets of integer input and output labels on each path. Forward, diagonal and return steps have shifts $1,0,-k$. Supply $k=j-1$ and include $\varepsilon^j$ in the return coefficient. For $j=1$ the two diagonal contributions add.
+
+**What the reduction assumes.** Raw input and output synthesis maps $P,Q$ must fit in the cut windows. Their Gram defects have gain at most $e,f$ on the kernels of two supplied maps $K,L$. The column relation $AP-QM-F$ has gain at most $\delta$. The hypotheses bound individual taps by $C$ and each path’s sum of absolute coefficients by $m$.
+
+**What Lean derives.** There are isometries $J,W$ and a decomposition $A=WMJ^*+R+D$ with
+
+$$
+\operatorname{rank}R\le 2H-N_{\rm in}+\operatorname{rank}F+\operatorname{rank}K+\operatorname{rank}L,
+\qquad \|D\|\le \delta+(2H)^2 C e+fm.
+$$
+
+Here $N_{\rm in}$ is the model input dimension. The coarse polynomial bound on the cut suffices when the input Gram error decays faster than any power. Only that Gram error is amplified by the cut.
+
+* [Replacement.lean](Replacement.lean) proves the isometry lemma of §A.4. The positive square root of the Gram matrix matches the synthesis norm. Extend the resulting isometry on its range and use $|s-1|\le |s^2-1|$ for each singular value. Projection onto the good kernel splits off the rank error. Zero singular values are allowed.
+* [Reduction.lean](Reduction.lean) accounts for both replacements. [Assembly.lean](Assembly.lean) restores the omitted directions and proves preservation of strict counts at every nonnegative threshold under isometric embedding.
+* [PathSum.lean](PathSum.lean) adds the counts of rectangular blocks of possibly different dimensions. Given the column relation for isometries, `path_transfer` proves both count inequalities with the norm allowance added to the threshold on the left and the rank allowance added to the count on the right.
+* [FourierRows.lean](FourierRows.lean) proves orthonormality of the normalized cyclic characters at positive length. For any interval, frequency subset and kernel truncated to $[-K,K]$, the difference between convolution on zero-extended columns and multiplication by the truncated symbol vanishes outside two boundary strips. Its rank is at most $4K$ over all integer output rows, independent of the number of frequencies.
+
+**Open analytic inputs.** These results do not construct the rectangles or derive the asymptotic estimates for $K,L,F,e,f,\delta$ from the chirp. The frequency and position localization, smooth Fourier tails, stationary and endpoint expansion, and the joint estimates across retained groups remain open. The finite Fourier result is separate from the conditional reduction. Connecting them requires those estimates. The causal upper bound and the limiting counts remain separate obligations.
 
 ## How the checks fit together
 
