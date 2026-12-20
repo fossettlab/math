@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 39 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 49 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -30,7 +30,21 @@ The [catalogue](../formalization.yaml) names 39 companion declarations and 25 ea
 
 [Chirp.lean](Chirp.lean) proves the two-sided inverse formula for $dI+gS$ when $S^{n+1}=0$ and $d\ne0$. For a fixed path of length $n+1$, `inverse_limit` assumes $\|S^n\|=1$, $d_H\to0$, eventual nonzero $d_H$, $d_H/\varepsilon_H\to D$ and $g_H\to G\ne0$. It proves that the reciprocal inverse norm divided by $|\varepsilon_H|^{n+1}$ tends to $|D|^{n+1}/|G|^n$. `residual` checks the signed first-row term in equation (4), and `cancellation` proves that the leading correction in (5) cancels it in the scaled limit.
 
-This verifies the finite path calculation. It leaves the identification with the singular values of the compressed operator, the decomposition and exterior couplings in Appendix A, counting, causal realization and the final asymptotic law to the manuscript. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier and is outside the Lean proof.
+### Quadratic chirp transition
+
+Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper's plateau indices, starting at zero.
+
+* [Interlace.lean](Interlace.lean) uses the original preprint’s definition of singular values. If the difference between two operators has gain at most $δ$ on the kernel of $K$, the first count above $t+δ$ is at most the second count above $t$ plus the rank of $K$. The proof intersects the first strong subspace with the kernel. The intersection cannot contain a nonzero vector in the second weak subspace.
+* [PathTest.lean](PathTest.lean) connects the inverse formula to the actual count on a fixed finite path. Given the shift hypotheses above, eventual nonzero scales and the coefficient identity $|D|^j/|G|^{j-1}=α^{(j-1)/2}/(2\sin πv)^j$, all singular values eventually exceed $b|ε|^j$ exactly on the contributing side of a non-tie. This is pointwise in frequency. It does not estimate how many directions survive on the other side. The inactive case with $G=0$ is excluded.
+* [Transition.lean](Transition.lean) proves that each tie set has Lebesgue measure zero by reflecting the second half of the sine wave onto the first. Dominated convergence gives both endpoint limits of the curve. Integrating successive triangular functions gives $P_0=α/2$ and $P_j=1-α/(2j(j+1))$ for $j≥1$ and $0<α<1$. These integral results require no assumptions about processors.
+
+**Conditional deduction of the limits.** `critical` and `between_scales` concern arbitrary normalized counts. To apply them to the paper take `lo` to be the cut count divided by $H$, `hi` the stationary minimum divided by $H$, and `f` any of the three fractions. The following inputs remain external.
+
+1. `Bracket` gives the eventual lower and upper inequalities of equation (2) specialized to the quadratic coefficients. It contains the main analytic difficulty. A proof for the actual chirp needs the sampled path reduction, uniform control on retained bands, counting across paths and the causal upper construction including exterior couplings.
+2. `Between` orders the three fractions at positive tolerances. The continuous processor lower bound uses the antipodal argument. Between critical scales we also require monotonicity in tolerance.
+3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
+
+No Lean theorem here constructs the sampled chirp and derives these inputs from its taps. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
 
 ## How the checks fit together
 
