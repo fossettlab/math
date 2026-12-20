@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 81 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 99 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -76,7 +76,22 @@ When the symbol equals one at the retained nodes, the sampled diagonal is the id
 
 [CrossGram.lean](CrossGram.lean) combines two isometries with orthogonal approximations and a contractive first approximation. The cross Gram matrix splits into a term with at most the sum of the two rank costs and an error bounded by the sum of the two gains.
 
-**Open analytic inputs.** Instantiate the transport, reflected phase, cutoffs, uniform derivative bounds and separated projections for the chirp rectangles. Combine the estimates across groups and supply the hypotheses of the finite reduction. Rectangle selection and density, stationary and endpoint expansions, the causal upper bound and limiting counts remain separate obligations.
+### Chirp packets in A.3
+
+[Packets.lean](Packets.lean) proves `GroupData.cross_bound` for the actual adjoint product of two transported synthesis maps. Fix a pair of groups with disjoint enlarged time windows or disjoint open frequency bands. For every positive integer $p$ there is a constant $C$ such that for all $H\ge1$ and all admissible samples,
+
+$$
+V_A^*V_B=R+E,\qquad \operatorname{rank}R\le 8(\sqrt H+1),\qquad
+\|Ev\|\le C H^{-p}\|v\|.
+$$
+
+The constant may depend on both groups and $p$. The sample lengths and carrier counts may vary with $H$. We take $K=\lceil\sqrt H\rceil$ so $H\le K^2$. The ceiling changes the row allowance by at most four per packet relative to the floor in the paper.
+
+* [Transport.lean](Transport.lean) constructs the Fourier isometry for a measurable real phase on the circle and every integer label. [Band.lean](Band.lean) uses $x=1-v$ on an interior band. On the active branch the reflected phase is locally $f(q(x))-(1-x)q(x)$ with $f'(q(x))=1-x$. Its derivative is $q(x)$. On the inactive branch the phase is $x-1$ and the velocity is one.
+* [Cutoff.lean](Cutoff.lean) constructs a periodic smooth cutoff equal to one on any closed subinterval strictly inside the open band. It also proves the node and label guard tests. [Sweep.lean](Sweep.lean) derives the integral and its uniform decay for either branch. The position mask uses the time window enlarged by $h/2$. [Separation.lean](Separation.lean) projects onto the frequencies where the cutoff is nonzero. Both masks are contractive and separated masks have orthogonal ranges.
+* [Slow.lean](Slow.lean) identifies the convolution packet with the Fourier product after transport. For a smooth extended symbol vanishing near the seam with derivative of order $2p+1$ bounded by $C$, the diagonal replacement on any row restriction costs at most $4(\sqrt H+1)$ ranks and gain $8\cdot2^{2p+1}C/H^p$ on the kernel of the edit.
+
+**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, deriving the A.2 uniform slow-symbol bounds and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
 
 ## How the checks fit together
 
