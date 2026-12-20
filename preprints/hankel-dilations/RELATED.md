@@ -18,6 +18,6 @@ In the present example the target is fixed. For each integer $J$ an interval of 
 
 The topological coincidence used for constant strings is classical. See [Frick and Wellner, discussion following Corollary 6.4](https://arxiv.org/pdf/2309.14539#page=14) and the [cyclic Borsuk–Ulam theorem](https://arxiv.org/pdf/1008.1134#page=2). The additional step in Section 4 is causal. Once constant strings have equal states at each boundary, determinism extends this to arbitrary phase strings. Averaging the projected errors then produces one disk center for all sampled phases. This forces linear growth at every fixed tolerance below the enclosing radius, including the range where the single cut imposes no cost.
 
-The [Fejér–Korovkin kernel](https://dergipark.org.tr/en/download/article-file/1371956#page=2) supplies the sine weights near the threshold. The two-tap example has matching orders there. The general nonlinear and linear lower bounds have different exponents. Whether the minima exhibit such a gap remains open.
+The [Fejér–Korovkin kernel](https://dergipark.org.tr/en/download/article-file/1371956#page=2) supplies the sine weights near the threshold. The two-tap example has matching orders there. The general nonlinear and linear lower bounds have different exponents. The estimates do not tell us whether the minima have different orders.
 
 [Replication instructions](METHODS.md) · [Catalogue](../../CONTENTS.md)
