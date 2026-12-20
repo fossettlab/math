@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 99 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 134 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -66,6 +66,23 @@ Here $N_{\rm in}$ is the model input dimension. The coarse polynomial bound on t
 * [PathSum.lean](PathSum.lean) adds the counts of rectangular blocks of possibly different dimensions. Given the column relation for isometries, `path_transfer` proves both count inequalities with the norm allowance added to the threshold on the left and the rank allowance added to the count on the right.
 * [FourierRows.lean](FourierRows.lean) proves orthonormality of the normalized cyclic characters at positive length. For any interval, frequency subset and kernel truncated to $[-K,K]$, the difference between convolution on zero-extended columns and multiplication by the truncated symbol vanishes outside two boundary strips. Its rank is at most $4K$ over all integer output rows, independent of the number of frequencies.
 
+### Stationary and endpoint expansions in A.2
+
+[SampledSymbol.lean](SampledSymbol.lean) proves the conditional estimate for the normalized half-line sum with samples $a(n/H)e(Hf(n/H)-nv)$. Write $L=N+1$ for the number of integrations by parts, with $N\ge1$. The paper uses $N$ for this total. Given the alias split and bounds below, the error after subtracting the scaled interior integral and the endpoint symbol satisfies
+
+$$
+|S_H-\sqrt H\,I_{\rm int}-d_H|\le 4M\sqrt H/H^L.
+$$
+
+Here $M$ bounds the sum of the two final amplitude integrals in absolute value after multiplication by $(1+|z|)^L$, uniformly in the alias $z$. The estimate is uniform over horizons and frequencies when the inputs have a common $M$. Taking $L=j+2$ gives the order used in the paper or better. Higher precision requires more boundary terms.
+
+* [Aliases.lean](Aliases.lean) applies Poisson summation to the continuous paired difference with mesh $1/H$ and proves the scaling. [Endpoint.lean](Endpoint.lean) integrates on the half-line with the phase already scaled by $2\pi H$. The quotient includes $1/(2\pi i)$. [Paired.lean](Paired.lean) cancels the two initial boundary terms before summation. No separate absolute convergence of those two terms is used.
+* [Boundary.lean](Boundary.lean) represents the later coefficients by expressions in smooth functions of $u$ and $(p(u)-v-z)^{-1}$. The recurrence gains one inverse factor per step. Differentiating in $v$ preserves at least that many factors. On a guarded open band the sums at orders $t\ge1$ have termwise derivatives and a summable majorant of order $(1+|z|)^{-t-1}$. [Mass.lean](Mass.lean) supplies a compact-support estimate away from the pole and the exponential reference chain.
+* [Reference.lean](Reference.lean) sums the geometric reference and bounds the difference from the undamped denominator on compact bands avoiding the seam. [SymbolRate.lean](SymbolRate.lean) combines it with the retained terms. Each fixed frequency derivative of $d_H-H^{-1/2}D$ is bounded by $C_k\sqrt H/H^2$ for $H\ge1$, with fixed smooth coefficient data and uniform gaps.
+* [Fresnel.lean](Fresnel.lean) proves the exact quadratic Fourier identity by removing Gaussian damping. [Moments.lean](Moments.lean) bounds the stationary error at derivative order $k$ by $8\pi^2 A_k/H$ when $A_k$ bounds the $L^1$ norms of $\partial_v^k B$ and $\partial_x^4\partial_v^k B$. [CompactSaddle.lean](CompactSaddle.lean) derives the needed bounds for a jointly smooth amplitude with common compact spatial support on a bounded open parameter set. It proves the exact quadratic change of variables and the derivative error relative to $e^{i\pi/4}a(v/\alpha)/\sqrt\alpha$ for the localized integral.
+
+**Remaining instantiation.** The sampled theorem takes summability, decay of the paired mesh, the split into one interior integral and two nonstationary chains, agreement with the uncut coefficients at zero, and the final mass bound as hypotheses. The general nonlinear change of variables and its smooth inverse still need construction. The individual compact-support and reference estimates do not yet build the moving-cutoff chains from the raw taps. A uniform application must keep the boundary data fixed across horizons and verify the guards, including on the inactive bands. The cutoff extension and transfer to the reflected A.3 symbols remain open.
+
 ### Smooth factors and localization in A.3
 
 [Decay.lean](Decay.lean) integrates by parts with matching endpoint derivatives. For $p,K\ge1$, a periodic jet through order $p+1$ with last derivative bounded by $C$ gives a Fourier tail at most $4\cdot 2^{p+1}C/K^p$. [SmoothFactor.lean](SmoothFactor.lean) bounds the synthesis error on the kernel of a map of rank at most $4K$ by twice this tail bound times the input norm. The bound is independent of the number of retained frequencies. In particular $K=\lfloor\sqrt H\rfloor$ and arbitrarily high uniform derivative bounds give any fixed inverse power of $H$.
@@ -91,7 +108,7 @@ The constant may depend on both groups and $p$. The sample lengths and carrier c
 * [Cutoff.lean](Cutoff.lean) constructs a periodic smooth cutoff equal to one on any closed subinterval strictly inside the open band. It also proves the node and label guard tests. [Sweep.lean](Sweep.lean) derives the integral and its uniform decay for either branch. The position mask uses the time window enlarged by $h/2$. [Separation.lean](Separation.lean) projects onto the frequencies where the cutoff is nonzero. Both masks are contractive and separated masks have orthogonal ranges.
 * [Slow.lean](Slow.lean) identifies the convolution packet with the Fourier product after transport. For a smooth extended symbol vanishing near the seam with derivative of order $2p+1$ bounded by $C$, the diagonal replacement on any row restriction costs at most $4(\sqrt H+1)$ ranks and gain $8\cdot2^{2p+1}C/H^p$ on the kernel of the edit.
 
-**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, deriving the A.2 uniform slow-symbol bounds and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
+**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, instantiating the A.2 estimates for the full sweep and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
 
 ## How the checks fit together
 
