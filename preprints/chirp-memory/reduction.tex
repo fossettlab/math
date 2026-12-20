@@ -48,7 +48,7 @@ We write $B\simeq C$ when, for any fixed positive $P$, the difference has a deco
 The relation $\simeq$ survives fixed finite sums, adjoints, restrictions and multiplication on either side by polynomially bounded operators.
 \end{lemma}
 
-\begin{proof} In a sum both the ranks and the norm bounds add, and adjoints preserve each. If $B-C=K+E$ and $\|L\|\|R\|=O(H^a)$, then $\operatorname{rank}(LKR)\le\operatorname{rank}K$ and $\|LER\|=O(H^{-P})$ when we start with exponent $P+a$ or higher. Apply this to successive differences of products, for example $(B-C)D+C(D-F)=BD-CF$. A restriction has norm at most one. Each elementary rank change below edits $O(\sqrt H)$ rows, or is obtained from such edits by these operations or the isometry lemma in Appendix~A.4. The number of rectangles, labels per rectangle and pairs of groups is bounded independently of $H$ for fixed guards. These bounds may diverge as $\eta\downarrow0$. Concatenating the groups amounts to a finite sum with coordinate injections and projections. The stated rank bound follows.\end{proof}
+\begin{proof} In a sum both the ranks and the norm bounds add, and adjoints preserve each. If $B-C=K+E$ and $\|L\|\|R\|=O(H^a)$, then $\operatorname{rank}(LKR)\le\operatorname{rank}K$ and $\|LER\|=O(H^{-P})$ when we start with exponent $P+a$ or higher. Apply this to successive differences of products, for example $(B-C)D+C(D-F)=BD-CF$. A restriction has norm at most one. Each elementary rank change below edits $O(\sqrt H)$ rows, or is obtained from such edits by these operations or the isometry lemma in Appendix~A.4. The number of rectangles, labels per rectangle and pairs of groups is bounded independently of $H$ for fixed guards. Thus the number of edits is bounded for fixed guards, while the number of rows per edit may grow like $\sqrt H$. The constants may diverge as $\eta\downarrow0$. Concatenating the groups amounts to a finite sum with coordinate injections and projections. The stated rank bound follows.\end{proof}
 
 \subsection{Rectangles separated from the boundaries}
 
@@ -133,7 +133,8 @@ The first retained boundary term has size $O_{\eta,s}(H^{-3/2})$. The remainder 
 \[
 x=\operatorname{sgn}(u-q)\sqrt{2(f(u)-vu-\phi(v))}.
 \]
-The ratio $x/(u-q)$ extends to $\sqrt{2\int_0^1(1-t)p'(q+t(u-q))\,dt}$ by Taylor's formula. At the stationary point the coordinate derivative is $\sqrt{p'(q)}$, uniformly positive. By compactness we may shrink $r$ once to bound that derivative below on the full interior support. Inverse differentiation now gives uniform bounds of every fixed order on this support, also for derivatives in $v$. Its transformed compact amplitude $B_v$ has uniform derivative bounds in $x$ and $v$ and $B_v(0)=a(q)/\sqrt{p'(q)}$. After removing $U_H$, take the remaining multiplier \textbf{exactly} as
+The ratio $x/(u-q)$ extends to $\sqrt{2\int_0^1(1-t)p'(q+t(u-q))\,dt}$ by Taylor's formula. At the stationary point the coordinate derivative is $\sqrt{p'(q)}$, uniformly positive. By compactness we may shrink $r$ once to bound that derivative below on the full interior support. Inverse differentiation now gives uniform bounds of every fixed order on this support, also for derivatives in $v$. Writing $u=u(x,v)$ for the inverse and $\chi$ for the cutoff, the transformed amplitude is
+$B_v(x)=a_1(u)\chi(u-q(v))\partial_x u$. It has support in a fixed compact interval. The chain rule gives uniform bounds for every fixed mixed derivative in $x,v$, and $B_v(0)=a(q)/\sqrt{p'(q)}$. After removing $U_H$, take the remaining multiplier \textbf{exactly} as
 \[
 g_H(v)=\sqrt H\int B_v(x)e(Hx^2/2)\,dx
 =e^{i\pi/4}\int\widehat B_v(\xi)e(-\xi^2/(2H))\,d\xi .

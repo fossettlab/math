@@ -29,15 +29,16 @@ the sharp lag boundary and the additional lags used for the processor.
 
 Hankel-norm reduction of finite filters has an established literature,
 including the descriptor approach of Halikias et al.~\cite{halikias}.
-The usual balanced truncation estimate with multiplicities,
+The balanced truncation bound counting multiplicities,
 $2\sum_{i>r}\sigma_i$ in~\cite[eq.~(3.4)]{chahlaoui}, can be too
 large here. For example, fix $0<b_1<b_2\le b$ with
 $F_j(b_1)>F_j(b_2)$ for a quadratic sweep. At rank
 $r=n_H(bH^{-j/2})$ the discarded values include
 $(F_j(b_1)-F_j(b_2)+o(1))H$ values in
 $(b_1H^{-j/2},b_2H^{-j/2}]$. Their sum alone exceeds the error
-budget by a factor growing at least linearly with $H$. The actual
-truncation error may be much smaller than the estimate.
+budget by a factor growing at least linearly with $H$. This argument
+does not bound the number of distinct discarded values or give a
+lower bound on the actual truncation error.
 
 Section~2 gives the general scalar statement. Sections~3 and~4 derive
 the counts and the causal realization from the path reduction proved

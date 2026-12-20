@@ -137,7 +137,8 @@ for rounding and the residual. For comparison, rounding alone costs
 $32^2\xi=0.009375$ in these units. The lower bound assumes continuity
 of the prefix encoder.
 
-The proof is computer assisted and conditional on correct execution, the analytic bounds on the integer arithmetic, the Hankel approximation theorem and the encoder model. Floating-point SVD and FFT results propose witnesses only. Different proposals can give different intervals. The integer verification checks the proposals actually used. An additional check repeats the large matrix products with signed
+The proof is computer assisted and conditional on correct execution, the analytic bounds on the integer arithmetic, the Hankel approximation theorem and the encoder model. Floating-point SVD and FFT results propose witnesses only. Different proposals can give different intervals. The integer verification checks the proposals actually used. The archived product check (\texttt{make dense compare}) regenerated
+the bases and repeated the large matrix products with signed
 base-$2^{15}$ digits. A dot product of digits has absolute sum at most
 $2048\cdot 2^{30}=2^{41}$, so its integer partial sums are exactly
 representable in binary64. Recombination uses integer arithmetic.

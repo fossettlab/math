@@ -212,9 +212,10 @@ block buffer.
 \paragraph{Averaging the schedule.}
 Uniformly averaging the $2Jd$ shifts preserves the gain bound by
 convexity. As each sample is retained in a fraction $1/J$ of the
-shifts, the average has transfer $(a/J)z^d$. Its cut has rank $d$,
-so realizing this average exactly costs $d$ coordinates. Thus the
-average can lose the storage saving of an individual schedule.
+shifts, the average has transfer $(a/J)z^d$. Its gain error is
+$8+a(1-1/J)$, attained in frequency at $z=1$. Its cut has rank $d$,
+so realizing it exactly costs $d$ coordinates. The next argument shows
+that even matching its error with a stationary linear processor costs $d$.
 
 \subsection{The stationary linear minimum}
 
