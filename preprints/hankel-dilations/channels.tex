@@ -64,7 +64,6 @@ The \href{https://github.com/fossettlab/math/tree/main/preprints/hankel-dilation
 include the table, the schedule checks and replication instructions
 in \texttt{METHODS.md}. All filters are specified in the text.
 
-\newpage
 \section*{Tool and computational resource disclosure}
 OpenAI Codex developed the arguments and prepared the manuscript.
 Claude Fable~5.2 suggested the enclosing-radius question and the use
@@ -72,6 +71,7 @@ of cyclic symmetry. It also reviewed the equal-spectrum construction,
 the dilation argument, the quantitative bounds and related work.
 Python 3.12.16 integer and rational checks tested the cubic, the level-13 inequalities,
 the finite comparison at $d=101$ and all 2,048 periodic schedules with $1\le d\le64$ and $1\le J\le32$.
-Numerical checks also tested the sine weights. The proofs hold
-for arbitrary integers in the stated ranges without
-using those calculations. Total computing cost and energy use are unknown.
+Lean 4.31 checks the zero-state threshold and the fixed linear update
+bound. Its general continuous lower bound assumes the prime cyclic
+sphere theorem. The \href{https://github.com/fossettlab/math/tree/main/lean/companions}{proof map}
+lists the statements and hypotheses. Total cost and energy are unknown.

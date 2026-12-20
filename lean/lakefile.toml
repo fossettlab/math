@@ -14,4 +14,4 @@ roots = ["Energy", "Windows", "Imaging", "FiniteBound", "Realization", "Coordina
 [[lean_lib]]
 name = "Companions"
 srcDir = "companions"
-roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Direct"]
+roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Direct", "Stream", "Delay", "Orbit", "Minima"]

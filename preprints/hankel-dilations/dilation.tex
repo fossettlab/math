@@ -34,7 +34,22 @@ A minimizing center $c$ gives $\widehat y_n=c x_n$ by Parseval.
 The delay line gives the upper bound $Ld$. A constant polynomial is
 covered by the first assertion. Assume henceforth $\tau<R(f)$, so $L\ge1$.
 
-\subsection{The stationary bound by averaging over roots}
+\subsection{A block that returns the state to zero}
+
+The bound $m\ge d$ holds under a weaker restriction than stationarity
+of the entire processor. It suffices that the update is
+$s_{n+1}=Us_n+Vx_n$ with fixed complex matrices and $s_0=0$.
+The readout may be nonlinear and depend on time.
+
+Indeed the state after one block is a linear map from $\C^d$ to
+$\C^m$. If $m<d$, take a unit vector $x$ in its kernel. Every block
+$\lambda x$ starting from zero ends at zero. The fixed update makes
+this true at every block boundary. Thus, for any string of phases,
+the output during a block depends only on the time and its own
+phase. The averaging argument in Section~\ref{sec:center} now gives a
+contradiction for $\tau<R(f)$ without a topological assumption.
+
+\paragraph{An independent check for rational approximants.}
 
 As in Section~\ref{sec:several}, any stationary realization of dimension
 $s<d$ would give polynomials $P,Q$ of degree at most $s$, with $Q$
@@ -51,10 +66,8 @@ inequality gives $|f(w)-N/D|\le\tau$ for every $w$, contradicting
 the definition of $R(f)$. This argument uses no information about the
 signs or locations of the coefficients.
 
-For a general processor there is no rational function to average.
-We produce instead a collection of inputs on which every interior
-block sees the same entering state. Averaging their outputs will give
-a single center for a finite subset of the transfer curve.
+For general processors we next recover the same independence of earlier
+phases, allowing a common entering state that varies with time.
 
 \subsection{Coincidence of boundary states}\label{sec:orbit}
 
@@ -107,7 +120,7 @@ for constant strings removes the dependence on $\lambda$. Induction
 proves the assertion.
 \end{proof}
 
-\subsection{One center for all sampled frequencies}
+\subsection{One center for all sampled frequencies}\label{sec:center}
 
 Write $R_p=\min_c\max_{z\in G}|f(z)-c|$ and $K=\sum_k k|f_k|$.
 Every point of the circle is within angular distance $\pi/p$ of $G$,
@@ -119,7 +132,9 @@ $R_p>\tau$, then choose an integer $T>L$ such that
 Neither choice depends on $d$ or the processor. We claim that
 $\gamma(f,\tau)=1/((T-1)(p-1))$ works.
 
-Suppose $m<\gamma(f,\tau)d$ and take $x$ from Lemma~\ref{lem:orbit}.
+For fixed linear updates and $m<d$, take $x$ from the kernel in
+Section~4.1. For general processors suppose $m<\gamma(f,\tau)d$ and
+take $x$ from Lemma~\ref{lem:orbit}.
 The approximate output on block $t$, numbered from zero, depends only
 on $t$ and that block's phase $\mu$ because all possible entering
 states agree. Denote this vector by $Y_t(\mu)$. When $m=0$ this

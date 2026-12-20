@@ -62,9 +62,57 @@ def check_schedule(d: int, j: int) -> None:
         assert peak == 1
 
 
+def check_addresses() -> None:
+    """Compare exact source indices for the paper and the Lean implementation."""
+    d, j, slots = 101, 4, 26
+    period = 2 * j * d
+
+    def keep(n: int) -> bool:
+        return n % d % j == (n // d // 2) % j
+
+    def address(n: int) -> int:
+        block, offset = divmod(n, d)
+        prior = 25 * block + 2 * (block // 8) + min(block % 8, 2)
+        return (prior + offset // 4) % slots
+
+    # Each stored sample is tagged with its input index. The two processors
+    # multiply this sample by the same coefficient. Read before overwriting.
+    bank = [None] * slots
+    live = []
+    peak = 0
+    written = read = 0
+    stop = 13 * period
+    for t in range(stop + 3 * d):
+        expected = t - d if 0 <= t - d < stop and keep(t - d) else None
+        if expected is not None:
+            assert live.pop(0) == expected
+        due = t - d
+        if (due % d - due // 202) % 4 == 0:
+            slot = address(due)
+            assert bank[slot] == expected
+            bank[slot] = None
+            read += int(expected is not None)
+        else:
+            assert expected is None
+        if t < stop:
+            assert keep(t) == ((t % d - t // 202) % 4 == 0)
+            assert address(t + stop) == address(t)
+            if keep(t):
+                live.append(t)
+                slot = address(t)
+                assert bank[slot] is None
+                bank[slot] = t
+                written += 1
+        assert sorted(v for v in bank if v is not None) == live
+        peak = max(peak, len(live))
+    assert not live and written == read == 2626 and peak == slots
+    print("Matched", read, "delayed samples over", stop, "inputs, peak", peak)
+
+
 def main() -> None:
     """Exercise the original pair and complete small periods."""
     print("Positive minors:", check_bounds())
+    check_addresses()
     grid = list(product(range(1, 65), range(1, 33)))
     for d, j in grid:
         check_schedule(d, j)

@@ -18,13 +18,17 @@ companions:
   scope: partial
   main_theorems_formalized: false
   proof_map: companions/README.md
+  Stream: [Dilation.toBlocks, Dilation.sample_growth, Dilation.clocked_growth, Dilation.stationary_lower]
+  Orbit: [Dilation.from_spheres]
+  Delay: [Dilation.enclosing, Dilation.exact_line, Dilation.stationary_bounds]
+  Minima: [Dilation.upper, Dilation.stationary_minima, Dilation.dilation]
   Chirp: [Chirp.inverse_formula, Chirp.inverse_limit, Chirp.residual, Chirp.cancellation]
   Dilation: [Dilation.obstruction, Dilation.linear_lower, Dilation.finite_lower, Dilation.two_phase]
   Threshold: [Dilation.margin, Dilation.continuous_growth, Dilation.linear_growth, Dilation.no_memory]
   Direct: [Dilation.direct, Dilation.zero_iff]
   Four: [Four.continuous_lower, Four.linear_lower, Four.at_101, Four.block_lower, Four.linear_processor]
   Stationary: [Stationary.common_cubic, Stationary.degree_lower, Stationary.disk]
-  Periodic: [Periodic.zero_processor, Periodic.period, Periodic.processor, Periodic.separate, Periodic.gain]
+  Periodic: [Periodic.paper_output, Periodic.zero_processor, Periodic.period, Periodic.processor, Periodic.separate, Periodic.gain]
 topology:
   toolchain: leanprover/lean4:v4.28.0
   dependency: https://github.com/akopjan/HamSandwich

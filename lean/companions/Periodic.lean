@@ -212,6 +212,22 @@ theorem zero_processor (x : ℤ → ℂ) (F I : Finset ℤ) (hx : ∀ n ∉ F, x
   simp only [sum_add_distrib, ← mul_sum]
   linarith [shift 101, shift 202, shift 303]
 
+/-- Section 3.1 selects exactly the same indices as the rotating slots. -/
+theorem mask (i : ℤ) : phase i = 0 ↔ i%101%4 = i/101/2%4 := by
+  unfold phase
+  rw [Int.ediv_ediv_of_nonneg (by decide : (0:ℤ) ≤ 101)]
+  omega
+
+theorem paper_output (x : ℤ → ℂ) (start : ∀ i < 0, x i = 0) (t : ℕ) :
+    let i := (t:ℤ)-101
+    output x t = if i%101%4 = i/101/2%4 then (Real.sqrt 33 : ℂ)*x i else 0 := by
+  dsimp only [output]
+  simp only [← mask]
+  split_ifs with h
+  · rw [retained x start _ h t (by omega) (by omega)]
+  · rfl
+
+#print axioms paper_output
 #print axioms zero_processor
 #print axioms period
 #print axioms processor

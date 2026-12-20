@@ -18,10 +18,16 @@ Use `make PYTHON=/path/to/python3 checks` to choose a different interpreter. The
 2. [The table calculation](check.py) compares the stored rows with a fresh rational calculation for $d=101$. The first tolerance is below the largest cut singular value. For the other five columns the script checks the signs of the leading minors of both shifted Gram matrices. Their first diagonal terms are $\tau^2-64$ and $\tau^2-97$, and the squared off-diagonal is 2,112. The two integer bounds agree for $J=2,\ldots,6$. The six unrestricted minima are 101, 51, 34, 26, 21 and 17. The `exhibits` target rewrites the TeX rows.
 3. The same script checks the sine normalization, first correlation and telescoping bound at lengths 2 through 64, including shifts past the support. These are floating-point diagnostics. The endpoint identities use Python's default relative tolerance and $10^{-13}$ absolute tolerance. Inequalities have an absolute allowance of $10^{-13}$.
 
-The results for arbitrary lengths and dimensions, including the lower bound for nonlinear processors, have written proofs. None relies on extrapolation from the enumerated cases or on a proof assistant. No measured data or timing comparisons are used.
+4. For $d=101,J=4$ the integer replay also compares the paper's queue with the 26 rotating slots used in [Periodic.lean](../../lean/companions/Periodic.lean). It compares the actual retained index sets, checks for premature overwrites and reads back 2,626 distinct sample indices across 10,504 input times followed by 303 zeros. The tags are exact integers. The comparison checks selection and storage. Lean proves [the scalar output identity](../../lean/companions/Periodic.lean) for arbitrary time and input.
+
+## How the proofs fit together
+
+The paper derives the whole family of tolerance intervals. At tolerance 13 the leading minors certify a strict inequality. Lean's local energy inequality proves the error is at most 13 for the specific schedule at $d=101$. The two conclusions are consistent and the strict one is needed for the open interval in the paper. The replay above tests whether the implementations select the same samples. See the [claim-by-claim comparison](../../lean/companions/README.md#how-the-checks-fit-together).
+
+For the general dilation theorem, [Minima.lean](../../lean/companions/Minima.lean) uses the paper's prefix continuity, sample timing and absolute gain convention. Its full result takes the prime cyclic sphere theorem as an explicit hypothesis. The stationary bound and zero-state characterization have no topological premise. No measured data or timing comparisons are used.
 
 ## Tool and computational resource disclosure
 
-OpenAI Codex developed the arguments, prepared the manuscript and ran these checks. Claude Fable 5.2 suggested the radius question and the cyclic symmetry argument and reviewed the mathematics and related work. Checks used Python 3.12.16 and Tectonic 0.17.0 on Apple Silicon. Total cost and energy use are unknown.
+OpenAI Codex developed the arguments, prepared the manuscript and ran these checks. Claude Fable 5.2 suggested the radius question and the cyclic symmetry argument and reviewed the mathematics and related work. Checks used Lean and Mathlib 4.31.0, Python 3.12.16 and Tectonic 0.17.0 on Apple Silicon. Total cost and energy use are unknown.
 
 [Earlier results and scope](RELATED.md) · [Catalogue](../../CONTENTS.md)
