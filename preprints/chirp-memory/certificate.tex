@@ -1,0 +1,151 @@
+\section{A finite comparison at the third transition}\label{sec:cert}
+\textbf{At least 14 extra complex coordinates are needed} when the tolerance drops from $1.5/H^{3/2}$ to $0.25/H^{3/2}$ for the half-sweep chirp at $H=1024$. The integer verifier gives an upper bound of 985 at the looser tolerance and a lower bound of 999 at the tighter one. The uncorrected upper bound of 1,002 would leave the intervals overlapping. This comparison is independent of the asymptotic estimates.
+
+\input{bounds}
+\begin{table}[htbp]
+\centering\small
+\caption{Half sweep at $H=1024$ and $\tau=bH^{-3/2}$. Both sufficient dimensions include the conversion to a stationary linear processor. The final interval encloses each state minimum.}
+\label{tab:cert}
+\begin{tabular}{rcccc}
+\toprule
+ & Original cut & \multicolumn{2}{c}{Sufficient dimension} & Both minima\\
+\cmidrule(lr){3-4}
+$b$ & $n_H$ & Original & Corrected & $m_H,\ m_H^{\rm lin}$\\
+\midrule
+\certificateRows
+\bottomrule
+\end{tabular}
+\end{table}
+
+We tested one extension designed for $b=1.50$. A dash means its gain charge is at least $b$. At $b=1$ the bound from this extension is worse even than a delay line. We always use the least available upper bound. These are existence results for the stated filter and tolerances. They do not construct or time a reduced realization.
+
+\subsection{Units and rounding}
+
+The verifier forms the square Hankel matrix of the taps multiplied by $\sqrt H=32$. In these units the original positive-lag taps are $\exp(2\pi i(H-k)^2/(4H))$ through lag $H$, equivalent to the quadratic chirp in Section~1 by a constant phase and a modulation. The direct tap is reproduced exactly. The third-order correction suggests complex numbers $C_{H,-1},\ldots,C_{H,-H}$ from a discrete Fourier inversion. The scaled extension consists of those numbers divided by $H$ with each component rounded to a multiple of $1/T$, $T=2^{26}$. These dyadic numbers \textbf{define} the extension at lags $H+1,\ldots,2H$. The factor $1/H$ is $32H^{-3/2}$. No estimate of quadrature error enters this proof.
+
+For each cut the verifier bounds all singular values using integer Gram defects and the Frobenius norm of the integer residual $A_0Y-XS$ of the proposed bases and diagonal. Its returned intervals $[\ell_i,u_i]$ enclose \textbf{$H$ times} each physical singular value, incorporating $\xi=3H/(5T)$ of original-tap rounding uncertainty before the final factor 32. Multiplying these endpoints by another 32 therefore gives $H^{3/2}$ units. Count $32\ell_i>b$ and $32u_i>b$ on the original cut. These give the first interval by min-max. The continuous-encoder lower bound transfers the lower endpoint to state.
+
+\paragraph{How the extension was chosen.}
+For the half sweep use $q=2v$, $g=\sqrt{2}\exp(i\pi/4)$ and
+$\phi=-v^2$ on $1/8<v<1/4$. With $Z_0=-D^3/g^2$, $b_0=1.5$,
+$\delta=0.15b_0$ and $w(t)=s(t)/(s(t)+s(1-t))$ for the smooth
+step in Section~4.3, sample
+\[
+ Z_0 e(2Hv^2)
+ w\!\left(\frac{b_0-\delta-|Z_0|}{\delta}\right)
+ w\!\left(\frac{q-1/4}{0.035}\right)
+ w\!\left(\frac{1/2-q}{0.035}\right)
+\]
+on the uniform grid of $64H$ points, using zero elsewhere. Invert by
+the discrete Fourier transform with positive sign and factor $1/(64H)$.
+The last $H$ entries in reverse order give the proposals above.
+The integer test accepts or rejects the rounded extension on its own
+merits. No optimality of the design parameters is assumed.
+
+\paragraph{Rounding the original taps.}
+Use units of $1/U$, $U=2^{128}$, to generate roots of orders
+$4H$ and $G=65{,}536$. Starting at cosine zero, halve the angle from
+$\pi/2$ down to the desired angle by $c\mapsto\sqrt{(1+c)/2}$,
+rounding down with integer square roots. The derivative is at most
+$1/2$ on $[0,1]$, so the error stays below $2/U$.
+Compute the final sine as $\sqrt{(1-c)/2}$ from the penultimate
+cosine. Its error is at most $U^{-1/2}+1/U$. Thus the generating
+root has complex error below $2^{-62}$. Form powers by multiplication,
+rounding each component down in units of $1/U$. The accumulated error
+is at most
+\[
+ G(2^{-62}+2^{-127})(1+2^{-62})^G<2^{-44}.
+\]
+The two final tables use nearest component rounding at scales $T$
+and $R=2^{28}$, respectively. Each original component is rounded with error at most $0.51/T$. Only $H(H+1)/2$ entries of each cut use those taps. The Frobenius error is thus at most $0.51\sqrt{H(H+1)}/T<\xi$. The dyadic extension is exact.
+
+\subsection{Singular-value enclosures}
+
+The verifier checks proposed matrices $X,Y$ at scale $B=2^{30}$ and a nonnegative diagonal $S$ at scale $T$. Here we use the letters for the matrices after division by their scales. Each real and imaginary component of both Gram defects is at most $2^{-24}$ in magnitude. Thus their operator norms are at most $\gamma=2^{-12}$ for either dimension and the basis singular values are between $1-\gamma$ and $1+\gamma$.
+
+For the dyadic matrix $A_0$ the integer residual numerator of $A_0Y-XS$ has scale $TB=2^{56}$. Round each absolute component \textbf{up} in units of $2^{24}$ and sum their squares into $Z$ separately from the gain calculation. Then
+\[
+e=\frac{\lfloor\sqrt Z\rfloor+1}{2^{32}}
+\]
+bounds the residual norm by the Frobenius norm. For each sorted diagonal entry $s$ of $S$, the corresponding true singular value in units of $H$ times the unscaled cut value lies between
+\[
+32\left(\frac{(1-\gamma)s-e}{1+\gamma}-\xi\right),\qquad
+32\left(\frac{(1+\gamma)s+e}{1-\gamma}+\xi\right).
+\]
+Indeed restrict inputs to $Yz$ with $z$ supported, respectively, on the leading or trailing coordinates in sorted order. Apply the norm bounds to $XSz$ and $Yz$, use min-max, and allow $\xi$ for rounding the original matrix.
+
+\subsection{Full error of the additional filter}
+
+Let $a_j+i b_j$ be the integer numerator of the $j$th added coefficient in the scaled units, $0\le j<H$. Put $m_j=|a_j|+|b_j|$, $d_j=j-H/2$. The common shift and the sign convention for frequency do not affect the supremum of
+\[
+L(v)=T^{-1}\sum_{j=0}^{H-1}(a_j+i b_j)\exp(2\pi i d_j v).
+\]
+The verifier checks $\sum m_j\le T$ and computes all $G=65{,}536$ grid values with integer roots rounded at scale $R=2^{28}$. If $Z$ is the maximum squared modulus of the unscaled integer dot products, the true grid maximum is at most
+\[
+\frac{\lfloor\sqrt Z\rfloor+1}{TR}+\frac2R .
+\]
+The second term dominates the complex root error times the coefficient mass. Linear interpolation between adjacent samples has error at most $\|L''\|_\infty/(8G^2)$ by the integral remainder for linear interpolation. This holds for complex values by taking absolute values in that integral, or by projecting onto the direction of the error. Since $\pi<4$, the uniform error is at most
+\[
+\frac{8\sum_j m_j d_j^2}{TG^2}.
+\]
+
+The sum of the grid and interpolation bounds multiplied by $32^2$ gives the gain charge in $H^{3/2}$ units. The rational upper bound is
+\[
+C=\frac{14249144831097}{17592186044416}<0.810.
+\]
+
+\subsection{Integer ranges}
+
+The dense checks use signed 64-bit products. Each proposed basis
+component has magnitude at most $B$ in integer units. Rounding component
+magnitudes up to multiples of $2^{10}$ before summing squares gives
+a checked column norm bound $\sqrt2 B$. The intermediate coarse sum
+in units of $2^{20}$ is at most $2(2048)2^{40}=2^{52}$.
+Cauchy--Schwarz bounds each absolute component sum in a Gram product
+by $2B^2$. Subtracting the diagonal still fits. Each cut row has norm
+at most $64T$ by the component test, so its product with a basis column
+has absolute component sums below $91TB<2^{63}$. The computed components
+are checked against $47TB$ before subtracting a component bounded by
+$80TB$, giving a strict margin below $128TB=2^{63}$.
+
+The residual components are checked against $TB/2^{16}$. After upward
+rounding in units of $2^{24}$ the sum of their squares is at most
+$2(2048)^2 2^{32}=2^{55}$. The grid dot products are bounded by $TR$
+by the mass test, and the weighted mass is at most $T(H/2)^2$.
+The grid squares and final comparisons use arbitrary-precision integers
+or rational numbers.
+
+\subsection{State bounds}
+The matrix size for the extension is 2,048. The unmodified size is 1,024. At each size $M$ use $\rho=1-1/(24M)$. The code checks $\rho^{2M}\ge11/12$ and the degree-24 partial sum of $\exp(23/2)$ exceeds $48M-1$, proving
+\[
+\rho^{-2M}\operatorname{arctanh}\rho\le (12/11)(23/4)=69/11 .
+\]
+By the Hankel conversion, count $32(69/11)u_i>b$ on the original cut, or $32(69/11)u_i+C>b$ on the corrected cut when $C<b$. The next singular upper endpoint fits the corresponding budget. If all entries count, the full delay line for that filter is available. This proves the two sufficient dimensions and the final column.
+
+\subsection{Two decisive margins}
+
+The integer replay recovers the following strict margins using the recorded proposals and residual bounds. Write $U_i'$ for the \textbf{corrected} upper endpoint in $H^{3/2}$ units. At the tighter tolerance the original lower endpoint at index 999 satisfies
+\[
+32\ell_{999}-1/4=\frac{13886491}{1342504960}>0.
+\]
+At the looser tolerance the corrected upper endpoint at index 986 satisfies
+\[
+3/2-C-(69/11)U'_{986}=\frac{27292198950777617}{264146673456906240}>0.
+\]
+This is why 985 coordinates suffice. The indices are one-based. The smaller margin is about $0.01034$ in $b$ units, after charging
+for rounding and the residual. For comparison, rounding alone costs
+$32^2\xi=0.009375$ in these units. The lower bound assumes continuity
+of the prefix encoder.
+
+The proof is computer assisted and conditional on correct execution, the analytic bounds on the integer arithmetic, the Hankel approximation theorem and the encoder model. Floating-point SVD and FFT results propose witnesses only. Different proposals can give different intervals. The integer verification checks the proposals actually used. An additional check repeats the large matrix products with signed
+base-$2^{15}$ digits. A dot product of digits has absolute sum at most
+$2048\cdot 2^{30}=2^{41}$, so its integer partial sums are exactly
+representable in binary64. Recombination uses integer arithmetic.
+The two digits of each entry have the same sign when nonzero, so the
+absolute-sum bounds for the original products also cover recombination. The supplement includes the exact integer tail, both diagonal
+proposals and all four quantized basis matrices. Run \texttt{make verify}
+to check them, including the Gram matrices and residuals, without
+an FFT or an SVD. The shorter \texttt{make checks} rebuilds the cuts
+and verifies the gain and scalar comparisons while taking the archived
+basis and residual checks as inputs. The finite comparison is independent
+of the path reduction.

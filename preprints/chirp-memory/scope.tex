@@ -1,0 +1,20 @@
+\section{Limits of the comparison}
+
+The asymptotic law and the finite verification answer different
+questions. The first resolves every fixed positive power of $H$ for a
+quadratic sweep. It also gives equality for more general smooth scalar
+sweeps at continuity levels of the weighted distribution. The second
+gives a difference of at least 14 coordinates for two specified
+tolerances, independently of the size of the asymptotic remainder.
+Neither argument measures execution time, coefficient precision or
+storage in bits.
+
+Three restrictions explain where further work is needed. The path
+reduction follows a single frequency branch. Once the sweep wraps
+around the sampled frequency circle, more than one translation can
+act at the same frequency. The nonzero endpoint amplitude supplies
+the first diagonal term on every path. Tapering that amplitude to
+zero changes the balance in the determinant calculation. Finally a
+positive mass at a threshold leaves directions whose leading terms
+alone cannot decide the strict count. In each case the proof identifies
+the step that needs a finer analysis.

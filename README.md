@@ -1,6 +1,6 @@
 # Fossett Lab mathematics
 
-We study mathematical questions that arise in collecting and interpreting geospatial data. The [catalogue](CONTENTS.md) links each paper to its source, experiments and formal proofs.
+We study mathematical questions that arise in collecting and interpreting geospatial data. The [catalogue](CONTENTS.md) lists the preprints, their sources and the checks available for each result.
 
 ## How much does a radar have to remember?
 
@@ -10,12 +10,20 @@ The paper is a research preprint awaiting independent human review. The main the
 
 [Run a pulse through both processors](examples/README.md) to compare memory and error. The [proof map](lean/streaming-sar/README.md) explains how to build the Lean project and which parts of the paper it checks.
 
+## Two questions about causal memory
+
+[**Causal memory of sharply truncated chirps**](preprints/chirp-memory/paper.pdf) asks how much of a delay line can be saved as the error tolerance shrinks. For a chirp sweeping half the frequency band, the required fraction rises from one quarter at error $H^{-1/3}$ to seven eighths at $1/(4\sqrt H)$ in the large-lag limit. An [integer calculation](preprints/chirp-memory/METHODS.md) gives separate bounds at lag 1,024.
+
+[**Causal memory of dilated filters and the cost of linear time invariance**](preprints/hankel-dilations/paper.pdf) asks when a clock helps. At tolerance 13, one filter needs 101 complex coordinates with a time-invariant linear update and just 26 with a periodic update. A second filter with exactly the same Hankel singular values needs none. The [general theorem](preprints/hankel-dilations/dilation.tex) identifies the error threshold for dispensing with state altogether.
+
+These companion preprints have written proofs and await independent human review. The chirp paper also has a computer-assisted finite result. The Lean checks above apply to the original preprint. Both companions study mathematical filters and make no new radar measurements.
+
 ## Tool and computational resource disclosure
 
-OpenAI Codex contributed to the arguments, text, software and computational checks. The [methods](preprints/streaming-sar/METHODS.md) describe the computational environments, checks and limitations. Energy use and cost were unmeasured.
+OpenAI Codex contributed to the arguments, text, software and computational checks. Claude Fable 5.2 contributed ideas and adversarial reviews for the companion papers. The methods for [streaming radar](preprints/streaming-sar/METHODS.md), [chirps](preprints/chirp-memory/METHODS.md) and [dilated filters](preprints/hankel-dilations/METHODS.md) describe the computational environments, checks and limitations. Total costs and energy use are unknown.
 
 ## License
 
 The original software in this repository, including the Lean proofs, numerical verification code, examples and build scripts, is licensed under the [Apache License, Version 2.0](LICENSE).
 
-The license does not cover the manuscript, its LaTeX source, figures, accompanying prose or numerical data. All rights in those materials are reserved by their respective rights holders. Third-party dependencies and external datasets retain their own terms.
+The license does not cover the manuscripts, their LaTeX source, figures, accompanying prose or numerical data. All rights in those materials are reserved by their respective rights holders. Third-party dependencies and external datasets retain their own terms.

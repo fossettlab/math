@@ -1,0 +1,158 @@
+\section{Dilation of a scalar polynomial}\label{sec:dilation}
+
+For a fixed polynomial $f(z)=\sum_{k=0}^L f_k z^k$ with complex
+coefficients, set $F_d(z)=f(z^d)$ and
+\[
+ R(f)=\min_{c\in\C}\ \max_{|z|=1}|f(z)-c|.
+\]
+A minimizing center exists by continuity and growth at infinity.
+Adding a constant to $f$ translates the curve without changing $R(f)$.
+This invariance matters because the current input is free.
+
+\begin{theorem}[Dilation]\label{thm:dilation}
+For $d\ge1$ and $\tau\ge0$, if $\tau\ge R(f)$ then $m_{F_d}^{\lin}(\tau)=0$.
+If $\tau<R(f)$ there is a constant $\gamma(f,\tau)>0$ such that
+\begin{equation}\label{eq:dilation}
+ \gamma(f,\tau)d\le m_{F_d}(\tau)\le m_{F_d}^{\lin}(\tau)\le Ld,
+ \qquad m_{F_d}^{\lin}(\tau)\ge d.
+\end{equation}
+In particular the optimal error with no state at all is $R(f)$, even
+for a time-dependent nonlinear output map and even for $d=1$.
+\end{theorem}
+
+Corollary~\ref{cor:quant} gives an explicit choice of $\gamma$.
+The same block reversal as in Section~\ref{sec:intervals} gives
+$K_{F_d}=K_f\otimes E_d$ and hence
+\[
+ m_{F_d}(\tau)\ge d\,n_f(\tau).
+\]
+This already implies linear growth when $\tau<\|K_f\|$. The additional
+range in the theorem is $\|K_f\|\le\tau<R(f)$. Indeed $\|K_f\|\le R(f)$
+by applying any direct multiplier and restricting the error to a cut.
+
+A minimizing center $c$ gives $\widehat y_n=c x_n$ by Parseval.
+The delay line gives the upper bound $Ld$. A constant polynomial is
+covered by the first assertion. Assume henceforth $\tau<R(f)$, so $L\ge1$.
+
+\subsection{The stationary bound by averaging over roots}
+
+As in Section~\ref{sec:several}, any stationary realization of dimension
+$s<d$ would give polynomials $P,Q$ of degree at most $s$, with $Q$
+nonvanishing on the circle and
+\[
+ |f(z^d) Q(z)-P(z)|\le\tau |Q(z)|,\qquad |z|=1 .
+\]
+Multiply by $\overline{Q(z)}$ inside the absolute value and average over
+$z^d=w$ for a fixed $|w|=1$. The averages of $|Q|^2$ and $P\overline Q$
+are the constants $D=\sum_k |Q_k|^2>0$ and $N=\sum_k P_k\overline{Q_k}$
+in coefficient notation. Indeed the nonconstant harmonics have orders
+of absolute value less than $d$, so their averages vanish. The triangle
+inequality gives $|f(w)-N/D|\le\tau$ for every $w$, contradicting
+the definition of $R(f)$. This argument uses no information about the
+signs or locations of the coefficients.
+
+For a general processor there is no rational function to average.
+We produce instead a collection of inputs on which every interior
+block sees the same entering state. Averaging their outputs will give
+a single center for a finite subset of the transfer curve.
+
+\subsection{Coincidence of boundary states}\label{sec:orbit}
+
+Let $p$ be prime and let $G$ be the group of $p$th roots of unity.
+Fix $T\ge2$. For an input consisting of $T$ consecutive blocks of length
+$d$, the processor still operates one sample at a time.
+
+\begin{lemma}\label{lem:orbit}
+Suppose $(T-1)(p-1)m<d$. There is a unit vector $x\in\C^d$
+such that for every $1\le t<T$ the state after $t$ blocks is the same
+for all inputs with blocks $\lambda_0 x,\ldots,\lambda_{T-1}x$,
+where each $\lambda_i$ can be any element of $G$. The common state
+may depend on $t$.
+\end{lemma}
+\begin{proof}
+\textit{Constant strings.}
+We use the classical Bourgin--Yang coincidence principle for a prime
+cyclic action. For the sphere form see the discussion following
+Corollary~6.4 in~\cite[p.~14]{fw}. We include the reduction to cyclic
+Borsuk--Ulam to make the dimension count explicit.
+
+Feed the constant block string $x,\ldots,x$ and concatenate the states
+at the first $T-1$ block boundaries into $E(x)\in\C^{(T-1)m}$.
+Continuity of every prefix map makes $E$ continuous on $S^{2d-1}$.
+Center the $p$-tuple $(E(\lambda x))_{\lambda\in G}$ by subtracting its
+mean in every coordinate. Its target is the vector space of tuples whose
+sum is zero, of complex dimension $(p-1)(T-1)m$.
+
+If $m=0$ the tuple vanishes identically. Otherwise, if the centered
+tuple never vanished, normalizing it would give an equivariant map
+\[
+ S^{2d-1}\longrightarrow S^{2(p-1)(T-1)m-1}.
+\]
+Here $\xi\in G$ acts on the domain by $x\mapsto\xi x$ and on tuples
+by $(v_\lambda)_\lambda\mapsto(v_{\lambda\xi})_\lambda$.
+Both actions are free on the spheres. Each nonidentity permutation is
+a full cycle by primality. A fixed tuple would be constant and centered,
+hence zero. The cyclic Borsuk--Ulam theorem \cite[Borsuk--Ulam Theorem, p.~2]{singh} forbids
+this map from a higher to a lower dimensional sphere. We have found an
+$x$ with $E(\lambda x)$ independent of $\lambda$.
+
+\textit{Arbitrary strings.}
+Coincidence on the constant strings gives equality
+of states after the first block for every choice of its phase. Suppose
+equality holds after $t-1$ blocks for arbitrary phase strings. Append
+a block with phase $\lambda$. The clock, entering state and new block
+now agree with the corresponding data in the constant string of phase
+$\lambda$. Determinism gives the same next state, and the coincidence
+for constant strings removes the dependence on $\lambda$. Induction
+proves the assertion.
+\end{proof}
+
+\subsection{One center for all sampled frequencies}
+
+Write $R_p=\min_c\max_{z\in G}|f(z)-c|$ and $K=\sum_k k|f_k|$.
+Every point of the circle is within angular distance $\pi/p$ of $G$,
+so $R(f)\le R_p+\pi K/p$. Choose a prime $p$ large enough that
+$R_p>\tau$, then choose an integer $T>L$ such that
+\begin{equation}\label{eq:margin}
+ (T-L)R_p^2>T\tau^2 .
+\end{equation}
+Neither choice depends on $d$ or the processor. We claim that
+$\gamma(f,\tau)=1/((T-1)(p-1))$ works.
+
+Suppose $m<\gamma(f,\tau)d$ and take $x$ from Lemma~\ref{lem:orbit}.
+The approximate output on block $t$, numbered from zero, depends only
+on $t$ and that block's phase $\mu$ because all possible entering
+states agree. Denote this vector by $Y_t(\mu)$. When $m=0$ this
+independence is automatic for any unit $x$, so the argument below
+also proves the zero-state assertion directly. The processor is free
+to use its entire state during the block.
+
+For each fixed $z\in G$ test the $T$ input blocks
+$\lambda z^{-t}x$, $0\le t<T$, with zero continuation. Average over
+a uniformly chosen initial phase $\lambda\in G$. Every input has
+squared norm $T$. For $L\le t<T$ its exact output is
+$\mu f(z)x$, with $\mu=\lambda z^{-t}$ uniform on $G$. Form
+\[
+ c=\frac{1}{(T-L)p}\sum_{t=L}^{T-1}\sum_{\mu\in G}
+           \overline\mu\,x^*Y_t(\mu).
+\]
+This number is independent of $z$. Project the errors on the unit vector
+$\mu x$ in each block and use the mean-square inequality over $t,\mu$.
+It follows that
+\[
+ (T-L)|f(z)-c|^2
+ \le \sum_{t=L}^{T-1}\frac1p\sum_{\mu\in G}
+               \|\mu f(z)x-Y_t(\mu)\|^2
+ \le T\tau^2 .
+\]
+The second inequality averages \eqref{eq:gain} and discards the initial
+and tail errors. All averages are finite, so no measurability hypothesis
+on the output map is required. Maximizing over $G$ contradicts
+\eqref{eq:margin}. This proves Theorem~\ref{thm:dilation}.\hfill$\square$
+
+For $f(z)=az+8z^3$ the two values at $\pm1$ show $R(f)=8+a$.
+Corollary~\ref{cor:one} therefore exhibits the loss of uniformity in
+$\gamma$ as $\tau$ approaches $R(f)$. At the fixed tolerance 13,
+Theorem~\ref{thm:pair} gives the sharper limiting coefficient $1/4$.
+
+\input{threshold}

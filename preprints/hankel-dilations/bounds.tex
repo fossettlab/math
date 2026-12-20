@@ -1,0 +1,261 @@
+\section{A pair with identical Hankel singular values}\label{sec:intervals}
+
+For $J\ge1$ let $S_J$ have ones immediately above the diagonal and
+zeros elsewhere. Define
+\[
+ U_J=8I_J+a S_J,\qquad
+ u_J=\|U_J\|_2,\qquad
+ \ell_J=\sqrt{97+16a\cos(\pi/(J+1))}.
+\]
+Here and below the matrix norm is the largest singular value.
+
+\begin{theorem}\label{thm:pair}
+For every $d\ge1$ the cuts of $A_d$ and $B_d$ have the same $3d$ singular
+values, the largest being $(17+\sqrt{33})/2$. For every integer $J\ge1$
+the interval $[u_J,\ell_J)$ is nonempty. The lower bound
+$m_{A_d}(\tau)\ge\lceil d/J\rceil$ holds for all $\tau<\ell_J$ and
+the upper bound $m_{A_d}^{\per}(\tau)\le\lfloor d/J\rfloor+1$ holds
+for all $\tau\ge u_J$. Throughout their overlap,
+\begin{equation}\label{eq:price}
+ \left\lceil\frac dJ\right\rceil
+ \le m_{A_d}(\tau)\le m_{A_d}^{\per}(\tau)
+ \le \left\lfloor\frac dJ\right\rfloor+1,
+ \qquad m_{A_d}^{\lin}(\tau)=d .
+\end{equation}
+In addition,
+\begin{align*}
+ m_{A_d}^{\lin}(\tau)&=d &&(8\le\tau<8+a),\\
+ m_{A_d}(\tau)&=d &&(8\le\tau<u_2).
+\end{align*}
+For $\tau\ge13$ all three minima for $B_d$ vanish. In particular,
+$u_4<13<\ell_4$, so both cut counts vanish at a tolerance for which the
+two unrestricted minima differ by $d/4+O(1)$.
+\end{theorem}
+
+For fixed $J$ the ratio of the stationary linear minimum to the unrestricted
+minimum tends to $J$. The integer bounds agree when $J$ does not divide
+$d$. For $J\ge2$ and a multiple of $J$ the possible difference is one.
+When $J=1$, the stationary realization with $d$ coordinates
+attains the lower bound.
+
+\subsection{The common spectrum}
+
+With real taps $p,q,8$ at the three delays, the cut is
+\[
+ \begin{pmatrix}p&q&8\\ q&8&0\\ 8&0&0\end{pmatrix}\otimes E_d,
+\]
+where $E_d$ reverses $d$ coordinates. Indeed inside each $d$-square
+only the antidiagonal can have a nonzero entry. Summing squared minors
+of each size in the three-square factor gives the elementary symmetric
+functions of its squared singular values,
+\[
+ p^2+2q^2+192,\qquad
+ (8p-q^2)^2+128q^2+3\cdot8^4,\qquad 8^6 .
+\]
+Both $(p,q)=(a,0)$ and $(1,4)$ therefore give the cubic
+$X^3-225X^2+14400X-262144$, with each root repeated $d$ times for the
+full cut. In the first case coordinates 1 and 3 form a symmetric
+two-square block with eigenvalues $(a\pm17)/2$. The remaining eigenvalue
+is 8. This gives the asserted maximum. For $B_d$ the triangle inequality
+for the three shifted copies of the input gives gain at most
+$1+4+8=13$, as required for the zero processor.
+
+\subsection{The two endpoints}
+
+Define $R_J:\C^J\to\C^{J+1}$ by
+\[
+ (R_J w)_i=a w_i+8w_{i-1},\qquad 0\le i\le J,\qquad w_{-1}=w_J=0 .
+\]
+The diagonal of $R_J^*R_J$ is 97 and its adjacent entries are $8a$.
+The vectors with entries $\sin((i+1)k\pi/(J+1))$, $0\le i<J$,
+$1\le k\le J$, diagonalize it. Its largest eigenvalue is $\ell_J^2$.
+The square matrix $U_J$ results from dropping the first output of $R_J$.
+Thus $U_J^*U_J=R_J^*R_J-33e_1e_1^*$, with $e_1$ the first coordinate.
+Equality of the top eigenvalues would require a top sine vector with
+zero first component. We have
+\[
+ 8\le u_J<\ell_J\le u_{J+1}<8+a ,
+\]
+where the middle weak inequality follows by restricting $U_{J+1}^*U_{J+1}$
+to its last $J$ coordinates. Both endpoints tend to $8+a$.
+
+For $J=4$ the successive leading principal minors of $169I-U_4^*U_4$
+are $105,5448,170496,769536$, all positive. Meanwhile $(1,2,2,1)$
+has squared gain $97+64\sqrt{33}/5>169$ under $R_4$. This locates
+13 strictly inside the fourth interval. In fact the difference between
+the two minima persists for an open interval about 13. The polynomial
+$b(z)=z+4z^2+8z^3$ attains modulus 13 on the circle only at $z=1$,
+by equality in the triangle inequality. On a closed arc about 1 its real
+part exceeds 1. Subtracting a small positive constant decreases the
+squared modulus uniformly there. Off the arc, compactness leaves a
+strict margin below 13. Thus even a slightly smaller tolerance permits
+a direct multiplier for $B_d$.
+
+\input{finite}
+\paragraph{A finite comparison.}
+Take $d=101$ so that none of $2,\ldots,6$ divides $d$. The resulting
+dimensions are exact. Each column below uses the same filter $A_{101}$.
+\[
+\begin{array}{lrrrrrr}
+ \toprule
+ \finiteRows
+ \bottomrule
+\end{array}
+\]
+The first column uses $8\le11<u_2$. For the other columns, in order
+$J=2,\ldots,6$, check the leading minors of the two shifted Gram
+matrices at $t=\tau^2$. Starting with $D_0=1$, use
+\[
+ D_1=t-h,\qquad D_k=(t-97)D_{k-1}-2112D_{k-2}.
+\]
+For $h=64$ all minors through $J$ are positive, while for $h=97$ the
+last one is negative. These are rational checks of $u_J<\tau<\ell_J$.
+Thus, for instance, a periodic processor needs exactly 26 coordinates
+at 13 and no continuous prefix encoder can do better.
+
+\section{Observing the stream at several times}\label{sec:several}
+
+A processor can remember different information at different times.
+To get a lower bound we put several of its states in one continuous map.
+We use the following form also for vector inputs.
+
+\begin{lemma}\label{lem:several}
+Restrict inputs to the union of $r$ disjoint finite time intervals,
+listed chronologically. Observe exact outputs only in the zero-input
+gaps immediately following these intervals, including the final zero
+continuation. For a linear target let $K$ map those inputs, or any
+linear subspace of them with the inherited norm, to the observed outputs.
+If $m_i$ is the available state dimension after the last sample of
+interval $i$ and before the next input, then
+\[
+ r m\ \ge\ \sum_{i=1}^r m_i\ \ge\ \#\{k:\sigma_k(K)>\tau\}.
+\]
+\end{lemma}
+\begin{proof}
+Let the count be $s>\sum_i m_i$. On the unit sphere of the corresponding
+right singular subspace, concatenate the states after the $r$ intervals.
+This gives a continuous map from $S^{2s-1}$ to $\mathbb R^{2\sum_i m_i}$.
+Borsuk--Ulam identifies two antipodal inputs. After each matching state
+the intervening inputs are all zero, so the two approximate output vectors
+agree on every observed sample. The exact vectors are antipodes of norm
+strictly greater than $\tau$. Their distance exceeds $2\tau$, contradicting
+\eqref{eq:gain}. The proof needs no regularity of the decoder.
+\end{proof}
+
+For linear processors the approximate map to the observed outputs
+factors through the direct sum of the recorded states. Its rank is at
+most $\sum_i m_i$, so the same conclusion follows by the singular-value
+minimax principle.
+
+For $r=1$ and a past of length $H$ this proves the cut bound. For $A_d$
+divide time into blocks of $d$ samples starting at zero. Take a unit top
+right singular vector $w$ of $R_J$ and place $w_i x$ in block $2i$ for
+$0\le i<J$, with $x\in\C^d$. All other blocks vanish. The input norm
+is $\|x\|$. The exact output on the odd blocks $1,3,\ldots,2J+1$ equals
+$(R_J w)\otimes x$, of norm $\ell_J\|x\|$. The last of these blocks
+belongs to the final zero continuation. Thus a $d$-dimensional subspace
+has observed gain $\ell_J>\tau$. Lemma~\ref{lem:several} gives $Jm\ge\sum_i m_i\ge d$. Shifting
+the experiment after any initial string of zeros gives the same
+inequality at every corresponding progression of boundary times.
+
+For example, at tolerance 13 we can use the vector from the principal
+minor test. The coefficients of $x/\sqrt{10}$ are
+\[
+\begin{array}{c|cccccccccc}
+ \text{Block}&0&1&2&3&4&5&6&7&8&9\\\hline
+ \text{Input}&1&0&2&0&2&0&1&0&0&0\\
+ \text{Output}&0&a&0&2a+8&0&2a+16&0&a+16&0&8
+\end{array}
+\]
+The four recorded states follow blocks $0,2,4,6$. Ignoring block 9
+would change the gain test.
+
+\subsection{A periodic linear processor}\label{sec:periodic}
+
+Write each sample index uniquely as $n=bd+r$, $0\le r<d$.
+Keep a sample for $d$ time steps if its mask is one, using
+\[
+ M_n=\mathbf 1_{\{r\equiv\lfloor b/2\rfloor\pmod J\}},\qquad
+ \widehat y_n=a M_{n-d}x_{n-d}.
+\]
+The mask has period $2Jd$. Extend inputs by zero before the start and
+use this same rule on the integer line. Reindex the error by $3d$ to get
+\[
+ y_{n+3d}-\widehat y_{n+3d}
+   =8x_n+a(1-M_{n+2d})x_{n+2d}.
+\]
+On a fixed residue modulo $2d$ the within-block index $r$ is fixed and
+$\lfloor b/2\rfloor$ advances by one at each step. One link in every
+$J$ consecutive links vanishes. Cutting each chain at its missing links
+makes the error an orthogonal sum of copies of $U_J$. Reindexing and
+zero extension preserve the norm, including the tail. The error is
+therefore at most $u_J\|x\|$.
+
+\paragraph{Peak storage.}
+After emitting the output and inserting the current sample, the live
+values have selected indices in $[n-d+1,n]$. Such a window consists
+of a suffix of one block and a prefix of the next. Begin with the count
+in the old block and replace its prefix by the new prefix of the same
+length. If the selected class stays fixed, the count is at most
+$\lceil d/J\rceil$. If it advances without wrapping, the prefix count
+cannot increase, since each new selected residue has a predecessor one
+smaller. At wrap the old class $J-1$ has $\lfloor d/J\rfloor$ members
+and the new prefix gains at most one. This also covers $J>d$.
+
+Store selected values in time order with zeros for unused slots.
+A selected value due now is read before its slot is released. The clock
+fixes all locations and moves, so these are periodic linear updates of
+the stated dimension. Before startup zeros may occupy the designated
+locations for negative indices. There is no extra stored address or
+block buffer.
+
+\paragraph{Averaging the schedule.}
+Uniformly averaging the $2Jd$ shifts preserves the gain bound by
+convexity. As each sample is retained in a fraction $1/J$ of the
+shifts, the average has transfer $(a/J)z^d$. Its cut has rank $d$,
+so realizing this average exactly costs $d$ coordinates. Thus the
+average can lose the storage saving of an individual schedule.
+
+\subsection{The stationary linear minimum}
+
+Keeping just $a z^d$ costs $d$ coordinates and leaves gain error 8.
+For the converse suppose an $s$-state stationary linear processor satisfies
+\eqref{eq:gain}. Its transfer
+\[
+  D+zW(I-zU)^{-1}V=P(z)/Q(z)
+\]
+has numerator and denominator degrees at most $s$ by the adjugate
+formula. The impulse response is square summable by \eqref{eq:gain}.
+After cancellation there are no poles in the closed disk. Indeed the
+power series is analytic in the disk and grows at most as
+$O((1-|z|^2)^{-1/2})$ by Cauchy--Schwarz, excluding even a simple
+boundary pole. The impulse response is then absolutely summable.
+Long inputs $x_n=z^{-n}$ on $0\le n<N$, zero elsewhere, imply
+$|A_d(z)-P(z)/Q(z)|\le\tau$ at every $|z|=1$, since the mean squared
+error on the first $N$ samples tends to the squared modulus.
+
+At $z=\exp(i\pi k/d)$, $0\le k<2d$, the target is $(-1)^k(8+a)$.
+Since $\tau<8+a$, the real trigonometric polynomial
+$\operatorname{Re}(P\overline Q)$ alternates strictly in sign. It has at
+least $2d$ distinct zeros around the circle. Multiplication by $z^s$
+gives a nonzero ordinary polynomial of degree at most $2s$, so $s\ge d$.
+This proves the stationary formula throughout $[8,8+a)$.
+Finally $u_2=(17+\sqrt{33})/2$ by diagonalizing $U_2^*U_2$.
+On $[8,u_2)$ the single-cut count equals $d$, settling the unrestricted
+minimum there as well. This completes the proof of Theorem~\ref{thm:pair}.\hfill$\square$
+
+For $d\ge3$ the periodic upper bound at $u_2$ is already strictly
+less than $d$, so the first saving over the stationary linear minimum
+as $\tau$ increases from 8 occurs at $u_2$. At the gaps
+$\ell_J\le\tau<u_{J+1}$ for $J\ge2$, the same proofs give only
+$\lceil d/(J+1)\rceil\le m_{A_d}(\tau)\le\lfloor d/J\rfloor+1$.
+
+\begin{corollary}\label{cor:one}
+For $d\ge4$, at $\tau=u_{d+1}$ the minima for $A_d$ are
+$m_{A_d}=m_{A_d}^{\per}=1$ and $m_{A_d}^{\lin}=d$, while $m_{B_d}=0$.
+\end{corollary}
+\begin{proof}
+Use $J=d+1$ in \eqref{eq:price} and $u_{d+1}\ge\ell_4>13$.
+\end{proof}
+Here the tolerance tends to $8+a$. The factor of four at tolerance 13
+uses a fixed target polynomial before dilation and a fixed tolerance.

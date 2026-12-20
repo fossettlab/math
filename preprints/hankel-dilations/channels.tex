@@ -1,0 +1,77 @@
+\section{A positive common count with two channels}
+
+The scalar example makes the entire cut fit under the tolerance.
+A second channel lets us ask whether the gap survives when the common
+count itself grows. The encoder may mix the channels arbitrarily.
+
+\begin{proposition}\label{prop:channels}
+At tolerance 13 the two targets
+\[
+ F=\operatorname{diag}(A_d,\lambda z^d),\qquad
+ G=\operatorname{diag}(B_d,\lambda z^d),\qquad \lambda>13 ,
+\]
+have identical cut singular values and $n_F=n_G=d$. Their minima satisfy
+\[
+ m_G=m_G^{\lin}=d,\qquad
+ d+\lceil d/4\rceil\le m_F\le m_F^{\per}\le d+\lfloor d/4\rfloor+1 .
+\]
+\end{proposition}
+\begin{proof}
+The additional channel contributes $d$ singular values equal to $\lambda$
+and otherwise zeros. Delaying this channel exactly while ignoring the first
+suffices for $G$, and the cut bound proves optimality. For $F$, combine
+the same delay with the periodic processor in Section~\ref{sec:periodic}.
+The norm on the two channels is the Hilbert direct sum, so the total
+error satisfies the same guarantee.
+
+For the lower bound, put $(1,2,2,1)/\sqrt{10}$ times one arbitrary
+$d$-vector in the first channel on blocks $0,2,4,6$. Place four
+independent $d$-vectors in the second channel on the same blocks.
+All other inputs vanish. The resulting subspace has complex dimension
+$5d$. All outputs are observed in the gaps and final tail. The first
+channel has gain squared $97+64\sqrt{33}/5$ on this subspace of first
+inputs and the second channel has gain $\lambda$. Both gains exceed 13.
+Lemma~\ref{lem:several} forces $4m\ge5d$, including for a joint encoder.
+\end{proof}
+
+\section{Scope and remaining questions}
+
+At fixed tolerance 13 the unrestricted state fractions for $A_d$ and
+$B_d$, divided by the maximum lag $3d$, tend to $1/12$ and $0$. A rule
+using the entire cut spectrum as its only input must therefore err by
+order $d$ on at least one of the two targets. The stationary linear
+fraction for $A_d$ is $1/3$. This second gap already occurs between
+two classes of linear realizations. Linearity matters here. A nonlinear
+time-independent update with one extra coordinate can store its
+own clock, increment it from zero and simulate the periodic updates.
+The state is still continuous in the input prefix at every fixed time.
+This simulation uses a distinguished start and makes no assertion about
+nonlinear input--output maps that must commute with all shifts.
+
+The example leaves a one-coordinate ambiguity at multiples of $J\ge2$
+and says little about levels between the intervals in
+Theorem~\ref{thm:pair}. A scalar pair with a positive common count and
+a gap of order $d$ would strengthen Proposition~\ref{prop:channels}.
+For general dilations the threshold in Theorem~\ref{thm:dilation}
+is exact. Below it the general estimates lose a factor of order
+$\delta^{-1/2}$ for nonlinear processing relative to the linear
+lower bound. The loss comes from sampling the circle by a prime cyclic
+group. Whether a stronger bound holds without linearity remains open
+for a general polynomial.
+
+\paragraph{Code and data availability.}
+The \href{https://github.com/fossettlab/math/tree/main/preprints/hankel-dilations}{source and computational supplement}
+include the table, the schedule checks and replication instructions
+in \texttt{METHODS.md}. All filters are specified in the text.
+
+\newpage
+\section*{Tool and computational resource disclosure}
+OpenAI Codex developed the arguments and prepared the manuscript.
+Claude Fable~5.2 suggested the enclosing-radius question and the use
+of cyclic symmetry. It also reviewed the equal-spectrum construction,
+the dilation argument, the quantitative bounds and related work.
+Python 3.12.16 integer and rational checks tested the cubic, the level-13 inequalities,
+the finite comparison at $d=101$ and all 2,048 periodic schedules with $1\le d\le64$ and $1\le J\le32$.
+Numerical checks also tested the sine weights. The proofs hold
+for arbitrary integers in the stated ranges without
+using those calculations. Total computing cost and energy use are unknown.

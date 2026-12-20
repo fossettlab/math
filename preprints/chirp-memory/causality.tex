@@ -1,0 +1,117 @@
+\section{Singular values on a finite path}
+
+Fix $j$. Theorem~\ref{thm:path} in Appendix~\ref{app:red} works with the doubled Hankel cut, including the actual added lags described in \S4. For any fixed area allowance $\eta>0$, up to a perturbation of rank at most $\eta H+O_{\eta,j,c}(\sqrt H)$ and a second of norm $O_{\eta,j,c}(\varepsilon^{j+1})$, it gives the following direct sum with sample density $H\,dy\,dv$.
+
+At a frequency $v$, write $q=q(v)$.
+For $0<y<q(v)$ use integer indices $i$ for positions $y+iq$. The input interval is $[0,2)$, the output interval $[-1,1)$. The unmodified cut can be nonzero only on $[0,1)\times[0,1)$, since its auxiliary lag satisfies $0\le n-s<H$. The larger windows accommodate the added delays. There are $m$ positions common to the two windows, labeled $0,\ldots,m-1$. Write $d_H=\varepsilon D+O(\varepsilon^3)$ and $g_H=g+O(\varepsilon^2)$ on each retained band with $g_H=0$ off the sweep. The matrix on a path, with output $i$ and input $s$, is
+\[
+A_{is}=g_H\ind_{\{i=s+1\}}+d_H\ind_{\{i=s\}}+
+\varepsilon^j c\,\mathbf 1_{\{i=s-(j-1)\}}. \tag{3}\label{eq:path}
+\]
+In these coordinates a physical lag $H-l$ acts at displacement
+$l/H$. The diagonal in (3) comes from the endpoint $l=0$ and nearby
+terms. Interior stationary phase gives the forward step $q$. A backward
+step of length $(j-1)q$ in this matrix corresponds to a \emph{longer}
+positive delay in the filter. The sharp cut has $c=0$. The correction $c$ will be smooth with compact support in the open region $L_j(q)>0$, away from frequency zero and the sweep ends. In particular for $j\ge2$ it can be nonzero only when
+\[
+\frac1{j+1}<q<\frac1{j-1}.
+\]
+On the retained rectangles $m$ is bounded, $D$ is bounded above and away from zero, and the same holds for $g$ in the active interval. Constants may depend on the fixed guards. The proof retains the higher terms in $d_H,g_H$ through the reduction. Merely ignoring a local $O(\varepsilon^3)$ remainder would be insufficient from $j=3$ onward.
+
+\subsection{Sharp singular values}
+
+For $c=0$ the only nonzero block has size $m\times m$, diagonal $d_H$ and first subdiagonal $g_H$. For $m\ge2$ there are $m-1$ singular values $|g_H|+O(\varepsilon)$ by comparison with the shift, uniformly on the finitely many retained bands at fixed $\eta$~\cite[cf.\ Proposition~4.3]{gong}. Their product and the exact determinant $d_H^m$ give the remaining singular value
+\[
+\sigma_{\rm last}=\varepsilon^m W_m(v)(1+O_\eta(\varepsilon)).
+\]
+For $m=1$ this is just $|d_H|$, including inactive frequencies. At level $b\varepsilon^j$ we therefore count $m$ directions for $m<j$, $m-1$ for $m>j$, and $j-1$ plus the weight test when $m=j$ away from the tie level. Section~4 inserts a fixed margin before passing to the limit.
+
+\subsection{Elimination for the corrected upper bound}
+
+Write $k=j-1$. The coefficient $c$ is the same on every path at one frequency. We show a rank of $m-\ind_{\{m\ge j\}}$ suffices to error $O_\eta(\varepsilon^{j+1})$, except for one additional direction when $m=j$ and the cancellation below is not imposed.
+
+\textbf{Case $m<j$.} If $c=0$ retain the full common block. Otherwise $kq<1$ implies $m\ge k$, since $y+(k-1)q<kq$. Hence $m=k$. Pivot on the full common block $B$. It is unchanged by a return shift of $k$ and $\|B^{-1}\|=O(\varepsilon^{-m})$ by the finite geometric series for the inverse of a bidiagonal matrix. The two off-block couplings cost $O(\varepsilon^j)$. There is no direct entry from an exterior input $s\ge m$ to an exterior output $i<0$, since $i=s-k\ge0$. The residual after elimination is $O(\varepsilon^{2j-m})=O(\varepsilon^{j+1})$. The multipliers differ from identity by $O(\varepsilon)$. The restriction on the support of $c$ ensures this argument. On paths with $m<k$ an unrestricted correction could introduce exterior-to-exterior entries of order $\varepsilon^j$. For example at $j=3$, $q=3/4$, $y=1/2$, the unrestricted multiplier before lag truncation would send the input at $y+q=5/4$ to the output at $y-q=-1/4$ directly, on a path with just one common position. This persists on an open set. The corresponding physical delay would also exceed $2H$, invalidating the small-tail estimate used below.
+
+\textbf{Case $m\ge j$ with $m\ge2$.} Pivot on rows $1,\ldots,m-1$ and columns $0,\ldots,m-2$. At $c=0$ the pivot is $E_0=g_H I+d_H S$ with $S$ the upper shift. It has bounded inverse. Denote the other blocks by $F$,$G$,$R$ so the residual is $R-GE^{-1}F$. At zero correction the only possible residual entry is at row 0, column $m-1$, and equals
+\[
+-d_H^2(E_0^{-1})_{1,m-1}
+=(-1)^{m-1}\frac{d_H^m}{g_H^{m-1}} \tag{4}
+\]
+using one-based indices \textbf{inside} the pivot inverse. This follows by expanding the inverse through $S^{m-2}$. It fixes the sign, which the determinant alone would not determine.
+
+The return term changes the pivot and each other block by $O(\varepsilon^j)$. The new inverse is bounded and differs by $O(\varepsilon^j)$ by the resolvent identity. Both old and new $F$ and $G$ are $O(\varepsilon)$, so $GE^{-1}F$ changes by only $O(\varepsilon^{j+1})$. In $R$ a return entry must satisfy $i\le0$, $s\ge m-1$, $s-i=j-1$. Thus it exists only at $m=j$, precisely at $(0,m-1)$. When $m>j$ the entire residual is $O(\varepsilon^{j+1})$. When $m=j$ it is, up to that error, the single entry
+\[
+\varepsilon^j\left[c+(-1)^{j-1}D^j/g^{j-1}\right]. \tag{5}\label{eq:res}
+\]
+In passing from (4) to (5) we used
+\[
+\frac{d_H^j}{g_H^{j-1}}-\varepsilon^j\frac{D^j}{g^{j-1}}
+=O_{\eta,j}(\varepsilon^{j+2}).
+\]
+Indeed $d_H/\varepsilon=D+O_\eta(\varepsilon^2)$ and $g_H=g+O_\eta(\varepsilon^2)$ with $|g|$ bounded below on the active bands. For fixed $j$ the rational function of these two arguments has bounded first derivatives there for large $H$. Thus even the order-$\varepsilon^3$ endpoint correction does not change the leading coefficient for $j=3$.
+
+Retain the entry in (5) at cost one unless its coefficient is zero. The triangular elimination factors and their inverses have norm at most $1+O(\varepsilon)$, so restoring them preserves the stated norm error. For $m=j=1$ the single entry is $d_H+\varepsilon c$, giving (5) with denominator one. These arguments cover every path, including all extra rows and columns of the extended filter.
+
+\section{Causal approximation at the critical tolerance}
+
+For any given $q$, the starts producing at least $j$ positions satisfy $0<y<q$ and $y+(j-1)q<1$, a set of length $T_j(q)$. Equivalently, $T_j=R_{j-1}-R_j$ for the interval overlap $R_l=(1-lq)_+$, as in the geometric factor of~\cite[eq.~(12)]{fc}. The exact-$j$ starts have length $L_j(q)$. The translated positions cover $[0,1)$ once, so $\int_0^q m\,dy=1$. In particular $P_0=1-\int_0^1q(v)\,dv=\int_0^1p(u)\,du$ by the area formula for inverse functions. Integrating the rank $m-\ind_{\{m\ge j\}}$ gives $P_{j-1}$. These identities explain both terms of (2).
+
+\subsection{Singular-value counts under perturbations} Write $N_X(t)$ for the number of singular values of $X$ strictly greater than $t$. If $A=B+K+E$ with $\operatorname{rank}K\le r$ and $\|E\|\le e<t$, then
+\[
+N_B(t+e)-r\ \le\ N_A(t)\ \le\ N_B(t-e)+r .
+\]
+Intersect the strong subspace of $B$ at $t+e$ with the kernel of $K$. Its dimension drops by at most $r$, and on every nonzero vector of this intersection $A$ still has gain strictly above $t$. This gives the first inequality by min-max. For the second, intersect the strong subspace of $A$ at $t$ with the same kernel and use the gain of $B$ above $t-e$. Multiplication on the outside by the two isometries as in the reduction only pads the singular values with zeros.
+
+\subsection{Lower bound} First fix a margin $\gamma>0$ so the level $b+\gamma$ has zero tie mass. Apply the reduction with $c=0$ on a fixed set of rectangles. On each active rectangle $\inf |g|>0$, and their number is fixed until after the $H$ limit. The $m-1$ strong values and the last value for $m<j$ clear the threshold. Count the last value for $m=j$ wherever $W_j>b+\gamma$. For a retained rectangle $J\times I$ with $m=j$, every $v$ in its frequency band has $L_j(q(v))\ge |I|>0$. Consequently the ordinary Lebesgue measure of $\{v\in J: W_j(v)=b+\gamma\}$ is at most its $L_j(q)\,dv$ measure divided by $|I|$, hence zero. The weight is continuous on the closed band. The indicator can be discontinuous only on this null set and possibly at the two band endpoints, so is Riemann integrable. The same argument applies below to $b-2\delta$. The norm error is $o(\gamma\varepsilon^j)$ and interlacing loses at most $\eta H+O_{\eta,j,c}(\sqrt H)$ dimensions. The rank contribution of the omitted set is bounded by its common-position mass, at most $\eta$. Pass to the limit in $H$, then remove the area allowance and let $\gamma$ decrease to zero through admissible margins. This gives the left side of (2). Counting from below $b$ gives the corresponding upper bound for the cut alone.
+
+\subsection{Correction of the weak directions} Fix $0<2\delta<b$ so $b-2\delta$ has zero tie mass. On the frequency region $L_j(q(v))>0$ let $\chi=\theta\circ W_j$, with
+\[
+\theta(w)=\frac{s(b-\delta-w)}{s(b-\delta-w)+s(w-b+2\delta)},\qquad
+s(t)=\begin{cases}\exp(-1/t)&t>0,\\0&t\le0.\end{cases}
+\]
+The denominator is positive. This smooth mask is one for $W_j\le b-2\delta$ and zero for $W_j\ge b-\delta$. In particular it is identically one if the whole contributing range lies below the inner threshold. For fixed margins its derivatives are bounded on each compact retained band by positivity of $|a|,p'$ and smoothness of the weight there. Use a second smooth cutoff $\zeta$ taking values in $[0,1]$, compactly supported inside that region away from $0,p(1),1$, equal to one except on strips of total frequency length at most $\nu$. Extend by zero to define
+\[
+c(v)=(-1)^j\zeta(v)\chi(v)\frac{D(v)^j}{g(v)^{j-1}}.
+\]
+As usual the denominator is one for $j=1$. Then $\|c\|_\infty\le b-\delta$. On the retained part of the weak set this cancels (5) with its complex phase. For $j=3$ it is a \textbf{negative} $D^3/g^2$ correction with a two-step return. On this band the common positions have $m=2,3$ or 4. At $m=2$ both exterior couplings survive, but their residual is $O(\varepsilon^6\varepsilon^{-2})=O(\varepsilon^4)$. At $m=3$ the pivot inverse has upper-right entry $-d_H/g_H^2$, giving the positive uncorrected term $d_H^3/g_H^2$. At $m=4$ the residual is already $O(\varepsilon^4)$. For $j=2$ it is a positive $D^2/g$ correction with a one-step return.
+
+Let $U_H(v)=e(H\phi(v))$ and
+\[
+C_H(v)=c(v)U_H(v)^{-k},\quad
+C_{H,l}=\int_0^1 C_H(v)e(lv)\,dv,\qquad k=j-1.
+\]
+Add $\varepsilon^j C_{H,l}$ at physical lag $H-l$ for $-H\le l<0$ when $j\ge2$. For $j=1$ keep $-H\le l<H$. Thus all lags are positive and the new maximum lag is at most $2H$, \textbf{independent of $j$}. For $j\ge2$ the support satisfies $0<kq<1$ with fixed margins. The phase derivative in the coefficient integral is $l+kHq(v)$, of magnitude at least a constant times $H+|l|$ on omitted indices. Repeated integration by parts gives omitted absolute sum $O_N(H^{-N})$ for any $N$ by increasing the number of integrations. For $j=1$ this follows from ordinary Fourier decay. Hence the transfer change is, up to a negligible tail, $\varepsilon^j e(-Hv) C_H(-v)$, with supremum at most $(b-\delta+o(1))\varepsilon^j$. Parseval applied to the product with the input transform gives the same bound on the full sequence gain.
+
+The corrected cut, with the stated Fourier truncation, is the operator
+in Theorem~\ref{thm:path}. Retain a last direction for $m=j$ wherever $W_j>b-2\delta$ or the cutoff $\zeta$ can differ from one in the exceptional strips. The integration argument above and (5) give a matrix approximation to the full corrected cut of error $O_{\eta,\nu,\delta,j}(\varepsilon^{j+1})$ and rank fraction at most
+\[
+F_j^{>}(b-2\delta)+\nu+O(\eta)+o(1).
+\]
+This approximation is only used to bound a singular value. We still need a processor.
+
+\subsection{Conversion to a stable realization}
+
+We record the conversion in a form that also applies to the finite
+example. The proof separates the gain charged for changing the target
+from the gain charged for approximating the changed target.
+
+\begin{lemma}\label{lem:conversion}
+Suppose a scalar filter supported on lags $0,\ldots,M$ has a rank-$r$
+approximation to its cut with operator error at most $\lambda$.
+For each $0<\rho<1$ it admits a stable stationary linear realization
+of dimension at most $r$ with gain error at most
+$\rho^{-2M}\operatorname{arctanh}(\rho)\lambda$.
+\end{lemma}
+\begin{proof}
+Write $w_l$ for the physical taps of positive lag with support through $M$. If their Hankel matrix has rank-$r$ approximation error at most $\lambda$, weighting each tap by $\rho^{-l}$ for $0<\rho<1$ increases this bound by at most $\rho^{-2M}$. Indeed apply row and column weights $\rho^{-i},\rho^{-s-1}$ on the finite square, where $l=i+s+1$, and pad by zero. The Adamjan--Arov--Kre\u{\i}n theorem~\cite{aak}, in the form of~\cite[Theorem~6.1]{pel}, supplies a Hankel approximation $\Gamma_z=(z_{i+s+1})$ of rank at most $r$ within this bound.
+
+Let $e_l=\rho^{-l}w_l-z_l$. The derivative of $\sum_{l\ge1}e_l x^l$ is $u(x)^T\Gamma_e u(x)$ with $u(x)=(1,x,x^2,\ldots)^T$. It is bounded in modulus by $\rho^{-2M}\lambda/(1-|x|^2)$ inside the disk. Radial integration and Parseval give a gain error at most $\rho^{-2M}\operatorname{arctanh}(\rho)\lambda$ for the damped taps $\rho^l z_l$. Their stable state space is the column span of $\Gamma_z$. Emit the first old entry plus the direct term and update by the backward shift times $\rho$ plus $\rho$ times the first column times the current input. The shift preserves that span and is contractive there. Explicitly, with $L$ the backward shift and $z=(z_1,z_2,\ldots)^T$, the state recursion and output are
+\[
+  s_{t+1}=\rho Ls_t+\rho z x_t,\qquad
+  \widehat y_t=(s_t)_1+h_0x_t .
+\]
+This gives an admissible stationary linear realization.
+\end{proof}
+
+Apply Lemma~\ref{lem:conversion} to the corrected filter with $M=2H$.
+With $\rho=\exp(-1/M)$, the extra gain cost is $O(\varepsilon^{j+1}\log H)=o(\varepsilon^j)$. It fits the slack for each fixed choice of the guards and $\delta$. Take the limsup in $H$, let $\eta,\nu$ decrease to zero and finally let $b-2\delta$ increase to $b$ through admissible levels. The measure from below includes any ties. This proves Theorem~\ref{thm:smooth}.\hfill$\square$

@@ -1,0 +1,44 @@
+\section{Smooth scalar sweeps}
+
+Set $\varepsilon=H^{-1/2}$, $e(x)=\exp(2\pi i x)$. Use the normalized taps
+\[
+h_k=\varepsilon a(1-k/H)e(H f(1-k/H)),\quad 1\le k\le H,
+\]
+zero at higher lags. The amplitude $a$ is complex and $\inf_{[0,1]}|a|>0$. The phase $f$ is real, $p=f'$, $f(0)=p(0)=0$, $p'>0$, $p(1)<1$. Both functions are fixed and smooth on a neighborhood of $[0,1]$. Constant and linear phase terms give a scalar phase and unitary modulation. The gain and cut spectrum are invariant. To modulate lag $k$ by $\lambda^k$ with $|\lambda|=1$, multiply the update matrix and input vector of a stationary realization by $\lambda$. Complex conjugation handles reversed curvature. The quadratic case uses $a=1$, $f(u)=\alpha u^2/2$. Indeed $\alpha H(1-k/H)^2/2=\alpha k^2/(2H)-\alpha k+\alpha H/2$. The modulation and scalar phase are reversible, so both minima agree in the two conventions. For a general processor the modulation is implemented by opposite time-dependent unitary scalings of input and output, preserving continuity and state dimension.
+
+On the active interval $0<v<p(1)$ set
+\[
+q(v)=p^{-1}(v),\quad
+\phi(v)=f(q)-vq,\quad
+g(v)=\exp(i\pi/4)\frac{a(q)}{\sqrt{p'(q)}}.
+\]
+Elsewhere on the frequency circle set $q=1$, $g=0$, $\phi=-v$. Define
+\[
+D(v)=\frac{a(0)}{1-e(-v)},\qquad
+W_j(v)=\frac{|D(v)|^j}{|g(v)|^{j-1}} .
+\]
+For $j=1$ define $W_1=|D|$ everywhere except the null endpoint. For $j>1$ use the displayed formula on the active interval and set the weight to zero elsewhere, where $L_j(q)=0$. Use $T_j,L_j$ from \S1 and put
+\[
+\begin{aligned}P_j&=1-\int_0^1 T_{j+1}(q(v))\,dv\quad(j\ge0),\\
+F_j^\diamond(b)&=P_{j-1}+\int_0^1 L_j(q(v))\mathbf 1_{\{W_j(v)\,\diamond\, b\}}\,dv\end{aligned}
+\]
+for $\diamond$ equal to $>$ or $\ge$.
+
+\begin{theorem}[Critical state dimension]\label{thm:smooth}
+For every fixed $j\ge1$ and $b>0$,
+\[
+F_j^{>}(b)\le\liminf_H n_H(b\varepsilon^j)/H
+\le\limsup_H m_H^{\rm lin}(b\varepsilon^j)/H\le F_j^{\ge}(b). \tag{2}\label{eq:general}
+\]
+\end{theorem}
+
+\paragraph{Consequences of the bounds.}
+The inequality $n_H\le m_H$ follows from Borsuk--Ulam as in~\cite[Lemma~1]{lab}. The same antipodal argument appears in nonlinear widths~\cite[Theorem~3.1]{dhm} and in the Hankel rank bound for exact online convolution~\cite[Lemma~7]{ay}. Here the output at the cut has already been emitted and we count singular values above the allowed error. A sphere in $k$ complex strong right singular directions has real dimension $2k-1$. If fewer than $k$ complex coordinates are retained, antipodes share the same state. Their exact futures differ by more than $2\tau$ under common zero continuation, impossible at the stated error. Also $m_H\le m_H^{\rm lin}$ by inclusion. Thus (2) proves equality of the three limits whenever the level set $W_j=b$ has zero $L_j(q)\,dv$ measure. There are at most countably many exceptional levels at each $j$. For example, take $p(u)=\alpha u$, $a(0)=1$, and fix $j\ge2$. On a closed interval of positive length strictly inside $1/(j+1)<u<1/j$ prescribe
+\[
+ a(u)=\sqrt\alpha\left(\frac{|D(\alpha u)|^j}{b}\right)^{1/(j-1)}.
+\]
+A smooth cutoff interpolates to $1$ outside a slightly larger interval in $(0,1)$. The amplitude stays positive and $W_j(\alpha u)=b$ on the chosen interval. Hence $F_j^{>}(b)<F_j^{\ge}(b)$. The actual limits at such ties remain open. At $j=1$ the weight
+$|a(0)|/(2\sin\pi v)$ involves only the endpoint amplitude, so no
+positive level has positive mass even for smooth nonanalytic data.
+
+\textbf{Real analytic case.} If $p$ and $|a|$ are real analytic on $(0,1)$ in addition to the stated smooth hypotheses, then every positive level has zero tie mass for every $j$. Indeed on $0<v<p(1)$ the weight is real analytic by the inverse function theorem. It diverges as $v\downarrow0$ since $p'(0)>0$ and $a(0)\ne0$, so it cannot be constant on any subinterval, even if the contributing delays occupy only a small band. Its level sets there are discrete. The only inactive weight used is $W_1$, whose sine denominator also has null level sets.

@@ -1,0 +1,67 @@
+\section{Between transitions}
+\begin{corollary}\label{cor:plateau}
+Under the hypotheses of Theorem~\ref{thm:smooth}, for fixed $j\ge0$ and
+positive tolerances with $\varepsilon^{j+1}/\tau_H\to0$ and
+$\tau_H/\varepsilon^j\to0$, all three dimensions divided by $H$ tend to $P_j$.
+For $\tau_H=o(\varepsilon^k)$ at every fixed positive integer $k$,
+all three fractions tend to one.
+\end{corollary}
+\begin{proof}
+
+For fixed $j\ge1$, if $\varepsilon^{j+1}/\tau_H\to0$ and $\tau_H/\varepsilon^j\to0$, the lower bound follows by comparison with $b\varepsilon^j$ as $b\downarrow0$, and the upper bound by comparison with $b\varepsilon^{j+1}$ as $b\to\infty$. Both tend to $P_j$. This takes the $H$ limit before the $b$ limits. For $j=0$ and $\tau_H\to0$ with $\tau_H/\varepsilon\to\infty$, the upper comparison still applies. On the finitely many retained active bands, $\inf |g|>0$.
+Eventually even a slowly vanishing $\tau_H$ is below half this
+infimum, so all $m-1$ strong values on every such path are counted.
+Removing the guards gives the lower bound $1-\int_0^1q\,dv=P_0$. If $\tau_H$ is smaller than every fixed power of $\varepsilon$, monotonicity gives every fixed plateau as a lower bound and the delay line costs $H$. Since $T_{j+1}$ tends to zero, the fraction then tends to one.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:quadratic}.}
+
+For the quadratic sweep, $dv=\alpha\,dq$ on the active interval. For $j\ge1$ the integral of $T_{j+1}(q)$ over $0<q<1$ is the area under $\min(q,(1-jq)_+)$, equal to $1/[2j(j+1)]$. The inactive interval contributes zero to that integral. For $P_0$ the integral of $q$ includes the inactive interval of length $1-\alpha$. This proves the plateau formulas. Substituting $|g|=\alpha^{-1/2}$ into (2) proves (1) since no sine level has positive measure.\hfill$\square$
+
+\subsection{Arbitrary vanishing tolerances} Assume there is zero tie mass at every positive level for every $j$. For any nonnegative $\tau_H\to0$, including oscillatory schedules, each of the three normalized quantities equals
+\[
+P_0+\sum_{j\ge1}\int_0^1 L_j(q(v))
+\mathbf 1_{\{\varepsilon^j W_j(v)>\tau_H\}}\,dv+o(1). \tag{6}
+\]
+The tail beyond $J$ is at most $1-P_J$ by telescoping. For any subsequence, extract a diagonal subsequence along which every ratio $\tau_H/\varepsilon^j$ converges in $[0,\infty]$. At most one ratio can have a finite nonzero limit. In that case comparison with fixed levels on either side of the limiting $b$ and the absence of ties give (2) at that $b$. All lower-index tests in (6) saturate and higher-index tests vanish in the limit. Otherwise the ratios split into an initial segment of zeros and a remaining segment of infinities, allowing either segment to be empty. The preceding plateau comparisons give the same limit as (6). Dominated convergence for every fixed index and the uniform series tail justify all evaluations. This proves the claim on the original sequence by subsequences. It excludes fixed positive tolerances and controls absolute fractional error only, without resolving a shrinking individual jump when $j$ grows.
+
+\section{The shape of the later transitions}
+
+This consequence uses the full smooth hypotheses in \S2. Take \textbf{$H$ to infinity first at each fixed $j$}, and only then let $j$ grow. Write $\beta=p'(0)$ and $\Delta_j=P_j-P_{j-1}$. Then
+\[
+1-P_j=\frac{\beta}{2j(j+1)}(1+O(j^{-1})),\qquad
+\Delta_j=\frac{\beta}{j(j^2-1)}(1+O(j^{-1})).
+\]
+For the quadratic chirp these expressions are exact without the error terms. Indeed the two integrals use $T_{j+1}$ and $L_j$ respectively, with measure $p'(q)dq$. On their supports for $j\ge2$ this density equals $\beta+O(1/j)$ as $j\to\infty$. The unweighted areas are those in \S1 and \S5.
+
+Center the coefficient $b$ at $B_j=W_j(p(1/j))$ and use a natural logarithmic displacement $s$. For every fixed real $s$,
+\[
+\lim_{j\to\infty}
+\frac{F_j^{>}(B_j\exp s)-P_{j-1}}{\Delta_j}
+=\int_{-1}^{1}(1-|x|)\mathbf 1_{\{x<-s\}}\,dx . \tag{7}
+\]
+In the limit, half of the step is complete at its center. The fraction equals one for $s\le-1$ and zero for $s\ge1$. Equivalently the curve is the cumulative distribution of a triangular density evaluated at $-s$.
+
+To see this, put $q=1/j+x/j^2$ on the exact-$j$ interval. Then $-j/(j+1)<x<j/(j-1)$ and
+\[
+jL_j(q)=
+\begin{cases}
+1+(1+1/j)x,&x\le0,\\
+1-(1-1/j)x,&x\ge0 .
+\end{cases}
+\]
+After extension by zero this converges to $(1-|x|)_+$, with uniformly bounded support. Near zero the functions
+\[
+A(q)=\log(q|D(p(q))|),\qquad G(q)=\log |g(p(q))|
+\]
+extend smoothly from the right since $p(q)/q\to\beta>0$ and $a(0)\ne0$. Hence
+\[
+\log W_j(p(q))=-j\log q+jA(q)-(j-1)G(q).
+\]
+Its derivative is $-j/q+O(j)$, strictly negative throughout the contributing interval for all sufficiently large $j$. Thus \textbf{even for smooth data, only finitely many orders can have ties of positive mass}. Subtracting the value at $1/j$ gives
+\[
+\log(W_j(p(q))/B_j)=-j\log(1+x/j)+O(1/j)=-x+O(1/j)
+\]
+uniformly for these $x$. With $dq=dx/j^2$, the normalized measure $L_j(q)p'(q)dq/\Delta_j$ tends to the stated triangular density. The limiting threshold has only one possible point of equality. Dominated convergence proves (7) for either choice of strictness. By (2) it also holds for the cut and both state fractions in the specified iterated limit.
+
+Equation (7) describes the shape after dividing by a shrinking step height. Equation (6) controls absolute fractional error. It supplies no estimate at the finer scale of (7) when $j$ and $H$ grow together.

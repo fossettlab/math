@@ -1,0 +1,116 @@
+\subsection{Dependence on the distance to the threshold}\label{sec:rate}
+
+The preceding estimate loses the first $L$ blocks. We can keep them
+by using a sine weight, improving the dependence on $R(f)-\tau$ in
+that argument.
+Let $K_2=\sum_{k=1}^L k^2|f_k|$.
+
+\begin{proposition}\label{prop:rate}
+Let $T\ge2$ and $p$ be prime. If
+\[
+ R_p-\tau>\frac{\pi^2 K_2}{2(T+1)^2},
+\]
+then $(T-1)(p-1)m_{F_d}(\tau)\ge d$.
+For a complex-linear processor with arbitrary time dependence, the condition
+with $R(f)$ in place of $R_p$ implies $(T-1)m\ge d$.
+\end{proposition}
+
+\begin{proof}
+Take $w_t=\sqrt{2/(T+1)}\sin(\pi(t+1)/(T+1))$ for $0\le t<T$,
+zero elsewhere. This real sequence has norm one. Its squared Fourier
+modulus is the classical Fej\'er--Korovkin kernel, with normalization
+$2K_{T-1}$ in \cite[p.~151]{bf}. Indeed the sine recurrence gives, for
+$\theta=\pi/(T+1)$,
+\[
+ (1-2z\cos\theta+z^2)\sum_{t=0}^{T-1}w_t z^t
+ = \sqrt{2/(T+1)}\sin\theta\,(1+z^{T+1}).
+\]
+Let $S$ be the
+bilateral unit delay and $\rho_k=\langle w,S^kw\rangle$.
+The sine recurrence with zero boundary values gives
+$\rho_1=\cos(\pi/(T+1))$. By telescoping,
+\[
+ 1-\rho_k=\tfrac12\|w-S^kw\|^2
+ \le k^2(1-\rho_1)\le\frac{\pi^2k^2}{2(T+1)^2}.
+\]
+Consequently $f_w(z)=\sum_k \rho_k f_k z^k$ differs from $f$ by
+at most $\pi^2 K_2/(2(T+1)^2)$ on the unit circle.
+
+If the state bound failed, apply Lemma~\ref{lem:orbit} with blocks
+$w_t\lambda_t x$ in place of $\lambda_t x$. In the coincidence map
+use $w_t x$ at time $t$, and in the induction compare histories at
+that same time, so the proof is unchanged. Use the unit-norm input
+with blocks $w_t\lambda z^{-t}x$. In block $t$ the exact output is
+$\mu x\sum_k f_k z^k w_{t-k}$ with $\mu=\lambda z^{-t}$.
+Project the first $T$ error blocks on the single unit vector with
+blocks $w_t\lambda z^{-t}x$. The exact output projects to $f_w(z)$.
+Averaging the approximate projection over $\lambda\in G$ gives
+\[
+ c_w=\sum_{t=0}^{T-1}\frac{w_t}p\sum_{\mu\in G}
+                  \overline\mu\,x^*Y_t(\mu),
+\]
+independent of $z\in G$. Each projected error has modulus at most
+$\tau$, so $|f_w(z)-c_w|\le\tau$ on $G$. This contradicts the
+assumed bound on $R_p$.
+
+For a complex-linear processor the boundary map on the string $w_t x$ is linear.
+If $(T-1)m<d$, choose a unit vector in its kernel. The induction then
+gives zero boundary states for all unit phases independently. In block
+$t$ the output is $\mu Y_t(1)$ by linearity. The same projection works
+on the entire circle with no phase averaging and gives the assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:quant}
+For every nonconstant $f$ and $0<\delta=R(f)-\tau\le R(f)$,
+\[
+ m_{F_d}(\tau)\ge\frac{d\,\delta}{2\pi^2 K_2},\qquad
+ m\ge\frac{d\sqrt{2\delta}}{\pi\sqrt{K_2}}
+ \quad\text{for every time-varying complex-linear processor}.
+\]
+\end{corollary}
+\begin{proof}
+Linear interpolation in the angle variable over an arc of length
+$2\pi/p$ has error at most $\pi^2 K_2/(2p^2)$ by the second derivative
+bound, applied in each real direction. The interpolated point lies
+in the disk containing the endpoints. Thus
+$R_p\ge R(f)-\pi^2 K_2/(2p^2)$.
+
+Put $P=\pi\sqrt{K_2/\delta}\ge\pi$ since $R(f)\le\sum_{k\ge1}|f_k|
+\le K_2$. By Bertrand's postulate applied to $\lfloor P\rfloor$ take
+a prime $P<p\le2P$. Let $T+1=\lceil P\rceil$. The interpolation loss
+is strictly less than $\delta/2$ and the sine estimate costs at most
+$\delta/2$. Apply Proposition~\ref{prop:rate} and use
+$(T-1)(p-1)<2P^2$. For the linear bound take
+$T=\lfloor P/\sqrt 2\rfloor\ge2$. Then $T+1>P/\sqrt2$ and
+$T-1<P/\sqrt2$, as required.
+\end{proof}
+
+If $R_p=R(f)$ for some fixed prime $p$, the same $T$ as in the linear
+argument gives the square-root lower bound divided by $p-1$ for every
+continuous prefix encoder. The different bounds in
+Corollary~\ref{cor:quant} do not establish a separation between the
+two processor classes.
+
+\paragraph{Sharp order for the two-tap example.}
+For $f(z)=az+8z^3$ we have $R_2=R(f)$, so taking $p=2$ in the
+proposition gives the square-root lower bound even for nonlinear
+processors. In fact the two sides follow directly from the interval
+proof. Put $R=8+a$. The identity
+\[
+ R-\ell_J=\frac{16a(1-\cos(\pi/(J+1)))}{R+\ell_J}
+\]
+bounds $R-\ell_J$ above and below by positive multiples of $J^{-2}$.
+For small $\delta$, choose $J$ of order $\delta^{-1/2}$ with a
+sufficiently large constant to get $\tau=R-\delta<\ell_J$. The
+observation argument gives $m\ge\lceil d/J\rceil$. Choose instead
+a sufficiently small constant to get $u_J<\ell_J\le\tau$ and apply
+the periodic construction. Rounding $J$ to an integer changes only
+the constants for small $\delta$. Together these prove
+\[
+ m_{A_d}(R-\delta)\asymp 1+d\sqrt\delta,\qquad 0<\delta\le R ,
+\]
+with upper and lower constants independent of $d,\delta$. For $\delta$
+bounded away from zero the extension follows by monotonicity and the
+$3d$ delay line. This order is specific to the example. For $f(z)=z$
+the single cut already forces $d$ coordinates at every tolerance
+below one.

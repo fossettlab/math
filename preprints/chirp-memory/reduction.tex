@@ -1,0 +1,227 @@
+\section{Reduction of the sampled cut to finite paths}\label{app:red}
+
+We prove the comparison used in Section~3. After reversing the rows,
+the sharp cut is a restriction of one convolution. Its Fourier multiplier
+has a stationary contribution from the interior of the sweep and a
+boundary contribution at zero. We follow the phase of the first term
+exactly and keep enough terms of the second for the prescribed order.
+Localized Fourier bases then give all paths simultaneously, including
+their exterior rows and columns.
+
+Use the hypotheses and notation of Sections~2 and~4, including $e(t)=\exp(2\pi i t)$, $\varepsilon=H^{-1/2}$, $k=j-1$ for a fixed integer $j\ge1$, and $\phi'=-q$ on each frequency region. Let $c$ either vanish or satisfy the smoothness and support conditions of \S4. Form the Hankel cut of the actual filter through lag $2H$, padding with zeros if needed. Write $A$ for this square after reversing the rows. Label them $-H\le n<H$, with columns $0\le s<2H$. The original row index is $H-1-n$. The physical lag is therefore
+$H-(n-s)$, so the auxiliary convolution index is $l=n-s$. The unmodified
+taps on the square are
+\[
+ \varepsilon\,a(l/H)e(Hf(l/H))\mathbf 1_{\{0\le l<H\}},
+\]
+where values outside the indicated range are taken as zero.
+
+For frequency $0<v<1$ and start $0<y<q(v)$ take two integer sets
+\[
+\mathcal I=\{a:0\le y+a q<2\},\qquad
+\mathcal O=\{a:-1\le y+a q<1\}.
+\]
+Here $a$ as a subscript or summation index labels a position, whereas
+$a(u)$ denotes the amplitude. The common positions are $0,\ldots,m-1$. All endpoints of time or frequency intervals may be assigned consistently on null sets.
+
+\begin{theorem}[Path reduction]\label{thm:path}
+For fixed $j$, $c$ and sufficiently small $\eta>0$ there exist finitely many disjoint rectangles $J\times I$ in this parameter domain, independent of $H$. Both index sets are constant on each rectangle. The omitted domain has integral of $|\mathcal I|+|\mathcal O|$ less than $\eta$ in $dy\,dv$. For a rectangle let $L=\#\{s:s/H\in I\}$. For each $v_l=l/L\in J$, $0\le l<L$, take one matrix
+\[
+M_{ia}(v_l)=g_H(v_l)\mathbf 1_{\{i=a+1\}}+
+d_H(v_l)\mathbf 1_{\{i=a\}}+\varepsilon^j c(v_l)\mathbf 1_{\{i=a-k\}},
+\qquad i\in\mathcal O,\ a\in\mathcal I .
+\]
+Here $g_H=g+O_\eta(\varepsilon^2)$ on the active bands and zero on inactive bands, and $d_H=\varepsilon D+O_\eta(\varepsilon^3)$. They are uniformly smooth on each retained frequency band. Let $M$ be the direct sum. Then isometries $X$ and $Y$ into the two cut spaces give
+\[
+A=YMX^*+K+E,\qquad
+\operatorname{rank} K\le\eta H+O_{\eta,j,c}(\sqrt H),\qquad
+\|E\|=O_{\eta,j,c}(\varepsilon^{j+1}). \tag{A.1}
+\]
+The limit is in $H$ with $j,c,\eta$ fixed. The constant in the rank
+bound may grow as $\eta$ decreases.
+\end{theorem}
+The appropriate count is one matrix per sample, with limiting density $H\,dy\,dv$. Indeed $L=H|I|+O(1)$ and the frequency mesh on $I$ is $1/L$. Every bounded Riemann integrable test in $v$ on a fixed rectangle has its normalized sum tending to its integral against $dy\,dv$. Constants below may depend on all fixed guards, $j$ and the filter.
+
+We write $B\simeq C$ when, for any fixed positive $P$, the difference has a decomposition into rank $O_{\eta,P}(\sqrt H)$ and norm $O_{\eta,P}(H^{-P})$. The decomposition can depend on $P$. The explicit $O(\varepsilon^{j+1})$ error in (A.1) is handled separately.
+
+\begin{lemma}[Rank and norm errors]
+The relation $\simeq$ survives fixed finite sums, adjoints, restrictions and multiplication on either side by polynomially bounded operators.
+\end{lemma}
+
+\begin{proof} In a sum both the ranks and the norm bounds add, and adjoints preserve each. If $B-C=K+E$ and $\|L\|\|R\|=O(H^a)$, then $\operatorname{rank}(LKR)\le\operatorname{rank}K$ and $\|LER\|=O(H^{-P})$ when we start with exponent $P+a$ or higher. Apply this to successive differences of products, for example $(B-C)D+C(D-F)=BD-CF$. A restriction has norm at most one. Each elementary rank change below edits $O(\sqrt H)$ rows, or is obtained from such edits by these operations or the isometry lemma in Appendix~A.4. The number of rectangles, labels per rectangle and pairs of groups is bounded independently of $H$ for fixed guards. These bounds may diverge as $\eta\downarrow0$. Concatenating the groups amounts to a finite sum with coordinate injections and projections. The stated rank bound follows.\end{proof}
+
+\subsection{Rectangles separated from the boundaries}
+
+The translates of $[0,q)$ by all integer multiples of $q$ partition the real line. Thus both $|\mathcal I|$ and $|\mathcal O|$ integrate to 2 over $y$ for each $v$. Remove small frequency neighborhoods of $0,p(1),1$ at total weighted cost below $\eta/3$. Call the remaining closed set $D_\eta$. Before dividing it into
+rectangles, fix the extension used in Appendix~A.2. By continuity,
+on a sufficiently short interval beyond $u=1$ we still have
+$p'>0$, $p<1$, and $p$ strictly below the lowest retained inactive
+frequency. The strict gap persists on a small enlargement of $D_\eta$
+that stays in the same two frequency regions. Choose a smooth amplitude
+$a_1$ equal to $a$ on $[0,1]$ and vanishing before the end of this
+extension. In particular, the extension need not change as the
+rectangles are refined.
+
+On the enlarged frequency set $q$ has a fixed positive lower bound.
+Take an integer $S$ larger than $3/\inf q+k+4$ on the remaining regions. It bounds all input and output labels and all labels shifted once by 1 or by $-k$ from an input.
+
+Choose a small time margin $h$ after fixing $S$. Subdivide $D_\eta$
+into finitely many closed frequency intervals $J$ separated by small
+gaps. Choose disjoint, slightly larger open intervals $J^+$ in the
+enlargement above. The gaps between bands cost less than $\eta/3$ in weighted area. Impose $S|q(v)-q_0|<h/4$ on each enlargement, with $q_0$ the value at the center. This is possible by uniform continuity. For each $J$ remove from $(0,q_0)$ the $h$-neighborhoods of both ends and of all points
+\[
+t-aq_0,\qquad t\in\{-1,0,1,2\},\quad |a|\le S .
+\]
+Include any neighborhoods entering through an endpoint. Use the remaining intervals of positive length as $I$. For fixed $S$ the weighted cost per $v$, including the variation in $q$, is $O_S(h)$, so $h$ can be chosen in advance to make it below $\eta/3$. Every boundary test is constant on each rectangle. For a given $J$, all distinct pairs $(I,a)$ have disjoint normalized time supports $I+a q_0$ even after enlargement by $h/2$. These enlarged supports stay on the correct side of the four time boundaries. The guards leave strictly positive unused area in each time window for fixed $\eta$.
+
+To summarize, the frequency exclusions fix the available extension and
+a bound on the labels. That bound fixes the time margin, which determines
+how narrow the bands must be. Only then do we choose $H$. In particular,
+the number of bands, the number of endpoints edited in each band and
+the reciprocals of the gaps between bands are constants in $H$.
+
+\subsection{Separation of the two multipliers}
+
+Use $\widehat u(v)=\sum_s u_s e(-sv)$ on $\ell^2(\mathbb Z)$. For the original filter the largest required auxiliary index is $H-1$. Use $a_1$ from Appendix~A.1 to extend the coefficients at $l\ge H$,
+which never enter the compression. The sharp cut is exactly the compression of
+\[
+S_H(v)=\varepsilon\sum_{l\ge0}a_1(l/H)e(H f(l/H)-lv).
+\]
+The full corrected cut compresses $S_H+\varepsilon^j c U_H^{-k}$, $U_H=e(H\phi)$, up to an arbitrarily small polynomial norm error by the tail estimate in \S4. Both multipliers have global norm $O(\sqrt H)$ by absolute summation of the original coefficients and the bounded correction.
+
+On slightly smaller neighborhoods of $J$ inside $J^+$ we prove
+\[
+S_H=U_H g_H+d_H+O_{\eta,j}(\varepsilon^{j+1}). \tag{A.2}
+\]
+
+\textbf{Endpoint terms.} Subtract the reference coefficients $\varepsilon a(0)\exp(-l/H)\mathbf 1_{\{l\ge0\}}$. Their transform is exactly $\varepsilon a(0)/(1-\exp(-1/H)e(-v))$. The remaining summand vanishes at the endpoint. Poisson summation gives the sum over $z\in\mathbb Z$ of
+\[
+\sqrt H\int_0^\infty
+\left(a_1(u)e(H[f(u)-(v+z)u])-a(0)\exp(-u)e(-H(v+z)u)\right)du .
+\]
+Indeed periodize the paired summand at mesh $1/H$ after extension by zero to the negative line. It is continuous at zero. Its scaled Fourier coefficients are the displayed \textbf{paired} integrals. The two terms must stay paired until their boundary terms cancel. For example before the $\sqrt H$ factor the reference integral is $a(0)/(1+2\pi iH(v+z))$ and the first boundary term of the chirp integral is $a(0)/(2\pi iH(v+z))$. Each decays only as $1/|z|$ for fixed $H$. Their difference is $O_\eta(H^{-2}(1+|z|)^{-2})$. The estimates below ensure absolute summability of the paired series, allowing its evaluation at zero. On the retained active neighborhoods $q$ belongs to $[d,1-d]$ for a fixed $d>0$. In the $z=0$ first integral split off the part with smooth cutoff in $u-q(v)$ equal to one for $|u-q|\le r$ and zero for $|u-q|\ge 2r$, with $0<2r<d$. Outside its inner part $|p(u)-v|\ge r\inf p'$ on the extended support. The same radius works throughout each retained band. The gap $p(1)<1$ allows the extension with $p<1$, excluding the positive aliases $v+z$ for $z\ge1$. At $p(1)=1$ this particular extension is unavailable. This observation does not imply failure at equality. The remaining nonstationary phases have derivatives bounded below in modulus by $C_\eta(1+|z|)$ on their amplitude supports. This uses the strict frequency gap at both ends and the choice of extension.
+
+For a phase $\psi$ and amplitude $B$ in these nonstationary integrals set $B_0=B$, $B_{t+1}=-(B_t/\psi')'$, differentiating in $u$. Use zero continuation of the quotient on any removed neighborhood of a stationary point. Repeating integration by parts $N$ times before the $\sqrt H$ factor yields
+\[
+-\sum_{t=0}^{N-1}\frac{B_t(0)}{(2\pi iH)^{t+1}\psi'(0)}
++(2\pi i H)^{-N}\int_0^\infty B_N(u)e(H\psi(u))\,du .
+\]
+Here $\psi(0)=0$. The two $t=0$ terms cancel in the paired difference since $p(0)=0$. To control the remaining boundary coefficients, let $w_z=1/\psi'$
+on the part of the support in use. The denominator is either
+$p(u)-v-z$ or $-v-z$. Its derivatives of positive order are bounded.
+The lower bound on its modulus and the quotient rule give, for all
+fixed $r,s\ge0$,
+\[
+ \left|\partial_u^r\partial_v^s w_z\right|
+ \le C_{\eta,r,s}(1+|z|)^{-1}.
+\]
+Every term of $B_{t+1}=-\partial_u(B_t w_z)$ contains one more
+factor of $w_z$ or one of its derivatives than the term of $B_t$
+from which it came. The cutoff derivatives are bounded uniformly in
+$v$ and $z$ since only the $z=0$ cutoff moves. Thus for $t\ge1$,
+\[
+ \left|\partial_v^s\big[B_t(0)w_z(0)\big]\right|
+ \le C_{\eta,t,s}(1+|z|)^{-t-1}.
+\]
+This estimate permits termwise differentiation at every fixed order.
+The reference transform has denominator uniformly separated from zero
+on these bands. Replacing $\exp(-1/H)$ there by one costs
+$O_{\eta,s}(\varepsilon/H)$ after any fixed $s$ derivatives.
+The first retained boundary term has size $O_{\eta,s}(H^{-3/2})$. The remainder before the $\sqrt H$ factor is $O_{\eta,N}(H^{-N}(1+|z|)^{-N})$ using the integrable derivatives of the amplitudes. With $N=j+2$ these estimates allow absolute summation. Define $d_H$ as the \textbf{exact reference transform plus all retained summed boundary terms}, including their factors $\sqrt H$. Its leading part is $\varepsilon D$ and the difference is uniformly $O_\eta(\varepsilon^3)$ with all fixed derivatives. The summed remainder is $O_{\eta,N}(H^{1/2-N})$, sufficient for (A.2). For any further fixed target $P>0$ one can instead choose an integer $N\ge\max(j+2,P+1)$ and include those extra boundary terms in $d_H$. This gives $O_{\eta,P}(H^{-P})$ for (A.2), with the same leading expansion of the slow factor. A single fixed truncation is not claimed to have all these errors simultaneously. The $O(\varepsilon^{j+1})$ retained in (A.1) suffices because the finite path elimination itself incurs this order of error. In particular at the third transition the term of order $\varepsilon^3$ stays inside $d_H$.
+
+\textbf{Interior term.} On active bands use the local coordinate
+\[
+x=\operatorname{sgn}(u-q)\sqrt{2(f(u)-vu-\phi(v))}.
+\]
+The ratio $x/(u-q)$ extends to $\sqrt{2\int_0^1(1-t)p'(q+t(u-q))\,dt}$ by Taylor's formula. At the stationary point the coordinate derivative is $\sqrt{p'(q)}$, uniformly positive. By compactness we may shrink $r$ once to bound that derivative below on the full interior support. Inverse differentiation now gives uniform bounds of every fixed order on this support, also for derivatives in $v$. Its transformed compact amplitude $B_v$ has uniform derivative bounds in $x$ and $v$ and $B_v(0)=a(q)/\sqrt{p'(q)}$. After removing $U_H$, take the remaining multiplier \textbf{exactly} as
+\[
+g_H(v)=\sqrt H\int B_v(x)e(Hx^2/2)\,dx
+=e^{i\pi/4}\int\widehat B_v(\xi)e(-\xi^2/(2H))\,d\xi .
+\]
+The identity follows by Fourier inversion and the Gaussian integral with positive damping removed by dominated convergence. Integrating by parts in $x$ gives $|\partial_v^t\widehat B_v(\xi)|\le C_{\eta,t,N}(1+|\xi|)^{-N}$ for every fixed $t$ and $N$. Thus the Fourier moments of the $v$ derivatives are uniformly finite at each order. Replacing the exponential by one in this last integral costs $O_\eta(1/H)$ with any fixed number of $v$ derivatives. This proves $g_H=g+O_\eta(\varepsilon^2)$ and uniform smoothness. We use the actual $g_H$ in the matrix, so that comparison incurs no additional operator error in (A.2). There is no stationary term in the inactive bands.
+
+\subsection{Transport and almost orthogonality}
+
+On the lattice sites $s/H\in I$ take the length-$L$ Fourier basis and keep the columns $L^{-1/2}e(sv_l)$ with $v_l\in J$, zero outside the interval. Let $V$ synthesize these columns, so $V^*V=I$. Write $V_a=U_H^a V$ using the unitary Fourier transform and multiplier notation. Transport uses the exact phase even when $Hq$ is not an integer.
+On an inactive band $q=1$ and $U_H=e(-Hv)$, a translation by $H$
+samples on that band. Here $m=1$, the forward coefficient is zero,
+and the return coefficient can be nonzero only for $j=1$, when its
+shift is zero. The inactive translation only labels the exterior
+positions.
+
+\textbf{Frequency.} For a smooth cutoff $\psi$ equal to one on a neighborhood of $J$ and supported inside the region of (A.2), $V\simeq\psi V$. Indeed taper the first and last $O(\sqrt H)$ rows by a smooth window with transition scale $\sqrt H$. Writing $w$ for the diagonal taper, $V-wV$ has nonzero rows only at those sites, so its rank is $O(\sqrt H)$ per interval regardless of the number of carriers. The same bound holds for $(1-\psi)(V-wV)$ in multiplier notation. Off the region where $\psi=1$ the carrier differs from $v$ by a fixed positive circular distance. Extending by zero and summing differences $r$ times bounds a windowed Fourier column there by $C_{\eta,r}\sqrt L H^{-r/2}$. The differences of the taper cost $O_r(H^{-r/2})$ per site and the geometric denominator is bounded below. Sum squared norms over $O(H)$ columns and take $r$ large to get arbitrary polynomial precision. The same conclusion holds for $V_a$ since the multipliers commute.
+
+\textbf{Position.} Up to $\simeq$, $V_a$ is supported on $I+aq_0$ enlarged by $h/2$ in normalized time. Indeed, let $P_I$ project onto $s/H\in I$ and $Q_a$ onto the exterior
+of that enlargement. Since $P_I V=V$, the frequency estimate gives
+\[
+ Q_a V_a=Q_a U_H^a(1-\psi)V+Q_a U_H^a\psi P_I V
+ \simeq Q_a U_H^a\psi P_I V .
+\]
+It remains to bound the last operator in norm. For $s/H\in I$ and
+$n/H$ outside this enlargement, the kernel of $U_H^a\psi$ is
+\[
+\int\psi(v)e((n-s)v+Ha\phi(v))\,dv.
+\]
+The phase derivative $(n-s)-Ha q(v)$ has modulus at least $hH/4$ and is comparable to $|n-s|$ for $|n-s|$ large relative to $H$. All higher derivatives are $O_\eta(H)$. Integration by parts gives $C_{\eta,r}(H+|n-s|)^{-r}$ for any $r$. The squared sum over $O(H)$ inputs and all exterior outputs is $O_{\eta,r}(H^{2-2r})$. This proves the position assertion, including for negative $a$.
+
+\textbf{Smooth factors.} For any family $d$ with uniform derivative bounds on a neighborhood of $J$, smoothly extended with a cutoff to the circle,
+\[
+d V_a\simeq V_a\operatorname{diag}(d(v_l)).
+\]
+For the multiplier $d$ the exact identity is
+\[
+dV_a-V_a\operatorname{diag}(d(v_l))
+=U_H^a\big[dV-V\operatorname{diag}(d(v_l))\big].
+\]
+Perform the row edits inside the brackets. Multiplication by $U_H^a$ and subsequent restriction preserve the rank bound and cannot increase the norm error. For $V$ truncate the convolution kernel of $d$ to shifts at most $\lfloor\sqrt H\rfloor$ in magnitude. The omitted absolute sum is arbitrarily small polynomially by smoothness. Replace the truncated convolution on the interval by circular convolution of length $L$, zero on exterior rows. This changes only $O(\sqrt H)$ rows near the ends, including exterior rows. The finite Fourier vectors are its eigenvectors. More explicitly, if
+$K=\lfloor\sqrt H\rfloor$ and $d^{(K)}$ retains just these Fourier
+coefficients, then for every $r>1$,
+\[
+ \|(d-d^{(K)})V\|+
+ \|V\operatorname{diag}((d-d^{(K)})(v_l))\|
+ \le 2\sum_{|n|>K}|\widehat d(n)|
+ \le C_{\eta,r}K^{1-r}.
+\]
+The first estimate uses the multiplier norm, the second the maximum
+diagonal entry, both with $\|V\|=1$. They bound the whole synthesis
+operator without a loss for the number of columns. The circular edit
+between them has at most $4K$ nonzero rows even with all carriers
+present. We apply it to the slow factors $d_H,g_H,c$, using frequency localization to insert and remove local cutoffs.
+
+In particular, distinct pairs $(I,a)$ within a $J$ have disjoint time supports modulo $\simeq$. Distinct $J$ have disjoint frequency supports modulo $\simeq$. The cross Gram matrices are therefore $\simeq0$, since the projections onto each pair of separated supports multiply to zero and the original operators have bounded norm.
+
+\subsection{Assembly of the full cut}
+
+Concatenate $V_a$ for $a\in\mathcal I$ on every rectangle and restrict to the input window, giving $X_0$. Do the same for $i\in\mathcal O$ on the output window, giving $Y_0$. The restrictions preserve these columns up to $\simeq$ by the position guards. There are finitely many groups for each fixed allowance, so the norms of the synthesis matrices are bounded by a fixed constant and
+\[
+X_0^*X_0\simeq I,\qquad Y_0^*Y_0\simeq I.
+\]
+The number of input columns is $H\int_{\rm kept}|\mathcal I|\,dy\,dv+O_\eta(1)$, and the analogous statement holds for output columns. Each is below $2H$ for large $H$ by the positive guards. In particular
+if $N_{\rm in}$ is the first count, then
+\[
+ 2H-N_{\rm in}
+ = H\int_{\rm omitted}|\mathcal I|\,dy\,dv+O_\eta(1)
+ \le \eta H+O_\eta(1).
+\]
+
+\begin{lemma}[Replacement by an isometry] If a synthesis matrix $Z$ has no more columns than rows and $Z^*Z-I=K+E$ with rank of $K$ at most $r$ and norm of $E$ at most $e$, some isometry $W$ of the same shape satisfies $Z-W=K'+E'$ with the same two bounds.\end{lemma}
+
+\begin{proof} The Gram defect has at most $r$ singular values greater than $e$ by restriction to the kernel of $K$. It is Hermitian, so its singular values are $|\sigma_i(Z)^2-1|$, including the contributions of zero singular values of $Z$. In a thin singular value decomposition complete the left orthonormal family at zero singular values and replace the diagonal by ones. This gives $W$ with difference singular values $|\sigma_i(Z)-1|\le|\sigma_i(Z)^2-1|$ before sorting. Keep the at most $r$ differences greater than $e$ as $K'$ and put the others in $E'$. The same $W$ works for every decomposition.\end{proof}
+
+Applying the lemma to each synthesis matrix gives isometries $X\simeq X_0$, $Y\simeq Y_0$. In particular, the changes have rank cost $O_{\eta,P}(\sqrt H)$ at any fixed polynomial precision, by the row bounds and the finite number of cross terms.
+
+Apply the convolution to a group $V_a$. Insert the frequency cutoff before using (A.2), and bound its explicit remainder by $O_\eta(\varepsilon^{j+1})$ in operator norm. In the other terms apply the slow-factor calculation of Appendix~A.3. Before output restriction the result, modulo $\simeq$ and that explicit norm error, is
+\[
+V_{a+1}\operatorname{diag}(g_H(v_l))
++V_a\operatorname{diag}(d_H(v_l))
++\varepsilon^j V_{a-k}\operatorname{diag}(c(v_l)).
+\]
+Restrict outputs. Only indices belonging to $\mathcal O$ survive modulo $\simeq$ by the position calculation. This includes every shift from every exterior input in $\mathcal I$. After arranging the columns by frequency, this is exactly the matrix $M$ in the statement. Replacing $X_0,Y_0$ by $X$,$Y$ loses only $\simeq$ errors since $A$ has polynomial norm and $M$ has bounded norm. No explicit $O(\varepsilon^{j+1})$ error is multiplied by $A$. Summing over the fixed number of groups gives
+\[
+AX=YM+K_0+E_0,\qquad
+\operatorname{rank}K_0=O_{\eta,j,c}(\sqrt H),\quad
+\|E_0\|=O_\eta(\varepsilon^{j+1}).
+\]
+Multiply by $X^*$ and restore $A(I-XX^*)$ exactly at rank cost at most $\eta H+O_\eta(1)$. This proves (A.1).
+
+The proof takes $H$ to infinity with $j$, the correction and the guarded rectangles fixed. Arbitrary precision here means that any \textbf{fixed} $j$ is allowed. It does not allow $j$ or derivative orders to grow with $H$ in the local estimates.

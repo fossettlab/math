@@ -1,0 +1,178 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.02in,top=0.98in,bottom=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{142E43}
+\definecolor{accent}{HTML}{00695F}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+pdfauthor={Fossett Laboratory},pdftitle={Causal memory of dilated filters and the cost of linear time invariance}]{hyperref}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\lin}{\mathrm{lin}}
+\newcommand{\per}{\mathrm{per}}
+\newcommand{\C}{\mathbb C}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{myheadings}
+\markright{\small\sffamily\color{ink}Causal memory of dilated filters}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{accent}SYSTEMS AND APPROXIMATION \hfill DECEMBER 2026}
+\par\smallskip
+\noindent{\color{accent}\rule{\linewidth}{0.75pt}}\par
+\vspace{6pt}
+\noindent{\LARGE\bfseries\color{ink}Causal memory of dilated filters\\[2pt]and the cost of linear time invariance\par}
+\vspace{5pt}
+\noindent{\large Fossett Laboratory\par}
+\vspace{8pt}
+\input{abstract}
+
+\section{What a single cut misses}
+
+Can a clock reduce the state needed to approximate a time-invariant
+filter? We count the largest number of complex coordinates carried from
+one sample to the next. The clock and the prescribed coefficients are
+free, even when the period grows with the delays. Consider two finite
+impulse response filters, with $z$ denoting a unit delay and
+$d$ any positive integer. Set $a=\sqrt{33}$ and write
+\[
+ A_d(z)=a z^d+8z^{3d},\qquad B_d(z)=z^d+4z^{2d}+8z^{3d}.
+\]
+At any time after the first $3d$ samples, the map from the past input to the
+future output under zero continuation has exactly the same singular values
+for both filters. Each singular value is below 13. If the allowed error is
+13 times the input norm, the zero processor works for $B_d$. For $A_d$
+even a nonlinear processor with a clock has to remember a growing number
+of complex coordinates.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+At absolute tolerance 13 & $A_d$ & $B_d$\\
+\midrule
+Singular values above tolerance & $0$ & $0$\\
+Minimum state, continuous prefix encoders & $d/4+O(1)$ & $0$\\
+Minimum state, periodic linear processors & $d/4+O(1)$ & $0$\\
+Minimum state, stationary linear processors & $d$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction comes from observing several times on the same input.
+A single interruption of the input sees only a weak response. Four
+interruptions let delayed terms from different input blocks add on the
+observed blocks. Conversely, a periodic processor can retain one sample
+in four on average, breaking the long chains on which the errors would
+otherwise add coherently. The proof counts the peak storage between
+successive scalar samples.
+
+A second question concerns any fixed polynomial $f$. How much state is
+necessary when the delays are multiplied by $d$? The threshold turns out
+to be the radius of the smallest disk containing $f$ on the unit circle.
+Below this threshold even a nonlinear processor needs order $d$ state.
+The proof tests finite strings of phases and uses a cyclic version of
+Borsuk--Ulam. The quantitative example above gives more information than
+this order estimate, including the price of requiring linear time invariance.
+
+\subsection{Model and notation}\label{sec:model}
+Let $F(z)=\sum_{k=0}^H h_k z^k$. For every finitely supported
+complex input $x$ starting at rest, require
+\begin{equation}\label{eq:gain}
+ y_n=\sum_{k=0}^H h_k x_{n-k},\qquad
+ \|\widehat y-y\|_{\ell^2}\le\tau\|x\|_{\ell^2}.
+\end{equation}
+Number samples from $n=0$ at a fixed start known to the processor.
+The input vanishes at negative indices. The error includes all outputs after
+the last nonzero input. The processor reads one sample and emits its
+output before reading the next. It knows the time and the target. Its
+output and updated state are deterministic functions of the old state,
+time and current input. All information retained from the input between
+samples belongs to the state. At each $n$ the map from
+the entire input prefix to this state is continuous into $\C^m$, with
+unused entries padded by zeros, as in~\cite[Sec.~II]{lab}. Explicitly, $(s_{n+1},\widehat y_n)=\Phi_n(s_n,x_n)$ for a fixed initial
+state $s_0$. We only require continuity of the composite map to $s_{n+1}$.
+Direct dependence on the current input is free. Continuity of each
+measurement for fixed earlier answers would be a different assumption.
+Adaptive continuous measurements can encode a vector to arbitrary
+precision with logarithmically many answers \cite[Theorem~1]{knu}.
+
+Write $m_F(\tau)$ for the least such peak dimension. Write
+$m_F^{\per}(\tau)$ and $m_F^{\lin}(\tau)$ for the corresponding minima over
+periodic and stationary complex-linear systems, respectively. A period
+may depend on the target and tolerance. A stationary linear system has
+constant matrices in
+\[
+ s_{n+1}=Us_n+Vx_n,\qquad \widehat y_n=Ws_n+Dx_n,\qquad s_0=0.
+\]
+A time-varying linear processor has the same zero initialization and
+complex-linear equations, with all four matrices allowed to depend
+on time. The periodic subclass requires a common period for these
+matrices. Throughout this paper linearity is over $\C$.
+The unrestricted class includes both, so
+$m_F\le m_F^{\per}\le m_F^{\lin}$. This definition counts coordinates
+across a time boundary. It permits reuse of a coordinate once the output
+has consumed its value.
+
+Set $h_k=0$ for $k>H$. The complete past-to-future cut, with past samples
+in reverse order, is
+\[
+ K_F=(h_{i+s+1})_{0\le i,s<H}.
+\]
+Its strict count $n_F(\tau)=\#\{i:\sigma_i(K_F)>\tau\}$ gives a lower
+bound on $m_F$ by Lemma~\ref{lem:several} below. We compare the complete
+cuts. Their startup restrictions and their singular vectors may differ.
+
+\subsection{Relation to earlier work}
+Optimal Hankel approximation fixes a rank and minimizes the norm of
+one Hankel error operator \cite[Theorems~6.1--6.2]{pel}. In the equivalent
+meromorphic approximation problem the bound on degree applies to the
+negative Fourier part. The other part is free. Dewilde and van der Veen \cite[Theorems~8.7--8.8]{dv}
+treat time-varying Hankel approximation and the dimensions of the causal
+part of a bounded completion under stability and spectral gap hypotheses.
+The error bound on the completion need not survive removal of its
+noncausal part. For $A_d$ the zero processor meets the Hankel bound
+at every cut at tolerance 13. It fails \eqref{eq:gain} on long constant
+inputs since $A_d(1)=8+a>13$.
+
+There are classical reasons to expect singular values to lose information.
+For instance, the inverse spectral theory of G\'erard and Grellier
+\cite[Secs.~1.3--1.4]{gg} uses Blaschke products as additional data
+for Hankel and shifted Hankel operators. Sign parameters affect sharpness
+of the balanced truncation error bound \cite[Theorem~3.1]{reiter}.
+The comparison here concerns minima over whole classes of processors.
+Metric entropy instead counts the bits needed to specify an approximant
+from a cover of a class of targets \cite[Theorem~2.4]{hab}. Here the
+target is known and only state carried across time is charged.
+The two targets have finite support, and we quantify the difference
+between their minima at the same tolerance.
+
+Trading controller order for period is familiar in feedback
+stabilization~\cite{miller}. Shamma and Dahleh~\cite{sd} compare optimal
+disturbance rejection with and without time variation. Chen and
+Qiu~\cite{cq} approximate a periodic system by a time-invariant one.
+Here the target is a fixed convolution and we minimize the order at a
+prescribed error. Averaging over shifts can preserve the error bound
+while increasing the order, as Section~\ref{sec:periodic} illustrates.
+Lifting is a standard way to study
+periodic model reduction
+\cite[Secs.~2--3]{farhood}. Grouping samples in blocks is useful here
+as well. A bound on memory at block boundaries alone would miss state
+needed inside a block. We construct the schedule in scalar time.
+For lower bounds we use the antipodal obstruction familiar from nonlinear
+widths~\cite[Theorem~3.1]{dhm}. Andersson and Yehudayoff~\cite[Lemma~7]{ay}
+use it to bound a continuous buffer by a Hankel rank for exact online
+convolution, including the output at the cut. Here we observe later
+outputs, concatenate states at several times and compare singular
+values to one error budget. For general dilations the key step is to
+pass from coincidence on constant phase strings to coincidence on every
+phase string.
+
+\input{bounds}
+\input{dilation}
+\input{channels}
+\input{references}
+\end{document}

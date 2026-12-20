@@ -1,0 +1,118 @@
+{
+  "B": 1073741824,
+  "H": 1024,
+  "T": 67108864,
+  "conversion_bound": "69/11",
+  "corrected": {
+    "gram_peaks": {
+      "left": {
+        "imag": [
+          243,
+          2032,
+          4050214244
+        ],
+        "real": [
+          248,
+          2035,
+          4416464081
+        ]
+      },
+      "right": {
+        "imag": [
+          248,
+          2035,
+          3883696896
+        ],
+        "real": [
+          615,
+          1888,
+          4608868906
+        ]
+      }
+    },
+    "residual_frobenius_bound": "76095/4294967296",
+    "residual_peaks": {
+      "imag": [
+        65,
+        152,
+        3727388121
+      ],
+      "real": [
+        212,
+        6,
+        -3596425442
+      ]
+    },
+    "sha256": {
+      "cut": "d79ee6ba44dc7b9d80e7802389dd90a0008d8c95dafdc27348bcda2293953812",
+      "diagonal": "210df940cfe91d674102671c5aa85c2817217a668ad05f10db84a2157460d9e8",
+      "left": "44fbf2c76a01932e4398a87f4556f44f97ed095028ff7a04be2db69ef0b46fcf",
+      "right": "fb3bb0e3f615eb9dca571e7f7240d695529aeaf8f96b3a09cfb643c5e520ede1"
+    },
+    "squared_coarse_sum": 5790323878
+  },
+  "csv": [
+    "b,cut_lower,cut_upper,raw_upper,corrected_upper,state_lower,state_upper",
+    "1/10,1003,1003,1024,,1003,1024",
+    "1/4,999,1001,1010,,999,1010",
+    "2/5,992,994,1005,,992,1005",
+    "3/5,986,987,1003,,986,1003",
+    "1,982,982,1003,1045,982,1003",
+    "3/2,982,982,1002,985,982,985",
+    "2,982,982,998,984,982,984"
+  ],
+  "machine": "arm64",
+  "normalization": "H^(3/2)",
+  "numpy": "2.3.5",
+  "original": {
+    "gram_peaks": {
+      "left": {
+        "imag": [
+          916,
+          979,
+          2479345101
+        ],
+        "real": [
+          343,
+          602,
+          2134183823
+        ]
+      },
+      "right": {
+        "imag": [
+          396,
+          881,
+          -2094667241
+        ],
+        "real": [
+          846,
+          846,
+          -2302509946
+        ]
+      }
+    },
+    "residual_frobenius_bound": "6751/536870912",
+    "residual_peaks": {
+      "imag": [
+        298,
+        21,
+        3645934295
+      ],
+      "real": [
+        231,
+        188,
+        -3665916391
+      ]
+    },
+    "sha256": {
+      "cut": "ac814d605b8a5bcffe4c6720451f7deff9396cf28e992b468a9da94e52f84712",
+      "diagonal": "b82f723ef7f43d4cad4b5c150641a84ff5c7f88dd9c9219beae0fa83d0810012",
+      "left": "34bb843cdcfc54500695a838ad4cb335bdb3052c7b00783e42afbc8e06d31b85",
+      "right": "644a539abcb79cdbb09114eae564be7c5f19e417ec678280235b350e3feb8e46"
+    },
+    "squared_coarse_sum": 2916820230
+  },
+  "python": "3.12.16",
+  "scaled_tail_gain_bound": "14249144831097/17592186044416",
+  "tail_sha256": "6d58f82fcd5b3461a85cf2e444c966d8b2444b734d936fe5178c893782a991ae"
+}
