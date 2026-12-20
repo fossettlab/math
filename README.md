@@ -6,7 +6,7 @@ We study mathematical questions that arise in collecting and interpreting geospa
 
 A radar echo can contribute to many successive image lines. If the processor can read each echo only once, how much information must it retain? [Minimum Streaming State for Sampled Oscillatory Filters](preprints/streaming-sar/paper.pdf) bounds that amount by counting the independent ways past inputs can affect later outputs.
 
-The paper is a research preprint awaiting independent human review. The main theorem has a written proof. [Lean](lean/streaming-sar/) checks the finite cut lower bound and projected recurrence. The [topology build](lean/topology/) includes the Borsuk–Ulam proof used for continuous encoders. The numerical bounds concern one specified filter. The spotlight experiments measure a separate imaging algorithm on CPUs.
+The paper is a research preprint awaiting independent human review. The main theorem has a written proof. [Lean](lean/streaming-sar/) checks the finite cut lower bound and projected recurrence. The separate [topology build](lean/topology/) requires an external Borsuk–Ulam proof. Its pinned upstream revision was unavailable at the latest check. The numerical bounds concern one specified filter. The spotlight experiments measure a separate imaging algorithm on CPUs.
 
 [Run a pulse through both processors](examples/README.md) to compare memory and error. The [proof map](lean/streaming-sar/README.md) explains how to build the Lean project and which parts of the paper it checks.
 
@@ -16,7 +16,7 @@ The paper is a research preprint awaiting independent human review. The main the
 
 [**Causal memory of dilated filters and the cost of linear time invariance**](preprints/hankel-dilations/paper.pdf) asks when a clock helps. At tolerance 13, one filter needs 101 complex coordinates with a time-invariant linear update and just 26 with a periodic update. A second filter with exactly the same Hankel singular values needs none. The [general theorem](preprints/hankel-dilations/dilation.tex) identifies the error threshold for dispensing with state altogether.
 
-These companion preprints have written proofs and await independent human review. The chirp paper also has a computer-assisted finite result. The Lean checks above apply to the original preprint. Both companions study mathematical filters and make no new radar measurements.
+These companion preprints have written proofs and await independent human review. The chirp paper also has a computer-assisted finite result. The [companion Lean proofs](lean/companions/README.md) cover the zero-state threshold, several memory bounds, the 26-slot processor and the chirp path calculation. The full theorems remain partially formalized. Both companions study mathematical filters and make no new radar measurements.
 
 ## Tool and computational resource disclosure
 

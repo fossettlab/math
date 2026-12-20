@@ -20,6 +20,7 @@ Fossett Laboratory
 
 - [Preprint](preprints/chirp-memory/paper.pdf) and [LaTeX source](preprints/chirp-memory/paper.tex)
 - [Smooth sweeps](preprints/chirp-memory/smooth.tex), [path reduction](preprints/chirp-memory/reduction.tex) and [causal realization](preprints/chirp-memory/causality.tex)
+- [Lean checks of the finite paths and their limits](lean/companions/README.md#chirp-paths)
 - [Finite comparison](preprints/chirp-memory/certificate.tex), [integer verifier](preprints/chirp-memory/hierarchy/audit/verify.py) and [short replay](preprints/chirp-memory/hierarchy/audit/replay.py)
 - [Build and replication instructions](preprints/chirp-memory/METHODS.md)
 - [Relation to earlier work](preprints/chirp-memory/RELATED.md) and [BibTeX citation](preprints/chirp-memory/citation.bib)
@@ -30,6 +31,7 @@ Fossett Laboratory
 
 - [Preprint](preprints/hankel-dilations/paper.pdf) and [LaTeX source](preprints/hankel-dilations/paper.tex)
 - [Periodic and stationary minima](preprints/hankel-dilations/bounds.tex), [dilation theorem](preprints/hankel-dilations/dilation.tex) and [bounds near the threshold](preprints/hankel-dilations/threshold.tex)
+- [Lean checks of the dilation theorem and finite example](lean/companions/README.md#dilated-filters)
 - [Periodic schedules](preprints/hankel-dilations/check_periodic.py) and [exact table calculations](preprints/hankel-dilations/check.py)
 - [Build and replication instructions](preprints/hankel-dilations/METHODS.md)
 - [Relation to earlier work](preprints/hankel-dilations/RELATED.md) and [BibTeX citation](preprints/hankel-dilations/citation.bib)

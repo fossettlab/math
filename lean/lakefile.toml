@@ -1,5 +1,5 @@
 name = "StreamingSAR"
-defaultTargets = ["StreamingSAR"]
+defaultTargets = ["StreamingSAR", "Companions"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,8 @@ rev = "v4.31.0"
 name = "StreamingSAR"
 srcDir = "streaming-sar"
 roots = ["Energy", "Windows", "Imaging", "FiniteBound", "Realization", "Coordinates", "SpectralCut", "CutBounds", "FiniteTheorem", "Antipodes", "Agreement"]
+
+[[lean_lib]]
+name = "Companions"
+srcDir = "companions"
+roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Direct"]
