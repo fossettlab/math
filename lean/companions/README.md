@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 61 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 81 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -66,7 +66,17 @@ Here $N_{\rm in}$ is the model input dimension. The coarse polynomial bound on t
 * [PathSum.lean](PathSum.lean) adds the counts of rectangular blocks of possibly different dimensions. Given the column relation for isometries, `path_transfer` proves both count inequalities with the norm allowance added to the threshold on the left and the rank allowance added to the count on the right.
 * [FourierRows.lean](FourierRows.lean) proves orthonormality of the normalized cyclic characters at positive length. For any interval, frequency subset and kernel truncated to $[-K,K]$, the difference between convolution on zero-extended columns and multiplication by the truncated symbol vanishes outside two boundary strips. Its rank is at most $4K$ over all integer output rows, independent of the number of frequencies.
 
-**Open analytic inputs.** These results do not construct the rectangles or derive the asymptotic estimates for $K,L,F,e,f,\delta$ from the chirp. The frequency and position localization, smooth Fourier tails, stationary and endpoint expansion, and the joint estimates across retained groups remain open. The finite Fourier result is separate from the conditional reduction. Connecting them requires those estimates. The causal upper bound and the limiting counts remain separate obligations.
+### Smooth factors and localization in A.3
+
+[Decay.lean](Decay.lean) integrates by parts with matching endpoint derivatives. For $p,K\ge1$, a periodic jet through order $p+1$ with last derivative bounded by $C$ gives a Fourier tail at most $4\cdot 2^{p+1}C/K^p$. [SmoothFactor.lean](SmoothFactor.lean) bounds the synthesis error on the kernel of a map of rank at most $4K$ by twice this tail bound times the input norm. The bound is independent of the number of retained frequencies. In particular $K=\lfloor\sqrt H\rfloor$ and arbitrarily high uniform derivative bounds give any fixed inverse power of $H$.
+
+When the symbol equals one at the retained nodes, the sampled diagonal is the identity. This proves frequency localization directly, including after applying a common isometry. With the positive Fourier basis for inverse synthesis, use the reflected symbol $d(x)=\psi(-x)$ and nodes $-j/N$.
+
+[Kernel.lean](Kernel.lean) identifies each transported convolution column with a Fourier integral given the isometry's multiplier action. With band support and a specified integrand it reduces to the band integral. [Nonstationary.lean](Nonstationary.lean) proves uniform decay by repeated integration by parts for a flat cutoff and regular velocity under the guard and variation bounds. [Localization.lean](Localization.lean) sums over all integer rows. With at most $H$ input sites and exterior entry bounds $B/(H+|n-s|)^{r+1}$ the additional norm error is at most $2B/H^r$.
+
+[CrossGram.lean](CrossGram.lean) combines two isometries with orthogonal approximations and a contractive first approximation. The cross Gram matrix splits into a term with at most the sum of the two rank costs and an error bounded by the sum of the two gains.
+
+**Open analytic inputs.** Instantiate the transport, reflected phase, cutoffs, uniform derivative bounds and separated projections for the chirp rectangles. Combine the estimates across groups and supply the hypotheses of the finite reduction. Rectangle selection and density, stationary and endpoint expansions, the causal upper bound and limiting counts remain separate obligations.
 
 ## How the checks fit together
 
