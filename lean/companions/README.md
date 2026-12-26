@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 197 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 233 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -112,7 +112,7 @@ Here $U_H=e(-Hv^2/(2\alpha))$ on the active band and $U_H=e(-Hv)$ on the inactiv
 
 **Compression and the optional correction.** [CutSymbol.lean](CutSymbol.lean) recovers the Fourier coefficients by integration with the positive sign $e(lv)$ and proves exact compression of $S_H$. The corrected case uses $k=j-1$ and a smooth complex $c$ supported in a fixed $[a,b]\subset(0,1)$. For $k>0$ assume $b<\alpha$ and $kb<\alpha$. [ReturnTail.lean](ReturnTail.lean) proves that the omitted coefficients of $c U_H^{-k}$ are bounded by $C_L/(H+|l|)^L$ for every fixed $L$, hence their absolute sum is $O(H^{-P})$ for every positive integer $P$. The retained indices are $-H\le l<H$ for $k=0$ and $-H\le l<0$ otherwise. The corrected taps are zero past physical lag $2H$. Theorem `ReturnBand.corrected_compression` bounds the gain of the difference from the full corrected compression by $C_P/H^P$, using two extra integrations to absorb the finite matrix bound.
 
-**Scope.** These theorems take the frequency guards as input. The correction comparison applies to any $c$ satisfying the stated hypotheses. Selecting the cancellation function and proving the causal upper bound are separate steps. The general nonlinear change of coordinates and the transfer to reflected A.3 symbols remain open.
+**Scope.** These theorems take the frequency guards as input. The correction comparison applies to any $c$ satisfying the stated hypotheses. Selecting the cancellation function and proving the causal upper bound are separate steps. The [quadratic packet proof](#from-quadratic-a2-to-a3-packets) below transfers the factors to A.3. The general nonlinear change of coordinates remains open.
 
 ### Smooth factors and localization in A.3
 
@@ -139,7 +139,29 @@ The constant may depend on both groups and $p$. The sample lengths and carrier c
 * [Cutoff.lean](Cutoff.lean) constructs a periodic smooth cutoff equal to one on any closed subinterval strictly inside the open band. It also proves the node and label guard tests. [Sweep.lean](Sweep.lean) derives the integral and its uniform decay for either branch. The position mask uses the time window enlarged by $h/2$. [Separation.lean](Separation.lean) projects onto the frequencies where the cutoff is nonzero. Both masks are contractive and separated masks have orthogonal ranges.
 * [Slow.lean](Slow.lean) identifies the convolution packet with the Fourier product after transport. For a smooth extended symbol vanishing near the seam with derivative of order $2p+1$ bounded by $C$, the diagonal replacement on any row restriction costs at most $4(\sqrt H+1)$ ranks and gain $8\cdot2^{2p+1}C/H^p$ on the kernel of the edit.
 
-**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, passing the quadratic A.2 factors through the reflected frequency cutoffs and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
+**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise.
+
+### From quadratic A.2 to A.3 packets
+
+[SamplePacket.lean](SamplePacket.lean) applies the two-band expansion to the same `GroupData.Sample` used in `GroupData.localize` and `GroupData.cross_bound`. Fix one quadratic sweep with $0<\alpha<1$, a pair of guarded intervals as in A.2 and an A.3 band whose open interval reflects inside `Guards.region`. Fix the positive truncation index $n$ before choosing $H$. In `Guards.sharp_packet` and `Guards.corrected_packet`, $V_l$ denotes the transported synthesis with integer label $l$, and the diagonals are evaluated at the physical nodes $v_i=i/N$.
+
+$$
+\begin{aligned}
+T_H V_l &= V_{l+1}\operatorname{diag}(g_H(v_i))
+ + V_l\operatorname{diag}(d_H(v_i)) \\
+ &\quad + H^{-(k+1)/2} V_{l-k}\operatorname{diag}(c(v_i)) + E + B,\\
+\operatorname{rank} E &\le 16(\sqrt H+1),\qquad \|B\|\le C_n H^{-n}.
+\end{aligned}
+$$
+
+The sharp operator omits the return term. The corrected operator uses the full return multiplier under the support hypotheses in A.2. Its compression to the corrected physical taps has the separate tail estimate in `ReturnBand.corrected_compression`. The smooth factor $d_H$ retains the endpoint terms for $L=n+1$ integrations. For $k=j-1$, `Guards.corrected_sample` uses $n=k+2=j+1$. The constant is uniform in the horizon and the sample. The same edit works before any output row restriction, and masking the rows preserves both bounds. The estimates concern one group.
+
+* [Reflected.lean](Reflected.lean) chooses $v=(-x)\bmod 1$ on the circle. It gives $v=1-x$ on the interior, sends `freq j` exactly to $j/N$ and sends the seam to zero. `reflected_coeff` preserves the auxiliary lag, including negative lags. `rotor_sweep` identifies the A.3 rotor with $U_H^l$ for every integer $l$. `make_sweep` builds either branch with one common measurable phase, an inner node interval and a strictly larger open band.
+* [LocalFactor.lean](LocalFactor.lean) extends the product $\psi(x)F_H(1-x)$ smoothly across the seam. The cutoff vanishes locally outside its open band. Inside, the $m$th derivative of the reflected factor carries $(-1)^m$. The product rule bounds each fixed derivative by a finite sum with constants independent of $H$. `SlowOn.localize` applies `slow_factor` and evaluates the diagonal at the original nodes.
+* [GuardedFactors.lean](GuardedFactors.lean) builds the two bands and proves `Guards.transferred`. On the whole reflected period each fixed derivative of the localized $g_H,d_H,g_H-g,d_H-H^{-1/2}D$ has order $1,H^{-1/2},H^{-1},H^{-3/2}$ respectively. `fixed_slow` handles $c$. No derivatives of the oscillatory remainder are used.
+* [LatticeSymbol.lean](LatticeSymbol.lean) constructs the multiplier action on the lattice and recovers the A.2 coefficient at $n_{\rm row}-s_{\rm input}$ on an impulse. [PacketExpansion.lean](PacketExpansion.lean) applies the expansion after inserting the cutoff. [PacketEdit.lean](PacketEdit.lean) and [QuadraticPacket.lean](QuadraticPacket.lean) use four edits of rank at most $4(\sqrt H+1)$ each, for the cutoff and the three slow factors. The cutoff uses one extra order to absorb the global $O(\sqrt H)$ bound. Intersecting the four kernels and projecting gives one linear edit. On an inactive band the forward term vanishes and only $k=0$ permits a diagonal return.
+
+**Scope.** The sharp and corrected estimates apply to individual groups with nodes where the cutoff equals one. A.1 still needs the family of rectangles, the time and frequency guards for the required labels and the density count. A.4 still needs the window and path assembly across groups, including the finite input restriction and exterior couplings. These packet estimates alone do not establish the causal upper bound, the asymptotic transition or the nonlinear sweep case.
 
 ## How the checks fit together
 
