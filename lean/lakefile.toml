@@ -19,4 +19,12 @@ roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Di
     "GramTools", "RawFrame", "WindowGram", "GlobalGram", "NodeFactors",
     "PathRouting", "Exterior", "ColumnEstimate", "GlobalColumns", "PolarAssembly",
     "FullAssembly", "RankMargin", "QuadraticCut", "PathEntries", "ExteriorCouplings",
-    "CutCounts", "OccupiedBand", "LagModulation", "NormalizedCut", "AppendixA"]
+    "CutCounts", "OccupiedBand", "LagModulation", "NormalizedCut", "AppendixA",
+    "PathMinMax", "PathCoordinates", "PathStrong", "PathRecurrence", "PathEnergy",
+    "PathCoercive", "PathPivot", "PathSharp", "PathSingle", "PathGeometry",
+    "PathWeight", "PathRates", "PathRatio", "PathSamples", "TileSpectrum",
+    "WeakEstimate", "SharpSpectrum", "UniformSharp", "PathThreshold", "PathDecision",
+    "SharpCounts", "PathPerturbation", "ReturnRows", "ReturnUpper", "ShortReturn",
+    "ResonantLower", "ReturnData", "ReturnRates", "ReturnTailBound", "SignedResidual",
+    "CorrectedSpectrum", "ReturnDecision", "UniformReturn", "ReturnCounts", "PathBudget",
+    "CountMargins", "SharpCutCounts", "SectionThree"]

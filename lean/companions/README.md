@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 360 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 468 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -35,12 +35,12 @@ The [catalogue](../formalization.yaml) names 360 companion declarations and 25 e
 Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper's plateau indices, starting at zero.
 
 * [Interlace.lean](Interlace.lean) uses the original preprint’s definition of singular values. If the difference between two operators has gain at most $δ$ on the kernel of $K$, the first count above $t+δ$ is at most the second count above $t$ plus the rank of $K$. The proof intersects the first strong subspace with the kernel. The intersection cannot contain a nonzero vector in the second weak subspace.
-* [PathTest.lean](PathTest.lean) connects the inverse formula to the actual count on a fixed finite path. Given the shift hypotheses above, eventual nonzero scales and the coefficient identity $|D|^j/|G|^{j-1}=α^{(j-1)/2}/(2\sin πv)^j$, all singular values eventually exceed $b|ε|^j$ exactly on the contributing side of a non-tie. This is pointwise in frequency. It does not estimate how many directions survive on the other side. The inactive case with $G=0$ is excluded.
+* [PathTest.lean](PathTest.lean) connects the inverse formula to the actual count on a fixed finite path. Given the shift hypotheses above, eventual nonzero scales and the coefficient identity $|D|^j/|G|^{j-1}=α^{(j-1)/2}/(2\sin πv)^j$, all singular values eventually exceed $b|ε|^j$ exactly on the contributing side of a non-tie. This fixed-path result assumes a nonzero gain. [Section 3](#uniform-finite-paths-in-section-3) treats both sides uniformly and includes the inactive one-position case.
 * [Transition.lean](Transition.lean) proves that each tie set has Lebesgue measure zero by reflecting the second half of the sine wave onto the first. Dominated convergence gives both endpoint limits of the curve. Integrating successive triangular functions gives $P_0=α/2$ and $P_j=1-α/(2j(j+1))$ for $j≥1$ and $0<α<1$. These integral results require no assumptions about processors.
 
 **Conditional deduction of the limits.** `critical` and `between_scales` concern arbitrary normalized counts. To apply them to the paper take `lo` to be the cut count divided by $H$, `hi` the stationary minimum divided by $H$, and `f` any of the three fractions. The following inputs remain external.
 
-1. `Bracket` gives the eventual lower and upper inequalities of equation (2) specialized to the quadratic coefficients. The [quadratic assembly](#quadratic-assembly-in-a4) proves the sampled path reduction and transfers counts. The remaining work includes uniform singular-value estimates on those paths, summing the asymptotic counts and constructing the causal upper bound.
+1. `Bracket` gives the eventual lower and upper inequalities of equation (2) specialized to the quadratic coefficients. The [quadratic assembly](#quadratic-assembly-in-a4) proves the sampled path reduction and transfers counts. The [uniform estimates](#uniform-finite-paths-in-section-3) determine the sharp path counts off a shrinking tie band and give corrected rank bounds. Summing the asymptotic counts and constructing the causal upper bound remain open.
 2. `Between` orders the three fractions at positive tolerances. The continuous processor lower bound uses the antipodal argument. Between critical scales we also require monotonicity in tolerance.
 3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
 
@@ -197,13 +197,52 @@ Here $A$ is the reversed, padded $2H$ by $2H$ cut in the phase convention of App
 
 [RankMargin.lean](RankMargin.lean) uses strict slack in the omitted input mass to absorb the square-root cost. `Plan.tight` and `Plan.normalized_tight` give the stronger eventual bounds $\operatorname{rank}K<\eta H$ and $\|E\|\le C/H^{j+1}$ for the chosen endpoint series. [CutCounts.lean](CutCounts.lean) transfers strict singular-value counts in both directions between the physical cut and the sum over paths. The same allowances work at every threshold $t\ge0$. [OccupiedBand.lean](OccupiedBand.lean) guarantees actual carriers eventually occur in any fixed open subinterval of the frequency domain of width at least $\eta/4$.
 
-**Scope.** These are existence and asymptotic results for a fixed order and a fixed correction. They give no numerical starting horizon. The weak singular values of the corrected paths, the causal upper construction, the unconditional transition law and nonlinear sweeps remain separate problems.
+**Scope.** These are existence and asymptotic results for a fixed order and a fixed correction. They give no numerical starting horizon. The following section estimates the resulting singular values for the quadratic sweep. Nonlinear sweeps remain open.
+
+### Uniform finite paths in Section 3
+
+[SectionThree.lean](SectionThree.lean) proves `Chirp.Paths.section_three` for the [quadratic chirp](../../preprints/chirp-memory/causality.tex). For $0<\alpha<1$, fixed $j=k+1\ge1$ and $\eta>0$, it chooses one plan before the threshold and correction. On a tile the common labels run from $0$ to $n=m-1$. Singular values below use **one-based** indices. Lean uses `LinearMap.singularValues` starting at zero. All asymptotic estimates hold for sufficiently large $H$ with constants uniform over the retained tiles and their frequencies. The constants may depend on the plan, fixed correction and fixed threshold.
+
+**Uncorrected block.** [PathSingle.lean](PathSingle.lean), `Shape.bidiagonal`, applies at every finite length, including rectangular paths with exterior inputs and outputs. Write $d=d_H$, $g=g_H$, $r=|d/g|$, $R=|d|r^{m-1}$ and $T=\sum_{a=0}^{m-1}r^{2a}$. For $m>1$ assume $g\ne0$. For $m=1$ use $R=|d|$ and $T=1$. Set $r=0$ if $g=0$ in this case. Then
+
+$$
+ \bigl|\sigma_i-\lvert g\rvert\bigr|\le |d|\quad(1\le i<m),\qquad
+ \frac{R}{T}\le\sigma_m\le\frac{R}{\sqrt T},\qquad
+ |\sigma_m-R|\le Rr^2.
+$$
+
+All later values are zero. The rank is $m$ if $d\ne0$. The last-value estimate uses the geometric progression of input coordinates when output rows $1,\ldots,n$ vanish. Conversely, for $y=Ax$ and $\rho=-d/g$ (zero when $g=0$), the identity $d\rho^a x_a=\sum_{i=0}^a\rho^i y_i$ gives $R\|x\|\le T\|y\|$ on the common input subspace by Cauchy–Schwarz. See [PathCoercive.lean](PathCoercive.lean), [PathPivot.lean](PathPivot.lean) and [PathSharp.lean](PathSharp.lean). [PathMinMax.lean](PathMinMax.lean) converts subspace and kernel estimates into ordered singular values and rank approximations.
+
+**Uniform estimates.** [TileSpectrum.lean](TileSpectrum.lean) derives the coefficient bounds from Appendix A. [PathWeight.lean](PathWeight.lean) identifies the modulus of the signed leading pivot with $W_m(v)=\alpha^{(m-1)/2}/(2\sin(\pi v))^m$. [UniformSharp.lean](UniformSharp.lean) uses the full endpoint series. With $\varepsilon=H^{-1/2}$ it gives
+
+$$
+ \sigma_i=|g_H|+O(\varepsilon)\quad(i<m),\qquad
+ \sigma_m=\varepsilon^m W_m(v)\bigl(1+O(1/H)\bigr).
+$$
+
+The squared ratio in the finite bound and the two extra powers of $\varepsilon$ in [the pivot error](WeakEstimate.lean) yield the $1/H$ rate. [SharpCounts.lean](SharpCounts.lean) counts directions strictly above $b\varepsilon^j$ for $b>0$. Each path contributes $m$ for $m<j$ and $m-1$ for $m>j$. At $m=j$ it contributes $j-1$ plus the test $W_j(v)>b$ whenever $|W_j(v)-b|>C/H$. Let $P_H(b)$ sum this prediction over the slots. [SharpCutCounts.lean](SharpCutCounts.lean) bounds the count $N$ on the original sampled cut, including possible ties, by
+
+$$
+ P_H(b+C/H)-\eta H<N<P_H(b-C/H)+\eta H.
+$$
+
+**Corrected paths.** Fix a smooth $c$ supported in $[l,u]\subset(0,1)$, with $u<\alpha$ and $ku<\alpha$ if $k>0$. Let $D$ and $G$ denote the endpoint and stationary leading coefficients. At $m=j$ write $a=c+(-1)^kD^j/G^k$, with denominator one at $k=0$. For $m=j>1$ the tile is active, so $G\ne0$. [UniformReturn.lean](UniformReturn.lean) gives the following estimates for the matrix with return $\varepsilon^j c$. The first $m-1$ values still differ from $|g_H|$ by $O(\varepsilon)$. All values after $\sigma_m$ are $O(\varepsilon^{j+1})$.
+
+| Common positions | Last common singular value $\sigma_m$ | Sufficient rank at error $O(\varepsilon^{j+1})$ |
+|---|---|---|
+| $m<j$ | $\varepsilon^m W_m+O(\varepsilon^{m+1})$ | $m$ |
+| $m=j$ | $\varepsilon^j\lvert a\rvert+O(\varepsilon^{j+1})$ | $m-1$ if $a=0$, else $m$ |
+| $m>j$ | $O(\varepsilon^{j+1})$ | $m-1$ |
+
+[ShortReturn.lean](ShortReturn.lean) bounds the residual from both exterior couplings by a constant times $|\varepsilon^j c|^2/R$ when $R>0$. On a short path with nonzero return, $kq<1$ forces $m=k$. For $m\ge j$, [ReturnUpper.lean](ReturnUpper.lean) estimates the first and exterior outputs on the kernel of rows $1,\ldots,n$. [ResonantLower.lean](ResonantLower.lean) tests the common inputs at $m=j$. [SignedResidual.lean](SignedResidual.lean) separates the $O(\varepsilon^{j+2})$ scalar substitution error from the $O(\varepsilon^{j+1})$ error for the singular value. [ReturnCounts.lean](ReturnCounts.lean) uses $\lvert a\rvert$ for the corrected tie test with margin $C\varepsilon$.
+
+[PathBudget.lean](PathBudget.lean) sums the rank charges. The actual corrected cut admits an approximation of rank less than this sum plus $\eta H$ with operator error at most $C\varepsilon^{j+1}$. The count and approximation concern finite cuts. Passing to the density integral, selecting the global tolerance-dependent mask and constructing a causal processor remain open in Lean.
 
 ## How the checks fit together
 
 Keep the written proof as the reference for the model, quantifiers and interpretation. Use Lean to check the general deductions and inspect the hypotheses of each declaration. Use exact computations to reproduce finite claims and catch implementation mistakes. Floating-point experiments can diagnose discrepancies, but cannot certify a strict inequality near equality.
 
-For the [periodic processor](../../preprints/hankel-dilations/METHODS.md), compare the sample emitted at each time with the ordered queue, including startup, wraparound and the delayed tail. The replay covers a full address period. Lean proves the output identity at every time. For the chirp, keep the finite integer certificate separate from the fixed-path limit. Neither establishes the entire asymptotic law alone. If results disagree, check the horizon, units, threshold convention and processor class before changing a claim.
+For the [periodic processor](../../preprints/hankel-dilations/METHODS.md), compare the sample emitted at each time with the ordered queue, including startup, wraparound and the delayed tail. The replay covers a full address period. Lean proves the output identity at every time. For the chirp, the finite integer certificate and the uniform path estimates address different horizons. The full asymptotic law still requires the limiting count and causal construction. If results disagree, check the horizon, units, threshold convention and processor class before changing a claim.
 
 ## Tool and computational resource disclosure
 
