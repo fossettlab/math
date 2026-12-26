@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 134 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 159 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -44,7 +44,7 @@ Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper'
 2. `Between` orders the three fractions at positive tolerances. The continuous processor lower bound uses the antipodal argument. Between critical scales we also require monotonicity in tolerance.
 3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
 
-No Lean theorem here constructs the sampled chirp and derives these inputs from its taps. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
+Deriving these three inputs from the sampled chirp remains open. The [inactive-band proof](#inactive-bands-from-the-quadratic-taps) below starts from the original taps and establishes one part of the sampled reduction. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
 
 ### Appendix A of the chirp paper
 
@@ -81,7 +81,19 @@ Here $M$ bounds the sum of the two final amplitude integrals in absolute value a
 * [Reference.lean](Reference.lean) sums the geometric reference and bounds the difference from the undamped denominator on compact bands avoiding the seam. [SymbolRate.lean](SymbolRate.lean) combines it with the retained terms. Each fixed frequency derivative of $d_H-H^{-1/2}D$ is bounded by $C_k\sqrt H/H^2$ for $H\ge1$, with fixed smooth coefficient data and uniform gaps.
 * [Fresnel.lean](Fresnel.lean) proves the exact quadratic Fourier identity by removing Gaussian damping. [Moments.lean](Moments.lean) bounds the stationary error at derivative order $k$ by $8\pi^2 A_k/H$ when $A_k$ bounds the $L^1$ norms of $\partial_v^k B$ and $\partial_x^4\partial_v^k B$. [CompactSaddle.lean](CompactSaddle.lean) derives the needed bounds for a jointly smooth amplitude with common compact spatial support on a bounded open parameter set. It proves the exact quadratic change of variables and the derivative error relative to $e^{i\pi/4}a(v/\alpha)/\sqrt\alpha$ for the localized integral.
 
-**Remaining instantiation.** The sampled theorem takes summability, decay of the paired mesh, the split into one interior integral and two nonstationary chains, agreement with the uncut coefficients at zero, and the final mass bound as hypotheses. The general nonlinear change of variables and its smooth inverse still need construction. The individual compact-support and reference estimates do not yet build the moving-cutoff chains from the raw taps. A uniform application must keep the boundary data fixed across horizons and verify the guards, including on the inactive bands. The cutoff extension and transfer to the reflected A.3 symbols remain open.
+### Inactive bands from the quadratic taps
+
+For $0<\alpha<s\le t<1$, [ChirpTaps.lean](ChirpTaps.lean) proves A.2 on the inactive interval $[s,t]$. The input is the Section 1 tap $h_k=H^{-1/2}\exp(i\pi\alpha k^2/H)$ at $1\le k\le H$, zero at larger lags. The direct term never enters the cut.
+
+* **Which multiplier?** For $0\le n<H$, `chirpCoefficient` uses $h_{H-n}$ times the unit modulation $\exp(i\pi\alpha H)e(-\alpha(H-n))$. Negative indices vanish. The smooth taper equals one on $[0,1]$ and vanishes at and beyond $R=(1+s/\alpha)/2$, where $\alpha R<s$. It supplies only the coefficients at $n\ge H$. The reversed cut reads $n=i-H-s'$ for column $s'$ and row $i$, so $n<H$. The theorem `chirp_cut` recovers the original cut exactly after undoing that modulation for each lag. The estimates concern the finite Fourier sum of these extended coefficients. A hard truncation at $n=H$ would introduce a second endpoint.
+* **What is uniform?** For each $L=N+1\ge2$, `inactive_chirp` gives a constant independent of the positive integer $H$ and $v\in[s,t]$ such that
+  $$
+  |S_H(v)-d_H(v)|\le C\sqrt H/H^L.
+  $$
+  The taper is fixed before choosing $L$ or $H$. With $L=j+2$, `inactive_A2` gives the paper's $C\varepsilon^{j+1}$ bound on an open neighborhood of $[s,t]$ inside $(\alpha,1)$. Here $g_H=0$. The theorem `inactive_leading` gives $S_H(v)=H^{-1/2}/(1-e(-v))+O(H^{-3/2})$. The smoothness and $O(H^{-3/2})$ estimates for each fixed frequency derivative in `chirpEndpoint_rate` concern $d_H-H^{-1/2}D$. The bound for $S_H-d_H$ is in value.
+* **Where do the hypotheses go?** [TapChain.lean](TapChain.lean) constructs the two integration-by-parts chains and matches their boundary values to the coefficient recurrence. [TapSampling.lean](TapSampling.lean) verifies sample summability, mesh decay for Poisson at each fixed $H$, the paired integral identity and the integer translate gap. [Inactive.lean](Inactive.lean) proves a uniform mass bound and instantiates `sampled_expansion` with zero interior term. The general version uses a fixed smooth amplitude vanishing above $R$, a phase with smooth derivative $p$, $f(0)=p(0)=0$ and $0\le p\le b<s$ on $[0,R]$. Agreement near zero suffices to remove the taper from all retained endpoint coefficients.
+
+**Remaining work in A.2.** On an active band the zero alias has a moving stationary point. The cut and uncut pieces still need a joint estimate uniform in frequency. The general nonlinear coordinate change and its smooth inverse, and the transfer to the reflected A.3 symbols, also remain open.
 
 ### Smooth factors and localization in A.3
 
@@ -108,7 +120,7 @@ The constant may depend on both groups and $p$. The sample lengths and carrier c
 * [Cutoff.lean](Cutoff.lean) constructs a periodic smooth cutoff equal to one on any closed subinterval strictly inside the open band. It also proves the node and label guard tests. [Sweep.lean](Sweep.lean) derives the integral and its uniform decay for either branch. The position mask uses the time window enlarged by $h/2$. [Separation.lean](Separation.lean) projects onto the frequencies where the cutoff is nonzero. Both masks are contractive and separated masks have orthogonal ranges.
 * [Slow.lean](Slow.lean) identifies the convolution packet with the Fourier product after transport. For a smooth extended symbol vanishing near the seam with derivative of order $2p+1$ bounded by $C$, the diagonal replacement on any row restriction costs at most $4(\sqrt H+1)$ ranks and gain $8\cdot2^{2p+1}C/H^p$ on the kernel of the edit.
 
-**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, instantiating the A.2 estimates for the full sweep and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
+**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, completing A.2 on active bands and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
 
 ## How the checks fit together
 
