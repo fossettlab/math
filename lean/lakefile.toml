@@ -36,4 +36,16 @@ roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Di
     "MaskCorrection", "MaskCancellation", "MaskInterior", "MaskTest", "MaskCost",
     "MaskExcess", "MaskRanks", "MaskLags", "MaskReturn", "MaskFIR",
     "MaskTransfer", "MaskError", "MaskGain", "MaskDirect", "MaskHankel",
-    "MaskMargin", "MaskBudget", "MaskCertificate", "SectionFourCorrection"]
+    "MaskMargin", "MaskBudget", "MaskCertificate", "SectionFourCorrection",
+    "CausalWeights", "CausalShift", "CausalSupport", "CausalProjection",
+    "CausalSites", "CausalPolynomial", "CausalExtension", "CausalPadding",
+    "CausalSeed", "CausalGram", "CausalPair", "CausalStrict",
+    "CausalRank", "CausalAAK", "CausalGeometric", "CausalIntegral",
+    "CausalRadial", "CausalRadialFIR", "CausalPrefix", "CausalState",
+    "CausalGain", "CausalCoordinates", "CausalMachine", "CausalConversion",
+    "CausalTail", "CausalAccuracy", "SectionFourUpper", "CausalHistory",
+    "CausalEncoder", "CausalLower", "CausalSandwich", "SphereFaces",
+    "SphereParity", "SphereFlip", "SphereLabels", "SphereSubdivision",
+    "SphereCenter", "SphereMesh", "SphereFan", "SphereAxes",
+    "SphereLocal", "SphereObstruction", "SphereSigns", "SphereAntipodes",
+    "CausalFinite", "SectionFourRealization"]

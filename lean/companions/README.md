@@ -1,6 +1,6 @@
 # Lean proofs for the companion preprints
 
-The [dilation paper](../../preprints/hankel-dilations/paper.pdf) and [chirp paper](../../preprints/chirp-memory/paper.pdf) are partially formalized. To check the proofs, start at the repository root with elan and Python 3 installed.
+[Theorem 1 of the chirp paper](../../preprints/chirp-memory/paper.tex#L127) is proved in [Chirp.Causal.quadratic_chirp](SectionFourRealization.lean). It gives the [three limits](#the-three-limits) for the original quadratic filter. The [dilation paper](../../preprints/hankel-dilations/paper.pdf) and the other results of the [chirp paper](../../preprints/chirp-memory/paper.pdf) are partially formalized. To check the proofs, start at the repository root with elan and Python 3 installed.
 
 ```sh
 cd lean
@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 596 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 733 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -22,9 +22,9 @@ The [catalogue](../formalization.yaml) names 596 companion declarations and 25 e
 
 **Stationary approximation.** [Stationary.lean](Stationary.lean) proves that any rational approximation of degree below $d$ on the unit circle with nonvanishing denominator gives a disk for the undilated curve. `degree_lower` rules out such an approximation at 13 for the two-tap example. The transfer-function reduction in this independent proof remains in prose. The direct reset proof above bypasses that step. `common_cubic` proves the determinant identities for both three-by-three Gram matrices. Extending the spectra to the full cuts still uses the paper's tensor argument.
 
-**Delay 101 at tolerance 13.** [Four.lean](Four.lean) derives the four-state obstruction from the five observed output blocks, including the last tail block. `linear_processor` proves that linear block updates meeting the observed gain inequality require at least 26 complex state coordinates. `continuous_lower` takes the real antipodal theorem as a hypothesis. [Periodic.lean](Periodic.lean) implements the sample-by-sample recurrence with 26 complex slots and a prescribed clock. `processor` bounds the sum of squared errors over any finite set of output times by 169 times the input energy. `paper_output` identifies every output with the paper’s formula for inputs zero before startup. The mask repeats after 808 steps. The rotating slot addresses repeat after 10,504 steps. A sample is read before its slot is overwritten. The proof assigns a nonnegative energy credit to each phase of a chain and sums the resulting local inequalities. `zero_processor` checks the other filter's error with no state. These checks specialize to the stated example. The general interval results, the near-threshold estimates and the extension to multiple channels still require the written proofs.
+**Delay 101 at tolerance 13.** [Four.lean](Four.lean) derives the four-state obstruction from the five observed output blocks, including the last tail block. `linear_processor` proves that linear block updates meeting the observed gain inequality require at least 26 complex state coordinates. `continuous_lower` gives the same lower bound with continuous encoders using the real antipodal theorem proved below. [Periodic.lean](Periodic.lean) implements the sample-by-sample recurrence with 26 complex slots and a prescribed clock. `processor` bounds the sum of squared errors over any finite set of output times by 169 times the input energy. `paper_output` identifies every output with the paper’s formula for inputs zero before startup. The mask repeats after 808 steps. The rotating slot addresses repeat after 10,504 steps. A sample is read before its slot is overwritten. The proof assigns a nonnegative energy credit to each phase of a chain and sums the resulting local inequalities. `zero_processor` checks the other filter's error with no state. These checks specialize to the stated example. The general interval results, the near-threshold estimates and the extension to multiple channels still require the written proofs.
 
-**Topology.** The [earlier topology build](../topology/README.md) uses a separate Lean version and an external dependency. The pinned repository returned HTTP 404 during the companion build. The continuous 26-coordinate lower bound still assumes `Forecast.RealAntipodes`. Even with that dependency the general prime cyclic theorem would still need its own proof.
+**Topology.** [SphereAntipodes.lean](SphereAntipodes.lean) now supplies `Forecast.RealAntipodes` in the main build, so `Four.continuous_lower` also applies to continuous encoders without an external assumption. The [earlier topology build](../topology/README.md) uses a separate Lean version and an external dependency. The general prime cyclic theorem in the dilation argument remains an explicit hypothesis.
 
 ## Chirp paths
 
@@ -40,7 +40,7 @@ Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper'
 
 **Status of the three limits.** [Section 4](#singular-value-count-in-section-4) proves the full quadratic chirp count directly from the sampled taps. It verifies `Bracket` with the cut on both sides, `Strong` for the first plateau and monotonicity at every horizon. Taking the middle count to be the cut itself gives `Between` by equality. The general deductions `critical` and `between_scales` then give the limits for $n_H/H$.
 
-Applying these deductions to the two processor minima still requires the lower bound for continuous encoders and the stationary causal upper bound. In particular, the upper side of `Bracket` for the stationary minimum cannot be inferred from the upper side for the cut. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own verifier and concerns finite horizons.
+For the two processor minima, [the stable realization](#stable-causal-realization-in-section-4) gives the upper bound and [the continuous encoder argument](#lower-bound-for-continuous-encoders) gives the lower bound. These prove the corresponding `Bracket` and `Between` statements for the actual processors.
 
 ### Appendix A of the chirp paper
 
@@ -290,13 +290,59 @@ $$
 
 The excess lies in $[0,8w]$ by [MaskCost.lean](MaskCost.lean). [MaskRanks.lean](MaskRanks.lean) matches the charged rank on each path. On a fixed good plan the sum divided by $H$ tends to a number in $(\mathrm{cost}-\eta,\mathrm{cost}]$. Restoring the exterior and omitted positions gives the corrected cut approximation. [MaskHankel.lean](MaskHankel.lean) removes the row reversal and checks the singular value and matrix error in the original order. This gives an upper bound on the minimal rank at that error.
 
-**Remaining scope.** [MaskMargin.lean](MaskMargin.lean) and [MaskBudget.lean](MaskBudget.lean) prove the scalar inequality for the conversion cost. The low-rank approximating matrix need not have Hankel structure. Obtaining a Hankel approximant, constructing a stable causal processor and proving the state lower bound for the processor model remain separate steps. The two processor minima still rely on the written proof.
+### Stable causal realization in Section 4
+
+[Chirp.Causal.conversion](CausalConversion.lean) proves the [conversion lemma](../../preprints/chirp-memory/causality.tex#L92) for a scalar filter supported on lags $0,\dots,M$. Given any rank-at-most-$n$ approximation to the cut with operator error $\lambda$ and any $0<\rho<1$, it produces a stationary linear processor using at most $n$ complex coordinates. The zero-input state map has Euclidean norm at most $\rho$. The direct tap is exact. The gain error on the entire causal sequence is at most
+
+$$
+\rho^{-2M}\operatorname{arctanh}(\rho)\lambda.
+$$
+
+**From matrix rank to Hankel rank.** [CausalWeights.lean](CausalWeights.lean) scales row $i$ by $\rho^{-i}$ and column $s$ by $\rho^{-s-1}$. Thus tap $i+s+1$ receives the right weight at a cost of at most $\rho^{-2M}$ on the operator error. The given approximating matrix can be arbitrary. [CausalAAK.lean](CausalAAK.lean) proves the finite-filter case of [Adamjan–Arov–Kreĭn](../../preprints/chirp-memory/references.tex#L4) needed to obtain a Hankel approximant. It includes zero and repeated singular values.
+
+* On $\ell^2(\mathbb Z)$ let $S$ be the right shift, $P$ keep indices $\ge0$ and $Q$ keep indices $\le0$. For the Laurent operator $L$ with column $(L\delta_0)_i=h_{i+1}$ on $0\le i<M$ and zero elsewhere, $A=PLQ$ is the cut after reversal of the past and padding by zeros. Both projections include zero because the column already starts at lag one. See [CausalPadding.lean](CausalPadding.lean).
+* For the singular value $t$ at zero-based index $n$, the case $t=0$ follows by exact rank. For $t>0$, [CausalSeed.lean](CausalSeed.lean) chooses a right singular vector $v$ with the smallest possible support interval $[1-d,0]$. Write $U,V$ for the finite Laurent polynomials with columns $Av,v$. The columns of $R=LV-U$ and $D=L^*U-t^2V$ lie strictly in the past and strictly in the future respectively. Then $U^*U-t^2V^*V=D^*V-U^*R$ is self-adjoint with a strictly past column, hence zero. [CausalGram.lean](CausalGram.lean) and [CausalExtension.lean](CausalExtension.lean) extend $Vx\mapsto Ux$ by zero on the orthogonal complement of the range and by continuity. This gives a shift-commuting error $E$ with $EV=U$ and $\|E\|\le t$.
+* For $y$ in the range of $P(L-E)Q$, put $f=Sy$ and $z=Vf$. [CausalPair.lean](CausalPair.lean) gives support through zero for $z$ and $A^*Uf=t^2z$. The support starts no earlier than $2-d$. Thus $\|Az\|^2=t^2\|z\|^2+\|Az-Uf\|^2$. For nonzero $z$, equality with $t^2\|z\|^2$ would give a shorter singular vector. The map $y\mapsto z$ is injective by the first nonzero coefficient in a product. [CausalStrict.lean](CausalStrict.lean) and [CausalRank.lean](CausalRank.lean) now bound the dimension by the strict count above $t$, hence by $n$. The argument proves finite dimensionality explicitly.
+
+**Gain and state.** [CausalGeometric.lean](CausalGeometric.lean) tests finite squares of the error against two geometric vectors. [CausalRadial.lean](CausalRadial.lean) bounds the radial derivative by $\|E\|/(1-r^2)$ and [CausalIntegral.lean](CausalIntegral.lean) integrates up to $\rho$. In an $N$ by $N$ square the $d$ terms of anti-diagonal $d\le N$ cancel the divisor $d$ from integration. [CausalRadialFIR.lean](CausalRadialFIR.lean) obtains the correct initial taps with a common gain bound by Parseval. Agreement on successively longer output prefixes proves the [full sequence estimate](CausalGain.lean), including the infinite tail.
+
+With $K=L-E$ for the weighted taps, the state space is the range of $PKQ$. [CausalState.lean](CausalState.lean) proves invariance under $PS^{-1}$ and contraction after damping. [CausalCoordinates.lean](CausalCoordinates.lean) and [CausalMachine.lean](CausalMachine.lean) use an orthonormal basis to put the following zero-start recursion into complex scalar coordinates.
+
+$$
+\widehat y_t=s_t(0)+h_0x_t,\qquad
+s_{t+1}=\rho(PS^{-1}s_t+x_t PK\delta_0).
+$$
+
+[SectionFourUpper.lean](SectionFourUpper.lean) applies the conversion to the corrected cut with $M=2H$ and $\rho=\exp(-1/M)$. [MaskMargin.lean](MaskMargin.lean) and [MaskBudget.lean](MaskBudget.lean) ensure that the gain cost fits the remaining tolerance. For each fixed $x>F_j(b)$ and all sufficiently large $H$, a single stable stationary processor for that filter achieves $m/H<x$ at the original tolerance $bH^{-j/2}$.
+
+### Lower bound for continuous encoders
+
+[CausalTail.lean](CausalTail.lean) proves that the finite-horizon inequalities in the processor model are equivalent to summability and the required squared-error bound over all output times for every finite input. [CausalHistory.lean](CausalHistory.lean) feeds the reversed past and then zeros. [CausalEncoder.lean](CausalEncoder.lean) recovers a continuous prefix encoder and a forecast from its state. [CausalLower.lean](CausalLower.lean) applies the finite cut lower bounds. The readout may be discontinuous. The stationary linear case uses a kernel argument.
+
+For the general case, [SphereAntipodes.lean](SphereAntipodes.lean) proves the real Borsuk–Ulam statement required by [Antipodes.lean](../streaming-sar/Antipodes.lean). If a continuous map $S^n\to\mathbb R^n$ separated all antipodes, the difference of its values at opposite points would never vanish. [SphereSigns.lean](SphereSigns.lean) uses the sign and index of a largest absolute coordinate to label points after normalization. Opposite labels occur at opposite points. Sufficiently close points on any compact set away from zero cannot have opposite labels.
+
+* [SphereFan.lean](SphereFan.lean) builds coordinate hemispheres by coning over the two halves of each equator. [SphereSubdivision.lean](SphereSubdivision.lean), [SphereMesh.lean](SphereMesh.lean) and [SphereAxes.lean](SphereAxes.lean) show that repeated barycentric subdivision preserves the boundary rule, stays away from zero on each face and makes the simplices arbitrarily small.
+* [SphereParity.lean](SphereParity.lean) starts with the indicator of the empty face. At each step take the sum over single-vertex deletions modulo two and keep it only when the least label index has positive sign. On a simplex with no opposite labels, adding the value on its antipode restores the whole deletion sum. [SphereObstruction.lean](SphereObstruction.lean) uses the equator rule to propagate an odd count from a point. In dimension $n$ the $n+1$ vertices have just $n$ unsigned labels. A repeated label forces the count to vanish, a contradiction.
+
+### The three limits
+
+For every scalar filter with positive lag bound $M$ and every $\tau\ge0$, [CausalFinite.lean](CausalFinite.lean) proves the finite comparison from Section 1. Both counts use strict inequality on the original cut.
+
+$$
+n_M(\tau)\le m_M(\tau)\le m_M^{\mathrm{lin}}(\tau)
+\le n_M(\tau/\Lambda_M),\qquad
+\Lambda_M=e^2\operatorname{arctanh}(\exp(-1/M)).
+$$
+
+The threshold shift can change the critical fraction. For the quadratic chirp, [CausalSandwich.lean](CausalSandwich.lean) combines the count lower bound with the corrected upper bound at the same tolerance. [SectionFourRealization.lean](SectionFourRealization.lean) concludes [Theorem 1](../../preprints/chirp-memory/paper.tex#L127) for every $0<\alpha<1$, fixed $b>0$ and any sequence of direct taps. For $\tau=bH^{-\kappa}$, divide each of the three quantities by $H$. At fixed $\kappa=j/2$ with $j\ge1$ they converge to $F_j(b)$. At fixed $j/2<\kappa<(j+1)/2$ with $j\ge0$ they converge to $P_j$.
+
+The conclusion is asymptotic. It gives neither equality at finite $H$ nor an explicit starting horizon. The [smooth-sweep extension](../../preprints/chirp-memory/smooth.tex) beyond the quadratic case and the [finite integer certificate](../../preprints/chirp-memory/METHODS.md) have separate arguments.
 
 ## How the checks fit together
 
 Keep the written proof as the reference for the model, quantifiers and interpretation. Use Lean to check the general deductions and inspect the hypotheses of each declaration. Use exact computations to reproduce finite claims and catch implementation mistakes. Floating-point experiments can diagnose discrepancies, but cannot certify a strict inequality near equality.
 
-For the [periodic processor](../../preprints/hankel-dilations/METHODS.md), compare the sample emitted at each time with the ordered queue, including startup, wraparound and the delayed tail. The replay covers a full address period. Lean proves the output identity at every time. For the chirp, the finite integer certificate and the uniform path estimates address different horizons. The asymptotic cut count is proved for all positive critical and intermediate powers. The processor conclusions still require the causal and state-space arguments. If results disagree, check the horizon, units, threshold convention and processor class before changing a claim.
+For the [periodic processor](../../preprints/hankel-dilations/METHODS.md), compare the sample emitted at each time with the ordered queue, including startup, wraparound and the delayed tail. The replay covers a full address period. Lean proves the output identity at every time. For the chirp, the integer certificate bounds memory at a specified horizon. The Lean theorem describes the limiting fractions for all three quantities. If results disagree, check the horizon, units, threshold convention and processor class before changing a claim.
 
 ## Tool and computational resource disclosure
 
