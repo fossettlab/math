@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 513 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 596 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -108,7 +108,7 @@ Here $U_H=e(-Hv^2/(2\alpha))$ on the active band and $U_H=e(-Hv)$ on the inactiv
 
 **Compression and the optional correction.** [CutSymbol.lean](CutSymbol.lean) recovers the Fourier coefficients by integration with the positive sign $e(lv)$ and proves exact compression of $S_H$. The corrected case uses $k=j-1$ and a smooth complex $c$ supported in a fixed $[a,b]\subset(0,1)$. For $k>0$ assume $b<\alpha$ and $kb<\alpha$. [ReturnTail.lean](ReturnTail.lean) proves that the omitted coefficients of $c U_H^{-k}$ are bounded by $C_L/(H+|l|)^L$ for every fixed $L$, hence their absolute sum is $O(H^{-P})$ for every positive integer $P$. The retained indices are $-H\le l<H$ for $k=0$ and $-H\le l<0$ otherwise. The corrected taps are zero past physical lag $2H$. Theorem `ReturnBand.corrected_compression` bounds the gain of the difference from the full corrected compression by $C_P/H^P$, using two extra integrations to absorb the finite matrix bound.
 
-**Scope.** These theorems take the frequency guards as input. The correction comparison applies to any $c$ satisfying the stated hypotheses. Selecting the cancellation function and proving the causal upper bound are separate steps. The [quadratic packet proof](#from-quadratic-a2-to-a3-packets) below transfers the factors to A.3. The general nonlinear change of coordinates remains open.
+**Scope.** These theorems take the frequency guards as input. The correction comparison applies to any $c$ satisfying the stated hypotheses. The [smooth correction](#smooth-correction-in-section-4) below supplies a specific cancellation function. The [quadratic packet proof](#from-quadratic-a2-to-a3-packets) below transfers the factors to A.3. The general nonlinear change of coordinates remains open.
 
 ### Smooth factors and localization in A.3
 
@@ -261,7 +261,36 @@ $$
 
 **Uniformity.** [CountUniform.lean](CountUniform.lean) allows any rescaled threshold $b_H\to b>0$. For fixed $\alpha$ and $j$, convergence is uniform for $b$ in any compact subset of $(0,\infty)$. This does not give a finite-horizon error rate or uniformity in $j$.
 
-**Remaining scope.** The tolerance-dependent correction, its full sequence gain, the causal realization and the state lower bound for the processor model remain to be connected in Lean. `section_four` makes no claim about either processor minimum.
+### Smooth correction in Section 4
+
+[SectionFourCorrection.lean](SectionFourCorrection.lean) proves `Chirp.Correction.section_four_correction` for the [quadratic chirp](../../preprints/chirp-memory/causality.tex). Fix $0<\alpha<1$, $j=k+1\ge1$, $b>0$ and any $x>F_j^{>}(b)$. Write $\varepsilon=H^{-1/2}$. There are fixed $0<2\delta<b$, a smooth compactly supported function $c$ and a constant $C$ such that, for every sufficiently large $H$, some integer $n$ has all of the following properties.
+
+* $n/H<x$. The ordinary $2H$ by $2H$ Hankel matrix of the corrected taps is within $C\varepsilon^{j+1}$ in operator norm of a matrix of rank at most $n$. The singular value at zero-based index $n$ satisfies the same bound.
+* Changing the taps costs at most $(b-\delta/2)\varepsilon^j$ in gain on the full sequence space $\ell^2(\mathbb Z)$. The direct coefficient can be arbitrary if it is preserved.
+* With $M=2H$ and $\rho=\exp(-1/M)$, the sum of this gain bound and $\rho^{-2M}\operatorname{arctanh}(\rho)C\varepsilon^{j+1}$ is strictly below $b\varepsilon^j$.
+
+[MaskCertificate.lean](MaskCertificate.lean) records these conclusions together. The fixed-margin theorem `fixed_correction` allows any strip budget $\nu>0$. It chooses one $c$ before the rectangle budget $\eta>0$ and proves the rank bound with $x=F_j^{>}(b-2\delta)+\nu+\eta$. Continuity at $b$ gives the first statement. Neither form gives a numerical starting horizon.
+
+**Construction and sign.** [MaskBand.lean](MaskBand.lean) identifies the positive layer $L_j(q(v))>0$ on $0<v<1$ as $A<v<B$, where $A=\alpha/(k+2)$, $B=1$ for $k=0$ and $B=\alpha/k$ otherwise. [MaskDesign.lean](MaskDesign.lean) chooses $0<4w<B-A$ and $8w<\nu$. The [spatial cutoff](MaskCutoff.lean) vanishes within $w$ of $A,B,\alpha$ and outside the layer. Its core, where $\zeta=1$, consists of the points inside the layer at distance at least $2w$ from all three. The [omitted strips](MaskSupport.lean) have total length at most $8w$. The [level cutoff](MaskLevel.lean) uses the paper's flat exponential at its stated scale. [MaskCorrection.lean](MaskCorrection.lean) proves the signed formula
+
+$$
+c(v)=(-1)^j\zeta(v)\theta(W_j(v))D(v)^j/g(v)^{j-1}.
+$$
+
+For $j=1$ the denominator is one even off the sweep. [MaskInterior.lean](MaskInterior.lean) gives the exact nonzero set, a bound for each derivative and the speed margins for $k>0$. On the closed support, $1/(k+2)+w/\alpha\le q(v)\le1/k-w/\alpha$ in that case. [MaskCancellation.lean](MaskCancellation.lean) bounds $|c|$ by $b-\delta$ and proves that the critical residual vanishes exactly on the core where $W_j\le b-2\delta$. The outer equality $W_j=b-\delta$ turns the correction off.
+
+**Physical gain.** [MaskLags.lean](MaskLags.lean) keeps exactly the allowed indices $l=H-d$. A change can occur only for $1\le d\le 2H$, with $d>H$ required for $k>0$. [MaskReturn.lean](MaskReturn.lean) reconstructs the periodic return symbol $C_H=cU_H^{-k}$ including the seam. [MaskTransfer.lean](MaskTransfer.lean) accounts for lag reversal and the modulation back to the original taps. In the paper's convention the normalized change differs from $\varepsilon^j e(-Hv)C_H(-v)$ by at most $C_N\varepsilon^j H^{-N}$ uniformly in frequency for every positive integer $N$, by [MaskError.lean](MaskError.lean). [MaskFIR.lean](MaskFIR.lean) identifies multiplication of Fourier series with the time-domain convolution at every integer. [MaskGain.lean](MaskGain.lean) and [MaskDirect.lean](MaskDirect.lean) give the sequence bound, including the original length and shared direct tap.
+
+**Integrated rank.** [MaskTest.lean](MaskTest.lean) checks Riemann integrability even when individual nodes meet a threshold. [MaskExcess.lean](MaskExcess.lean) proves the exact integrated path charge
+
+$$
+\mathrm{cost}=F_j^{>}(b-2\delta)
+  +\int_{\{0<v<1,\ \zeta(v)\ne 1,\ W_j(v)\le b-2\delta\}} L_j(q(v))\,dv.
+$$
+
+The excess lies in $[0,8w]$ by [MaskCost.lean](MaskCost.lean). [MaskRanks.lean](MaskRanks.lean) matches the charged rank on each path. On a fixed good plan the sum divided by $H$ tends to a number in $(\mathrm{cost}-\eta,\mathrm{cost}]$. Restoring the exterior and omitted positions gives the corrected cut approximation. [MaskHankel.lean](MaskHankel.lean) removes the row reversal and checks the singular value and matrix error in the original order. This gives an upper bound on the minimal rank at that error.
+
+**Remaining scope.** [MaskMargin.lean](MaskMargin.lean) and [MaskBudget.lean](MaskBudget.lean) prove the scalar inequality for the conversion cost. The low-rank approximating matrix need not have Hankel structure. Obtaining a Hankel approximant, constructing a stable causal processor and proving the state lower bound for the processor model remain separate steps. The two processor minima still rely on the written proof.
 
 ## How the checks fit together
 
