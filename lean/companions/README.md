@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 233 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 284 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -161,7 +161,22 @@ The sharp operator omits the return term. The corrected operator uses the full r
 * [GuardedFactors.lean](GuardedFactors.lean) builds the two bands and proves `Guards.transferred`. On the whole reflected period each fixed derivative of the localized $g_H,d_H,g_H-g,d_H-H^{-1/2}D$ has order $1,H^{-1/2},H^{-1},H^{-3/2}$ respectively. `fixed_slow` handles $c$. No derivatives of the oscillatory remainder are used.
 * [LatticeSymbol.lean](LatticeSymbol.lean) constructs the multiplier action on the lattice and recovers the A.2 coefficient at $n_{\rm row}-s_{\rm input}$ on an impulse. [PacketExpansion.lean](PacketExpansion.lean) applies the expansion after inserting the cutoff. [PacketEdit.lean](PacketEdit.lean) and [QuadraticPacket.lean](QuadraticPacket.lean) use four edits of rank at most $4(\sqrt H+1)$ each, for the cutoff and the three slow factors. The cutoff uses one extra order to absorb the global $O(\sqrt H)$ bound. Intersecting the four kernels and projecting gives one linear edit. On an inactive band the forward term vanishes and only $k=0$ permits a diagonal return.
 
-**Scope.** The sharp and corrected estimates apply to individual groups with nodes where the cutoff equals one. A.1 still needs the family of rectangles, the time and frequency guards for the required labels and the density count. A.4 still needs the window and path assembly across groups, including the finite input restriction and exterior couplings. These packet estimates alone do not establish the causal upper bound, the asymptotic transition or the nonlinear sweep case.
+**Scope.** The sharp and corrected estimates apply to individual groups with nodes where the cutoff equals one. The following construction supplies these groups for the quadratic chirp.
+
+### Guarded rectangles and density in A.1
+
+[GuardedPackets.lean](GuardedPackets.lean) proves `Chirp.Rect.guarded_rectangles` for $0<\alpha<1$, fixed $k=j-1\ge0$ and every $\eta>0$. One finite family of disjoint half-open rectangles $J\times I$ works for all sufficiently large $H$. The input and output labels are constant throughout each rectangle. Their **combined multiplicity** integrated over the omitted region is less than $\eta$. The construction uses $q(v)=v/\alpha$ below $\alpha$ and $q(v)=1$ above it.
+
+* [WindowMass.lean](WindowMass.lean) sums translates of $[0,q)$ to prove that each window has integral 2 in $y$ at every fixed $0<q\le1$. This handles the growing multiplicity near $v=0$. [Coverage.lean](Coverage.lean) identifies the actual omitted integral with the sum of the two deficits $2-\sum |J||I|\,\#\text{labels}$. Each deficit is strictly positive.
+* [FrequencyGrid.lean](FrequencyGrid.lean) chooses one pair of A.2 guards, the integer label bound $S$, a time margin $h$, a fine mesh and a frequency trim, in that order. The initial exclusions, gaps and time trims each cost less than $\eta/3$. [SweepGrid.lean](SweepGrid.lean) realizes the reflected A.3 bands with $(S+1)|q-q_0|<h/4$ throughout each enlargement, where $q_0$ is the speed at its center.
+* [Segments.lean](Segments.lean), [TimeGuards.lean](TimeGuards.lean) and [TimeMass.lean](TimeMass.lean) split at the endpoints and the tests $t-aq_0$ for $t=-1,0,1,2$ and $|a|\le S$. Trimming each end by $h$ and discarding short gaps costs at most $2h(2S+1)(2+4(2S+1))$ per window per retained frequency. The boundary tests also cover marks outside the interval.
+* [Rectangles.lean](Rectangles.lean) guards the labels $a,a+1,a-k$. Distinct rectangle and label pairs have disjoint frequency enlargements or disjoint time windows after widening by $h/2$. `Plan.cut_windows` checks the integer windows $[0,2H)$ and $[-H,H)$ on those tubes. `Plan.cross`, `Plan.sharp` and `Plan.corrected` apply the pairwise Gram and single-group operator estimates to the constructed samples. The corrected estimate still requires `ReturnBand`.
+
+[GridCount.lean](GridCount.lean) and [PacketGrid.lean](PacketGrid.lean) use every site $s/H\in I$ and every carrier $l/L\in J$, where $L$ counts the sites. The discrepancies from $H|I|$ and $H|I||J|$ are respectively less than 1 and 2. Eventually both column counts are strictly below $2H$ and their combined shortfall is less than $\eta H$.
+
+[GridLimit.lean](GridLimit.lean) proves that the carrier sum of $f(l/L)$ divided by $H$ tends to $|I|\int_J f(v)\,dv$ for bounded real tests continuous almost everywhere on $J$. [CarrierLimit.lean](CarrierLimit.lean) sums over any fixed subfamily and proves the limit for the strict transition test at every positive threshold. A grid point may land on a tie.
+
+**Scope.** This proves the geometry and sampling in subsection A.1. Equation (A.1) still needs the A.4 assembly of the finite input and output maps, exterior couplings and rank and gain bounds across all groups. The causal upper construction, unconditional transition and nonlinear sweeps remain open.
 
 ## How the checks fit together
 
