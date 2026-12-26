@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 284 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 360 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -40,7 +40,7 @@ Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper'
 
 **Conditional deduction of the limits.** `critical` and `between_scales` concern arbitrary normalized counts. To apply them to the paper take `lo` to be the cut count divided by $H$, `hi` the stationary minimum divided by $H$, and `f` any of the three fractions. The following inputs remain external.
 
-1. `Bracket` gives the eventual lower and upper inequalities of equation (2) specialized to the quadratic coefficients. It contains the main analytic difficulty. A proof for the actual chirp needs the sampled path reduction, uniform control on retained bands, counting across paths and the causal upper construction including exterior couplings.
+1. `Bracket` gives the eventual lower and upper inequalities of equation (2) specialized to the quadratic coefficients. The [quadratic assembly](#quadratic-assembly-in-a4) proves the sampled path reduction and transfers counts. The remaining work includes uniform singular-value estimates on those paths, summing the asymptotic counts and constructing the causal upper bound.
 2. `Between` orders the three fractions at positive tolerances. The continuous processor lower bound uses the antipodal argument. Between critical scales we also require monotonicity in tolerance.
 3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
 
@@ -50,7 +50,7 @@ Deriving these three inputs from the sampled chirp remains open. The [quadratic 
 
 The finite reduction in [Sampled.lean](Sampled.lean), `Chirp.sampled_reduction`, starts from the reversed $2H$ by $2H$ cut of any tap sequence padded after lag $2H$. The original row is $2H-1-i$, so physical lag $2H-i+s$ equals $H-(n-s)$ with $n=i-H$. The sharp support check uses the stronger cutoff after $H$. The model uses arbitrary finite sets of integer input and output labels on each path. Forward, diagonal and return steps have shifts $1,0,-k$. Supply $k=j-1$ and include $\varepsilon^j$ in the return coefficient. For $j=1$ the two diagonal contributions add.
 
-**What the reduction assumes.** Raw input and output synthesis maps $P,Q$ must fit in the cut windows. Their Gram defects have gain at most $e,f$ on the kernels of two supplied maps $K,L$. The column relation $AP-QM-F$ has gain at most $\delta$. The hypotheses bound individual taps by $C$ and each path’s sum of absolute coefficients by $m$.
+**Hypotheses of the general finite lemma.** Raw input and output synthesis maps $P,Q$ must fit in the cut windows. Their Gram defects have gain at most $e,f$ on the kernels of two supplied maps $K,L$. The column relation $AP-QM-F$ has gain at most $\delta$. The hypotheses bound individual taps by $C$ and each path’s sum of absolute coefficients by $m$.
 
 **What Lean derives.** There are isometries $J,W$ and a decomposition $A=WMJ^*+R+D$ with
 
@@ -176,7 +176,28 @@ The sharp operator omits the return term. The corrected operator uses the full r
 
 [GridLimit.lean](GridLimit.lean) proves that the carrier sum of $f(l/L)$ divided by $H$ tends to $|I|\int_J f(v)\,dv$ for bounded real tests continuous almost everywhere on $J$. [CarrierLimit.lean](CarrierLimit.lean) sums over any fixed subfamily and proves the limit for the strict transition test at every positive threshold. A grid point may land on a tie.
 
-**Scope.** This proves the geometry and sampling in subsection A.1. Equation (A.1) still needs the A.4 assembly of the finite input and output maps, exterior couplings and rank and gain bounds across all groups. The causal upper construction, unconditional transition and nonlinear sweeps remain open.
+### Quadratic assembly in A.4
+
+[AppendixA.lean](AppendixA.lean) proves `Chirp.Rect.appendix_A`, the path reduction theorem for the quadratic chirp. For $0<\alpha<1$, fixed $k=j-1\ge0$ and $\eta>0$ it gives one finite plan of disjoint rectangles with constant input and output labels and combined omitted mass below $\eta$. The same plan works for every correction satisfying [`ReturnBand`](ReturnTail.lean), including zero. The theorem includes the density limit, uniform estimates for each fixed derivative order on the retained bands and, for all sufficiently large $H$,
+
+$$
+A=Y M X^*+K+E,\qquad
+\operatorname{rank}K\le \eta H+C\sqrt H,\qquad
+\|E\|\le C(H^{-1/2})^{j+1}.
+$$
+
+Here $A$ is the reversed, padded $2H$ by $2H$ cut in the phase convention of Appendix A. Both embeddings are linear isometries. The constants and the starting horizon may depend on the fixed parameters and correction. No frame, Gram estimate or column relation is required from the caller.
+
+* [QuadraticCut.lean](QuadraticCut.lean) gives `quadratic_A1` for the physical taps and `sharp_A1` for the original chirp alone. [LagModulation.lean](LagModulation.lean) proves the pointwise tap identity and the change of coordinates. [NormalizedCut.lean](NormalizedCut.lean) transports the decomposition with the same $M$.
+* [FrameLayout.lean](FrameLayout.lean) uses one slot for each rectangle and retained carrier. [PathEntries.lean](PathEntries.lean) identifies $M$ with the direct sum and proves the three entry tests. For each tile, regrouping by time label preserves the sum of squared norms.
+* [PhysicalWindow.lean](PhysicalWindow.lean) and [ModulatedCut.lean](ModulatedCut.lean) identify the untruncated convolution between the two physical windows. [WindowEdit.lean](WindowEdit.lean) and [RawFrame.lean](RawFrame.lean) apply the position guards to the actual samples. [GlobalGram.lean](GlobalGram.lean) combines exact orthogonality within groups, separation between groups and the cost of restriction to the windows.
+* [PathRouting.lean](PathRouting.lean) and [Exterior.lean](Exterior.lean) test all three shifts for **every** input label. [ExteriorCouplings.lean](ExteriorCouplings.lean) shows that a path entry involving an exterior input or output can only be a return. Both couplings with the common block are kept. The exterior-to-exterior corner vanishes since $kq<1$ wherever $c\ne0$. At $k=0$ the return adds to the diagonal.
+* [ColumnEstimate.lean](ColumnEstimate.lean) and [GlobalColumns.lean](GlobalColumns.lean) sum the column errors over a fixed number of rectangle and label pairs. Their constants do not grow with the number of sampled frequencies. The correction for restricting the input uses one extra power of $H$ before convolution.
+* [PolarAssembly.lean](PolarAssembly.lean) applies the finite reduction with one extra power on the input Gram estimate. [FullAssembly.lean](FullAssembly.lean) restores the omitted input directions at rank cost $2H-N_{\rm in}$, with an additional $O(\sqrt H)$ for the edits. Discarding the forbidden lags of the correction changes only the norm error.
+
+[RankMargin.lean](RankMargin.lean) uses strict slack in the omitted input mass to absorb the square-root cost. `Plan.tight` and `Plan.normalized_tight` give the stronger eventual bounds $\operatorname{rank}K<\eta H$ and $\|E\|\le C/H^{j+1}$ for the chosen endpoint series. [CutCounts.lean](CutCounts.lean) transfers strict singular-value counts in both directions between the physical cut and the sum over paths. The same allowances work at every threshold $t\ge0$. [OccupiedBand.lean](OccupiedBand.lean) guarantees actual carriers eventually occur in any fixed open subinterval of the frequency domain of width at least $\eta/4$.
+
+**Scope.** These are existence and asymptotic results for a fixed order and a fixed correction. They give no numerical starting horizon. The weak singular values of the corrected paths, the causal upper construction, the unconditional transition law and nonlinear sweeps remain separate problems.
 
 ## How the checks fit together
 
