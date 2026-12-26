@@ -57,58 +57,79 @@ lemma compact_half_integrable {g : ℝ → ℂ} (hc : ContinuousOn g (Icc 0 R))
   · exact indicator_of_mem (mem_Icc.mpr ⟨(mem_Ioi.mp hx).le,h⟩) g
   rw [indicator_of_notMem (fun e : x ∈ Icc 0 R => h.not_ge e.2),hz x h]
 
-lemma amp_integrable (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
-    (cut : ∀ x > R, a x = 0) (gap : ∀ x ∈ Icc 0 R, p x ≠ w) (n : ℕ) :
+lemma amp_integrable_away (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
+    (cut : ∀ x > R, a x = 0)
+    (guard : ∀ x ∈ Icc 0 R, p x ≠ w ∨ a =ᶠ[𝓝 x] 0) (n : ℕ) :
     IntegrableOn (amp p w a n) (Ioi 0) := by
   apply compact_half_integrable (R := R)
   · intro x hx
     apply ContinuousAt.continuousWithinAt
-    apply (has_du hp (stages hp (Term.coeff a ha) n) (gap x hx)).continuousAt.congr
-    filter_upwards [hp.continuous.continuousAt.eventually_ne (gap x hx)] with y hy
+    rcases guard x hx with ne | hz
+    swap
+    · exact continuousAt_const.congr (amp_zero hz p w n).symm
+    apply (has_du hp (stages hp (Term.coeff a ha) n) ne).continuousAt.congr
+    filter_upwards [hp.continuous.continuousAt.eventually_ne ne] with y hy
     exact (amp_stages hp ha n hy).symm
   · intro x hx
     exact (amp_zero (eventually_of_mem (lt_mem_nhds hx) fun y hy => cut y hy) p w n).eq_of_nhds
 
+lemma amp_integrable (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
+    (cut : ∀ x > R, a x = 0) (gap : ∀ x ∈ Icc 0 R, p x ≠ w) (n : ℕ) :
+    IntegrableOn (amp p w a n) (Ioi 0) :=
+  amp_integrable_away hp ha cut (fun x hx => Or.inl (gap x hx)) n
+
 def aliasPhase (H : ℝ) (f : ℝ → ℝ) (w x : ℝ) := 2*Real.pi*H*(f x - w*x)
 
-theorem tap_chain (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
+/-- A zero of the speed is harmless if the amplitude vanishes in a neighborhood. -/
+theorem tap_chain_away (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
     (hf : ∀ x : ℝ, HasDerivAt f (p x) x) (h0 : f 0 = 0)
-    (cut : ∀ x > R, a x = 0) (gap : ∀ x ∈ Icc 0 R, p x ≠ w) (H : ℝ) (N : ℕ) :
+    (cut : ∀ x > R, a x = 0)
+    (guard : ∀ x ∈ Icc 0 R, p x ≠ w ∨ a =ᶠ[𝓝 x] 0) (H : ℝ) (N : ℕ) :
     Chain H (aliasPhase H f w) (amp p w a)
       (fun n => divideSpeed p w (amp p w a n)) N := by
-  have away (x : ℝ) (hx : R < x) (n : ℕ) : amp p w a n =ᶠ[𝓝 x] 0 :=
-    amp_zero (eventually_of_mem (lt_mem_nhds hx) (fun y hy => cut y hy)) _ _ _
+  have safe (x : ℝ) (hx : x ∈ Ici (0:ℝ)) : p x ≠ w ∨ a =ᶠ[𝓝 x] 0 := by
+    rcases le_or_gt x R with h | h
+    · exact guard x ⟨hx,h⟩
+    exact Or.inr (eventually_of_mem (lt_mem_nhds h) fun y hy => cut y hy)
   have off (x : ℝ) (hx : R < x) (n : ℕ) : divideSpeed p w (amp p w a n) x = 0 := by
-    simp [divideSpeed,(away x hx n).eq_of_nhds]
+    have e : a =ᶠ[𝓝 x] 0 := eventually_of_mem (lt_mem_nhds hx) fun y hy => cut y hy
+    simp [divideSpeed,(amp_zero e p w n).eq_of_nhds]
   refine ⟨by simp [aliasPhase,h0],?_,?_,?_,?_⟩
-  · exact fun n _ => amp_integrable hp ha cut gap n
+  · exact fun n _ => amp_integrable_away hp ha cut guard n
   · intro x hx
     refine ⟨2*Real.pi*(p x-w),?_,?_⟩
     · apply ((hf x).sub ((hasDerivAt_id' x).const_mul w)).const_mul (2*Real.pi*H) |>.congr_deriv
       ring
     intro n _
-    rcases le_or_gt x R with h | h
-    · have nz : (p x : ℂ)-w ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast gap x ⟨hx,h⟩)
+    rcases safe x hx with ne | hz
+    · have nz : (p x : ℂ)-w ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast ne)
       unfold divideSpeed
       push_cast
       have pi : (Real.pi:ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
       have hi := Complex.I_ne_zero
       field_simp
-    simp [off x h n,(away x h n).eq_of_nhds]
+    simp [divideSpeed,(amp_zero hz p w n).eq_of_nhds]
   · intro n _ x hx
-    rcases le_or_gt x R with h | h
-    · have ne := gap x ⟨hx,h⟩
-      rw [amp_stages hp ha _ ne]
+    rcases safe x hx with ne | hz
+    · rw [amp_stages hp ha _ ne]
       apply (recurrence hp _ n ne).congr_of_eventuallyEq
       filter_upwards [hp.continuous.continuousAt.eventually_ne ne] with y hy
       exact amp_germ hp ha n hy
-    rw [(away x h (n+1)).eq_of_nhds,Pi.zero_apply,neg_zero]
-    exact (hasDerivAt_const x (0:ℂ)).congr_of_eventuallyEq
-      (eventually_of_mem (lt_mem_nhds h) fun y hy => off y hy n)
+    rw [(amp_zero hz p w (n+1)).eq_of_nhds,Pi.zero_apply,neg_zero]
+    apply (hasDerivAt_const x (0:ℂ)).congr_of_eventuallyEq
+    filter_upwards [amp_zero hz p w n] with y hy
+    simp [divideSpeed,hy]
   · intro n _
     apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop R] with x hx
     simp [off x hx n]
+
+theorem tap_chain (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
+    (hf : ∀ x : ℝ, HasDerivAt f (p x) x) (h0 : f 0 = 0)
+    (cut : ∀ x > R, a x = 0) (gap : ∀ x ∈ Icc 0 R, p x ≠ w) (H : ℝ) (N : ℕ) :
+    Chain H (aliasPhase H f w) (amp p w a)
+      (fun n => divideSpeed p w (amp p w a n)) N :=
+  tap_chain_away hp ha hf h0 cut (fun x hx => Or.inl (gap x hx)) H N
 
 def zeroSpeed : ℝ → ℝ := fun _ => 0
 lemma zero_smooth : ContDiff ℝ ∞ zeroSpeed := contDiff_const
@@ -180,6 +201,7 @@ def tapSide (hp : ContDiff ℝ ∞ p) (ha : ContDiff ℝ ∞ a)
 end Expansion
 end Chirp
 #print axioms Chirp.Expansion.amp_stages
+#print axioms Chirp.Expansion.tap_chain_away
 #print axioms Chirp.Expansion.tap_chain
 #print axioms Chirp.Expansion.reference_germ
 #print axioms Chirp.Expansion.ratio_bound

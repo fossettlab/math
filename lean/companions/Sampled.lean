@@ -67,13 +67,10 @@ theorem rectangle_bound (I O : Finset ℤ) (k : ℕ) (g d c : ℂ) (x : Coeff I)
   exact (norm_add_le _ _).trans (add_le_add
     ((norm_add_le _ _).trans (add_le_add (h _ _) (h _ _))) (h _ _))
 
-lemma sampled_bound (H : ℕ) (h : ℕ → ℂ) {C : ℝ} (hc : 0 ≤ C)
-    (bound : ∀ k, 0 < k → k ≤ 2*H → ‖h k‖ ≤ C) (pad : ∀ k, 2*H < k → h k = 0)
+/-- A full multiplier can have nonzero tails beyond physical lag 2H. -/
+lemma sampled_uniform (H : ℕ) (h : ℕ → ℂ) {C : ℝ} (hc : 0 ≤ C)
+    (hb : ∀ k, 0 < k → ‖h k‖ ≤ C)
     (x : Window H) : ‖sampled H h x‖ ≤ (2*(H:ℝ))^2 * C * ‖x‖ := by
-  have hb (k : ℕ) (hk : 0 < k) : ‖h k‖ ≤ C := by
-    rcases le_or_gt k (2*H) with e|e
-    · exact bound k hk e
-    · rw [pad k e,norm_zero]; exact hc
   have row (i : Fin (2*H)) : ‖sampled H h x i‖ ≤ (2*(H:ℝ)) * (C * ‖x‖) := by
     change ‖∑ s : Fin (2*H), h (i.rev.val + s.val + 1) * x s‖ ≤ _
     apply (norm_sum_le _ _).trans
@@ -93,6 +90,15 @@ lemma sampled_bound (H : ℕ) (h : ℕ → ℂ) {C : ℝ} (hc : 0 ≤ C)
   have le : 2*(H:ℝ) ≤ (2*(H:ℝ))^2 := by exact_mod_cast
     (show 2*H ≤ (2*H)^2 by nlinarith)
   exact (mul_le_mul_of_nonneg_right le (sq_nonneg _)).trans (by apply le_of_eq; ring)
+
+lemma sampled_bound (H : ℕ) (h : ℕ → ℂ) {C : ℝ} (hc : 0 ≤ C)
+    (bound : ∀ k, 0 < k → k ≤ 2*H → ‖h k‖ ≤ C) (pad : ∀ k, 2*H < k → h k = 0)
+    (x : Window H) : ‖sampled H h x‖ ≤ (2*(H:ℝ))^2 * C * ‖x‖ := by
+  have hb (k : ℕ) (hk : 0 < k) : ‖h k‖ ≤ C := by
+    rcases le_or_gt k (2*H) with e|e
+    · exact bound k hk e
+    · rw [pad k e,norm_zero]; exact hc
+  exact sampled_uniform H h hc hb x
 
 variable {ι : Type} [Fintype ι]
 

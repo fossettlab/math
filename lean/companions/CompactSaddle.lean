@@ -16,9 +16,10 @@ lemma jet_smooth (h : ContDiff ℝ ∞ B) (n : ℕ) :
     (fun x => smooth_partial isOpen_univ (fun _ _ => h.contDiffAt) n x (mem_univ x))
   exact hc.comp (show ContDiff ℝ ∞ (fun x : ℝ × ℝ => (x.2,x.1)) by fun_prop)
 
-lemma mixed_dom (h : ContDiff ℝ ∞ B) (hk : IsCompact K)
+lemma mixed_bounded_dom (h : ContDiff ℝ ∞ B) (hk : IsCompact K)
     (supp : ∀ x ∉ K, ∀ v, B (x,v) = 0) (hu : IsCompact (closure U)) (n j : ℕ) :
-    ∃ W : ℝ → ℝ, Integrable W ∧ ∀ v ∈ U, ∀ x,
+    ∃ W : ℝ → ℝ, Integrable W ∧ (∃ C : ℝ, 0 ≤ C ∧ ∀ x, W x ≤ C) ∧
+    ∀ v ∈ U, ∀ x,
       ‖iteratedDeriv j (freqJet B n v) x‖ ≤ W x := by
   let g := fun y : ℝ × ℝ => freqJet B n y.1 y.2
   have c : Continuous (partialV g j) := continuous_iff_continuousAt.mpr
@@ -26,7 +27,12 @@ lemma mixed_dom (h : ContDiff ℝ ∞ B) (hk : IsCompact K)
       (mem_univ y)).continuousAt
   obtain ⟨C,b⟩ := (hu.prod hk).exists_bound_of_continuousOn c.continuousOn
   refine ⟨K.indicator (fun _ => C),
-    (integrableOn_const hk.measure_lt_top.ne).integrable_indicator hk.measurableSet,?_⟩
+    (integrableOn_const hk.measure_lt_top.ne).integrable_indicator hk.measurableSet,?_,?_⟩
+  · refine ⟨max C 0,le_max_right _ _,?_⟩
+    intro x
+    by_cases hx : x ∈ K
+    · rw [indicator_of_mem hx]; exact le_max_left _ _
+    rw [indicator_of_notMem hx]; exact le_max_right _ _
   intro v hv x
   by_cases hx : x ∈ K
   · rw [indicator_of_mem hx]
@@ -37,6 +43,13 @@ lemma mixed_dom (h : ContDiff ℝ ∞ B) (hk : IsCompact K)
     simp [freqJet,partialV,he]
   rw [e.iteratedDeriv_eq j,indicator_of_notMem hx]
   simp
+
+lemma mixed_dom (h : ContDiff ℝ ∞ B) (hk : IsCompact K)
+    (supp : ∀ x ∉ K, ∀ v, B (x,v) = 0) (hu : IsCompact (closure U)) (n j : ℕ) :
+    ∃ W : ℝ → ℝ, Integrable W ∧ ∀ v ∈ U, ∀ x,
+      ‖iteratedDeriv j (freqJet B n v) x‖ ≤ W x := by
+  obtain ⟨W,i,_,b⟩ := mixed_bounded_dom h hk supp hu n j
+  exact ⟨W,i,b⟩
 
 theorem compact_stationary (h : ContDiff ℝ ∞ B) (hk : IsCompact K)
     (supp : ∀ x ∉ K, ∀ v, B (x,v) = 0) (hu : IsOpen U) (hc : IsCompact (closure U))

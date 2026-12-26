@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 159 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 197 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -44,7 +44,7 @@ Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper'
 2. `Between` orders the three fractions at positive tolerances. The continuous processor lower bound uses the antipodal argument. Between critical scales we also require monotonicity in tolerance.
 3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
 
-Deriving these three inputs from the sampled chirp remains open. The [inactive-band proof](#inactive-bands-from-the-quadratic-taps) below starts from the original taps and establishes one part of the sampled reduction. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
+Deriving these three inputs from the sampled chirp remains open. The [quadratic A.2 proof](#quadratic-a2-on-active-and-inactive-bands) below starts from the original taps and establishes the multiplier expansion in the sampled reduction. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
 
 ### Appendix A of the chirp paper
 
@@ -93,7 +93,26 @@ For $0<\alpha<s\le t<1$, [ChirpTaps.lean](ChirpTaps.lean) proves A.2 on the inac
   The taper is fixed before choosing $L$ or $H$. With $L=j+2$, `inactive_A2` gives the paper's $C\varepsilon^{j+1}$ bound on an open neighborhood of $[s,t]$ inside $(\alpha,1)$. Here $g_H=0$. The theorem `inactive_leading` gives $S_H(v)=H^{-1/2}/(1-e(-v))+O(H^{-3/2})$. The smoothness and $O(H^{-3/2})$ estimates for each fixed frequency derivative in `chirpEndpoint_rate` concern $d_H-H^{-1/2}D$. The bound for $S_H-d_H$ is in value.
 * **Where do the hypotheses go?** [TapChain.lean](TapChain.lean) constructs the two integration-by-parts chains and matches their boundary values to the coefficient recurrence. [TapSampling.lean](TapSampling.lean) verifies sample summability, mesh decay for Poisson at each fixed $H$, the paired integral identity and the integer translate gap. [Inactive.lean](Inactive.lean) proves a uniform mass bound and instantiates `sampled_expansion` with zero interior term. The general version uses a fixed smooth amplitude vanishing above $R$, a phase with smooth derivative $p$, $f(0)=p(0)=0$ and $0\le p\le b<s$ on $[0,R]$. Agreement near zero suffices to remove the taper from all retained endpoint coefficients.
 
-**Remaining work in A.2.** On an active band the zero alias has a moving stationary point. The cut and uncut pieces still need a joint estimate uniform in frequency. The general nonlinear coordinate change and its smooth inverse, and the transfer to the reflected A.3 symbols, also remain open.
+### Quadratic A.2 on active and inactive bands
+
+[QuadraticA2.lean](QuadraticA2.lean) proves the two-band estimate directly for the original quadratic chirp. Choose $0<s\le t<\alpha<r\le u<1$. The active interval is $[s,t]$, the inactive interval is $[r,u]$, and both use the same taper ending at $R=(1+r/\alpha)/2$. The set `openBands` enlarges both intervals while excluding $0,\alpha,1$ and keeping the inactive interval above $\alpha R$.
+
+For every $L=N+1\ge2$, `quadratic_expansion` gives one constant for all positive integer horizons and all frequencies in this open set. With $L=j+2$, `quadratic_A2` gives the order in the paper.
+
+$$
+|S_H-U_H g_H-d_H|\le C_L\sqrt H/H^L,\qquad
+|S_H-U_H g_H-d_H|\le C_j H^{-(j+1)/2}\quad(L=j+2).
+$$
+
+Here $U_H=e(-Hv^2/(2\alpha))$ on the active band and $U_H=e(-Hv)$ on the inactive band. The retained $g_H$ is the exact centered integral on the active band and zero on the inactive band. The retained $d_H$ is the same reference plus endpoint series as above.
+
+* [Moving.lean](Moving.lean) proves joint smoothness of every integration-by-parts amplitude and quotient through the removed stationary point. All fixed mixed derivatives have a bounded integrable majorant independent of frequency. [ActiveAliases.lean](ActiveAliases.lean) uses this for the zero alias and proves a gap proportional to $1+|z|$ for all nonzero aliases. The removed interval stays away from zero, so the boundary recurrence uses the original data.
+* [ChirpSaddle.lean](ChirpSaddle.lean) takes $X=\sqrt\alpha(x-v/\alpha)$. On an enlarged active interval $[s',t']$, the cutoff is one for $|\alpha x-v|\le m/4$ and zero for $|\alpha x-v|\ge m/2$, where $m=\min(s',\alpha-t')$. Its support is inside $0<x<1$, where the taper is one. Completing the square therefore leaves an exact factor independent of $v$. The Fresnel estimate gives $g=e^{i\pi/4}/\sqrt\alpha$ there.
+* [ChirpFactors.lean](ChirpFactors.lean) and `quadratic_factors` prove smoothness and uniform derivative estimates on the same bands. For each fixed order the derivatives of $g_H-g$ and $d_H-H^{-1/2}D$ are $O(H^{-1})$ and $O(H^{-3/2})$, respectively. The derivatives of $g_H$ and $d_H$ are $O(1)$ and $O(H^{-1/2})$. The oscillatory remainder estimate is in value. The global multiplier bounds are $O(\sqrt H)$, including frequencies outside the guards.
+
+**Compression and the optional correction.** [CutSymbol.lean](CutSymbol.lean) recovers the Fourier coefficients by integration with the positive sign $e(lv)$ and proves exact compression of $S_H$. The corrected case uses $k=j-1$ and a smooth complex $c$ supported in a fixed $[a,b]\subset(0,1)$. For $k>0$ assume $b<\alpha$ and $kb<\alpha$. [ReturnTail.lean](ReturnTail.lean) proves that the omitted coefficients of $c U_H^{-k}$ are bounded by $C_L/(H+|l|)^L$ for every fixed $L$, hence their absolute sum is $O(H^{-P})$ for every positive integer $P$. The retained indices are $-H\le l<H$ for $k=0$ and $-H\le l<0$ otherwise. The corrected taps are zero past physical lag $2H$. Theorem `ReturnBand.corrected_compression` bounds the gain of the difference from the full corrected compression by $C_P/H^P$, using two extra integrations to absorb the finite matrix bound.
+
+**Scope.** These theorems take the frequency guards as input. The correction comparison applies to any $c$ satisfying the stated hypotheses. Selecting the cancellation function and proving the causal upper bound are separate steps. The general nonlinear change of coordinates and the transfer to reflected A.3 symbols remain open.
 
 ### Smooth factors and localization in A.3
 
@@ -120,7 +139,7 @@ The constant may depend on both groups and $p$. The sample lengths and carrier c
 * [Cutoff.lean](Cutoff.lean) constructs a periodic smooth cutoff equal to one on any closed subinterval strictly inside the open band. It also proves the node and label guard tests. [Sweep.lean](Sweep.lean) derives the integral and its uniform decay for either branch. The position mask uses the time window enlarged by $h/2$. [Separation.lean](Separation.lean) projects onto the frequencies where the cutoff is nonzero. Both masks are contractive and separated masks have orthogonal ranges.
 * [Slow.lean](Slow.lean) identifies the convolution packet with the Fourier product after transport. For a smooth extended symbol vanishing near the seam with derivative of order $2p+1$ bounded by $C$, the diagonal replacement on any row restriction costs at most $4(\sqrt H+1)$ ranks and gain $8\cdot2^{2p+1}C/H^p$ on the kernel of the edit.
 
-**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, completing A.2 on active bands and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
+**Scope.** The inputs are fixed guarded bands with a common measurable reflected phase, smooth $q$ on each band, and the active or inactive law above. Each sample has $1\le N\le H$, consecutive sites in the interval, and nodes where the cutoff equals one. The result is pairwise. Constructing the complete family from the tap hypotheses, proving the A.1 coverage and density, passing the quadratic A.2 factors through the reflected frequency cutoffs and summing the group errors for A.4 remain open. The causal upper bound and limiting counts remain separate obligations.
 
 ## How the checks fit together
 
