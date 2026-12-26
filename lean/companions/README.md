@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 468 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 513 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -38,13 +38,9 @@ Use $n=j-1$ for the transition at $j/2$. The indices in `plateau` are the paper'
 * [PathTest.lean](PathTest.lean) connects the inverse formula to the actual count on a fixed finite path. Given the shift hypotheses above, eventual nonzero scales and the coefficient identity $|D|^j/|G|^{j-1}=α^{(j-1)/2}/(2\sin πv)^j$, all singular values eventually exceed $b|ε|^j$ exactly on the contributing side of a non-tie. This fixed-path result assumes a nonzero gain. [Section 3](#uniform-finite-paths-in-section-3) treats both sides uniformly and includes the inactive one-position case.
 * [Transition.lean](Transition.lean) proves that each tie set has Lebesgue measure zero by reflecting the second half of the sine wave onto the first. Dominated convergence gives both endpoint limits of the curve. Integrating successive triangular functions gives $P_0=α/2$ and $P_j=1-α/(2j(j+1))$ for $j≥1$ and $0<α<1$. These integral results require no assumptions about processors.
 
-**Conditional deduction of the limits.** `critical` and `between_scales` concern arbitrary normalized counts. To apply them to the paper take `lo` to be the cut count divided by $H$, `hi` the stationary minimum divided by $H$, and `f` any of the three fractions. The following inputs remain external.
+**Status of the three limits.** [Section 4](#singular-value-count-in-section-4) proves the full quadratic chirp count directly from the sampled taps. It verifies `Bracket` with the cut on both sides, `Strong` for the first plateau and monotonicity at every horizon. Taking the middle count to be the cut itself gives `Between` by equality. The general deductions `critical` and `between_scales` then give the limits for $n_H/H$.
 
-1. `Bracket` gives the eventual lower and upper inequalities of equation (2) specialized to the quadratic coefficients. The [quadratic assembly](#quadratic-assembly-in-a4) proves the sampled path reduction and transfers counts. The [uniform estimates](#uniform-finite-paths-in-section-3) determine the sharp path counts off a shrinking tie band and give corrected rank bounds. Summing the asymptotic counts and constructing the causal upper bound remain open.
-2. `Between` orders the three fractions at positive tolerances. The continuous processor lower bound uses the antipodal argument. Between critical scales we also require monotonicity in tolerance.
-3. `Strong` supplies the lower estimate from the strong directions for vanishing power tolerances. Only the first plateau uses it in the proof.
-
-Deriving these three inputs from the sampled chirp remains open. The [quadratic A.2 proof](#quadratic-a2-on-active-and-inactive-bands) below starts from the original taps and establishes the multiplier expansion in the sampled reduction. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own computational verifier. Its finite results cannot supply the asymptotic hypotheses.
+Applying these deductions to the two processor minima still requires the lower bound for continuous encoders and the stationary causal upper bound. In particular, the upper side of `Bracket` for the stationary minimum cannot be inferred from the upper side for the cut. The [integer certificate](../../preprints/chirp-memory/METHODS.md) has its own verifier and concerns finite horizons.
 
 ### Appendix A of the chirp paper
 
@@ -236,13 +232,42 @@ $$
 
 [ShortReturn.lean](ShortReturn.lean) bounds the residual from both exterior couplings by a constant times $|\varepsilon^j c|^2/R$ when $R>0$. On a short path with nonzero return, $kq<1$ forces $m=k$. For $m\ge j$, [ReturnUpper.lean](ReturnUpper.lean) estimates the first and exterior outputs on the kernel of rows $1,\ldots,n$. [ResonantLower.lean](ResonantLower.lean) tests the common inputs at $m=j$. [SignedResidual.lean](SignedResidual.lean) separates the $O(\varepsilon^{j+2})$ scalar substitution error from the $O(\varepsilon^{j+1})$ error for the singular value. [ReturnCounts.lean](ReturnCounts.lean) uses $\lvert a\rvert$ for the corrected tie test with margin $C\varepsilon$.
 
-[PathBudget.lean](PathBudget.lean) sums the rank charges. The actual corrected cut admits an approximation of rank less than this sum plus $\eta H$ with operator error at most $C\varepsilon^{j+1}$. The count and approximation concern finite cuts. Passing to the density integral, selecting the global tolerance-dependent mask and constructing a causal processor remain open in Lean.
+[PathBudget.lean](PathBudget.lean) sums the rank charges. The actual corrected cut admits an approximation of rank less than this sum plus $\eta H$ with operator error at most $C\varepsilon^{j+1}$. This approximation concerns the corrected finite cut.
+
+### Singular-value count in Section 4
+
+[SectionFour.lean](SectionFour.lean) proves the $n_H$ part of the quadratic chirp theorem in the [paper](../../preprints/chirp-memory/paper.tex). The inputs to `Chirp.Counts.section_four` are just $0<\alpha<1$ and $b>0$. For each fixed integer $j\ge1$,
+
+$$
+\lim_{H\to\infty}\frac{n_H(bH^{-j/2})}{H}
+=P_{j-1}+\int_0^1 L_j(q(v))\,\mathbf{1}_{\{b(2\sin\pi v)^j<\alpha^{(j-1)/2}\}}\,dv.
+$$
+
+For every fixed $j\ge0$ and $j/2<\kappa<(j+1)/2$, the limit at $bH^{-\kappa}$ is $P_j$. Here $P_0=\alpha/2$ and $P_j=1-\alpha/(2j(j+1))$ for $j\ge1$. The count uses complex singular values with multiplicity. It concerns a single past-to-future cut.
+
+**Matrix and indexing.** [HankelCount.lean](HankelCount.lean) defines `number` as the cardinality of the indices $0\le i<H$ at which mathlib’s singular value exceeds the tolerance. Its matrix is $(h_{r+s+1})_{0\le r,s<H}$ with [the original taps](ChirpTaps.lean). [Zero extension](CountEmbedding.lean) maps the columns to the first $H$ coordinates and the rows to the reversed last $H$ coordinates. The resulting operator is exactly the sampled cut from Appendix A. The strict counts agree at every nonnegative tolerance, including zero.
+
+**Integrating path lengths.** Put $k=j-1$, $q=\min(v/\alpha,1)$ and let $m$ be the number of common positions. For $0<y<q$ the [common labels](CountLengths.lean) give $m\ge j$ precisely when $y+kq<1$. This tail has length $T_j(q)=\min(q,(1-kq)_+)$, and the set with $m=j$ has length $L_j=T_j-T_{j+1}$. Summing the tails gives [the integral of $m$](CountRows.lean) equal to one. The sum is finite at each $q>0$ and its cutoff may grow as $q$ tends to zero. For a frequency test $z$, the [path contribution](CountIntegrals.lean) is
+
+$$
+m-\mathbf{1}_{\{m\ge j\}}+z(v)\mathbf{1}_{\{m=j\}}.
+$$
+
+[CountTests.lean](CountTests.lean) identifies the strict test with Section 3’s prediction. Taking $z=0$ and $j=1$ counts just the strong values.
+
+**Passing to the limit.** [CountTiles.lean](CountTiles.lean) and [CountRetained.lean](CountRetained.lean) integrate the contribution on the disjoint guarded rectangles. A missed path costs at most its input label count. Thus the [lost integral](CountDeficit.lean) is at most the input deficit $2-M_{\rm in}$, where $M_{\rm in}$ is `P.mass 0`. The deficit is strictly below $\eta$ on a good plan. [CountDensity.lean](CountDensity.lean) gives convergence of the normalized prediction on that plan by the rectangle density theorem. The test is Riemann integrable because its ties have measure zero. Individual nodes may hit a tie.
+
+[CountMarginsFixed.lean](CountMarginsFixed.lean) bounds the count using any two fixed comparison levels enclosing $b$ once $C/H$ is small enough. The [two one-sided limits](CountContinuity.lean) use the strict and inclusive tests, whose integrals agree. [CountCritical.lean](CountCritical.lean) chooses each fixed level and mass budget before passing to large $H$. [CountStrong.lean](CountStrong.lean) shows that the strong path values converge uniformly to $1/\sqrt\alpha$ on each fixed plan. [CountPlateau.lean](CountPlateau.lean) uses this to reach the first plateau and proves all intermediate powers by monotonicity. The same first plateau holds at any fixed $0<t<1/\sqrt\alpha$.
+
+**Uniformity.** [CountUniform.lean](CountUniform.lean) allows any rescaled threshold $b_H\to b>0$. For fixed $\alpha$ and $j$, convergence is uniform for $b$ in any compact subset of $(0,\infty)$. This does not give a finite-horizon error rate or uniformity in $j$.
+
+**Remaining scope.** The tolerance-dependent correction, its full sequence gain, the causal realization and the state lower bound for the processor model remain to be connected in Lean. `section_four` makes no claim about either processor minimum.
 
 ## How the checks fit together
 
 Keep the written proof as the reference for the model, quantifiers and interpretation. Use Lean to check the general deductions and inspect the hypotheses of each declaration. Use exact computations to reproduce finite claims and catch implementation mistakes. Floating-point experiments can diagnose discrepancies, but cannot certify a strict inequality near equality.
 
-For the [periodic processor](../../preprints/hankel-dilations/METHODS.md), compare the sample emitted at each time with the ordered queue, including startup, wraparound and the delayed tail. The replay covers a full address period. Lean proves the output identity at every time. For the chirp, the finite integer certificate and the uniform path estimates address different horizons. The full asymptotic law still requires the limiting count and causal construction. If results disagree, check the horizon, units, threshold convention and processor class before changing a claim.
+For the [periodic processor](../../preprints/hankel-dilations/METHODS.md), compare the sample emitted at each time with the ordered queue, including startup, wraparound and the delayed tail. The replay covers a full address period. Lean proves the output identity at every time. For the chirp, the finite integer certificate and the uniform path estimates address different horizons. The asymptotic cut count is proved for all positive critical and intermediate powers. The processor conclusions still require the causal and state-space arguments. If results disagree, check the horizon, units, threshold convention and processor class before changing a claim.
 
 ## Tool and computational resource disclosure
 

@@ -27,4 +27,8 @@ roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Di
     "SharpCounts", "PathPerturbation", "ReturnRows", "ReturnUpper", "ShortReturn",
     "ResonantLower", "ReturnData", "ReturnRates", "ReturnTailBound", "SignedResidual",
     "CorrectedSpectrum", "ReturnDecision", "UniformReturn", "ReturnCounts", "PathBudget",
-    "CountMargins", "SharpCutCounts", "SectionThree"]
+    "CountMargins", "SharpCutCounts", "SectionThree",
+    "CountEmbedding", "HankelCount", "CountLengths", "CountRows", "CountIntegrals",
+    "CountTests", "CountTiles", "CountRetained", "CountDeficit", "CountDensity",
+    "CountContinuity", "CountMarginsFixed", "CountCritical", "CountStrong", "CountPlateau",
+    "CountUniform", "SectionFour"]
