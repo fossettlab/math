@@ -2,6 +2,14 @@
 
 We study mathematical questions that arise in collecting and interpreting geospatial data. The [catalogue](CONTENTS.md) lists the preprints, their sources and the checks available for each result.
 
+[Study history](HISTORY.md) · [Lean by study](lean/README.md) · [Manuscript templates](templates/README.md)
+
+| Study | Question | Reproduce |
+| --- | --- | --- |
+| [Streaming SAR](preprints/streaming-sar/paper.pdf) | How much of an echo must a radar processor retain? | [Methods](preprints/streaming-sar/METHODS.md) |
+| [Chirp memory](preprints/chirp-memory/paper.pdf) | How does tighter error tolerance change memory requirements? | [Methods](preprints/chirp-memory/METHODS.md) |
+| [Dilated filters](preprints/hankel-dilations/paper.pdf) | How much memory can a clock save? | [Methods](preprints/hankel-dilations/METHODS.md) |
+
 ## How much does a radar have to remember?
 
 A radar echo can contribute to many successive image lines. If the processor can read each echo only once, how much information must it retain? [Minimum Streaming State for Sampled Oscillatory Filters](preprints/streaming-sar/paper.pdf) bounds that amount by counting the independent ways past inputs can affect later outputs.

@@ -19,6 +19,15 @@ pdfauthor={Fossett Laboratory},pdftitle={Causal memory of dilated filters and th
 \raggedbottom
 \clubpenalty=10000
 \widowpenalty=10000
+\newcommand{\plainlanguage}[1]{%
+  \par\noindent\begingroup
+  \setlength{\fboxsep}{9pt}%
+  \fcolorbox{accent}{accent!3!white}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+    \small\bfseries\color{accent}Plain language summary\par\smallskip
+    \normalfont\small\color{black}#1
+    \end{minipage}}%
+  \endgroup\par\vspace{10pt}}
 \begin{document}
 \thispagestyle{plain}
 \noindent{\sffamily\small\color{accent}SYSTEMS AND APPROXIMATION \hfill DECEMBER 2026}
@@ -29,6 +38,7 @@ pdfauthor={Fossett Laboratory},pdftitle={Causal memory of dilated filters and th
 \vspace{5pt}
 \noindent{\large Fossett Laboratory\par}
 \vspace{8pt}
+\plainlanguage{\input{summary}}
 \input{abstract}
 
 \section{What a single cut misses}

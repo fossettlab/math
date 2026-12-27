@@ -1,0 +1,9 @@
+A filter combines readings taken at different times. Can a device save
+memory by following a schedule? We compared two ways to approximate the
+same filter under the same limit on output error. In our example, a
+device that updates its memory with the same weighted sums at every step
+must store 101 complex numbers. A clock lets it rotate which readings it keeps.
+It uses each selected reading once, 101 steps later, then frees its slot.
+Rotating the selection breaks up long runs of errors that could otherwise
+add up. It needs only 26 slots, even at its busiest moment.
+Designers must budget separately for the clock.

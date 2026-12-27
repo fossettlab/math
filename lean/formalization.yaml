@@ -249,15 +249,6 @@ companions:
   Four: [Four.continuous_lower, Four.linear_lower, Four.at_101, Four.block_lower, Four.linear_processor]
   Stationary: [Stationary.common_cubic, Stationary.degree_lower, Stationary.disk]
   Periodic: [Periodic.paper_output, Periodic.zero_processor, Periodic.period, Periodic.processor, Periodic.separate, Periodic.gain]
-topology:
-  toolchain: leanprover/lean4:v4.28.0
-  dependency: https://github.com/akopjan/HamSandwich
-  revision: 76202dbbb6610ffcebbccfbf7a56f833a4c2a376
-  verifier: topology/verify.sh
-  endpoints:
-    - Forecast.real_antipodes
-    - Forecast.continuous_state_bound
-    - Forecast.finite_upper
   ScheduleSeries: [Chirp.Schedule.Profile.mass_sum, Chirp.Schedule.Profile.term_bounds, Chirp.Schedule.Profile.summable, Chirp.Schedule.Profile.truncation, Chirp.Schedule.Profile.bounds, Chirp.Schedule.Profile.prediction_zero, Chirp.Schedule.Profile.prediction_anti]
   ScheduleCritical: [Chirp.Schedule.Shrinks.earlier, Chirp.Schedule.Shrinks.later, Chirp.Schedule.contribution_sum, Chirp.Schedule.Profile.term_limit, Chirp.Schedule.Profile.critical]
   ScheduleGrid: [Chirp.Schedule.Profile.dense_levels, Chirp.Schedule.finite_grid]
@@ -300,3 +291,11 @@ topology:
   ShapeVariation: [Chirp.Shape.centered_part_le, Chirp.Shape.near_center, Chirp.Shape.Sweep.minimum_density, Chirp.Shape.Sweep.jump_pos]
   ShapeBias: [Chirp.Shape.Sweep.center_difference, Chirp.Shape.Sweep.center_rate, Chirp.Shape.Sweep.center_bias]
   SectionSix: [Chirp.Shape.equation_seven, Chirp.Shape.late_agreement, Chirp.Shape.uniform_seven, Chirp.Shape.tracking_seven, Chirp.Shape.center_shortfall]
+
+topology:
+  provider: Chirp.Sphere.real_antipodes
+  verifier: topology/verify.sh
+  endpoints:
+    - Forecast.real_antipodes
+    - Forecast.continuous_state_bound
+    - Forecast.finite_upper

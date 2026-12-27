@@ -1,13 +1,11 @@
 import FiniteTheorem
 import Antipodes
-import HamSandwich.SphereOddDegree.BorsukUlam
+import SphereAntipodes
 
 open Module
 namespace Forecast
 
-theorem real_antipodes : RealAntipodes := by
-  intro n f
-  exact SphereOddDegree.borsuk_ulam f
+theorem real_antipodes : RealAntipodes := Chirp.Sphere.real_antipodes
 
 theorem continuous_state_bound {X Y Z : Type} [NormedAddCommGroup X] [InnerProductSpace ℂ X]
     [FiniteDimensional ℂ X] [NormedAddCommGroup Y] [InnerProductSpace ℂ Y]

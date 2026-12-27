@@ -2,6 +2,11 @@
 
 ## Signal processing
 
+All three preprints await independent human review. The [proof index](lean/README.md)
+lists the build targets. The streaming results have finite Lean bounds.
+The chirp proof starts from the original quadratic taps. The nonlinear
+dilation lower bound uses a prime cyclic sphere hypothesis in Lean.
+
 ### Minimum Streaming State for Sampled Oscillatory Filters
 
 Fossett Laboratory
