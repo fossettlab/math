@@ -19,6 +19,7 @@ companions:
   # The nonlinear dilation theorem still uses the prime cyclic sphere hypothesis.
   main_theorems_formalized: false
   quadratic_chirp_theorem: Chirp.Causal.quadratic_chirp
+  quadratic_chirp_schedules: Chirp.Schedule.equation_six
   proof_map: companions/README.md
   Stream: [Dilation.toBlocks, Dilation.sample_growth, Dilation.clocked_growth, Dilation.stationary_lower]
   Orbit: [Dilation.from_spheres]
@@ -255,3 +256,15 @@ topology:
     - Forecast.real_antipodes
     - Forecast.continuous_state_bound
     - Forecast.finite_upper
+  ScheduleSeries: [Chirp.Schedule.Profile.mass_sum, Chirp.Schedule.Profile.term_bounds, Chirp.Schedule.Profile.summable, Chirp.Schedule.Profile.truncation, Chirp.Schedule.Profile.bounds, Chirp.Schedule.Profile.prediction_zero, Chirp.Schedule.Profile.prediction_anti]
+  ScheduleCritical: [Chirp.Schedule.Shrinks.earlier, Chirp.Schedule.Shrinks.later, Chirp.Schedule.contribution_sum, Chirp.Schedule.Profile.term_limit, Chirp.Schedule.Profile.critical]
+  ScheduleGrid: [Chirp.Schedule.Profile.dense_levels, Chirp.Schedule.finite_grid]
+  ScheduleUniform: [Chirp.Schedule.Profile.compare, Chirp.Schedule.Profile.uniform, Chirp.Schedule.Profile.track]
+  ScheduleLayers: [Chirp.Schedule.series_eq, Chirp.Schedule.Layers.length_bounds, Chirp.Schedule.Layers.jump, Chirp.Schedule.Layers.remainder, Chirp.Schedule.Layers.limit]
+  ScheduleTies: [Chirp.Schedule.Layers.no_ties_iff, Chirp.Schedule.Layers.weak_gap, Chirp.Schedule.Layers.coincide, Chirp.Schedule.Layers.decreasing, Chirp.Schedule.Layers.strict_zero, Chirp.Schedule.Layers.small, Chirp.Schedule.Layers.large, Chirp.Schedule.Layers.continuous, Chirp.Schedule.Layers.profile]
+  ScheduleFormula: [Chirp.Schedule.Layers.tail_bound, Chirp.Schedule.Layers.exact_series, Chirp.Schedule.Layers.uniform, Chirp.Schedule.Layers.equation_six]
+  SchedulePlateaus: [Chirp.Schedule.small_ratio_lower, Chirp.Schedule.Layers.weak_large, Chirp.Schedule.Layers.between, Chirp.Schedule.Layers.rapid]
+  ScheduleQuadratic: [Chirp.Schedule.eps_shrinks, Chirp.Schedule.quadratic_layers, Chirp.Schedule.quadratic_no_ties, Chirp.Schedule.strict_eq, Chirp.Schedule.formula_zero, Chirp.Schedule.quadratic_tail]
+  ScheduleFilter: [Chirp.Schedule.FIR.cap, Chirp.Schedule.FIR.FixedLevels.estimates, Chirp.Schedule.FIR.equation_six]
+  ScheduleProcessors: [Chirp.Schedule.linear_cap, Chirp.Schedule.below_sup, Chirp.Schedule.sandwich, Chirp.Schedule.lower_estimates, Chirp.Schedule.upper_estimates]
+  SectionFive: [Chirp.Schedule.uniform_quadratic, Chirp.Schedule.equation_six, Chirp.Schedule.uniform_truncated, Chirp.Schedule.between, Chirp.Schedule.rapid]

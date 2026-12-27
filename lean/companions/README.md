@@ -1,6 +1,6 @@
 # Lean proofs for the companion preprints
 
-[Theorem 1 of the chirp paper](../../preprints/chirp-memory/paper.tex#L127) is proved in [Chirp.Causal.quadratic_chirp](SectionFourRealization.lean). It gives the [three limits](#the-three-limits) for the original quadratic filter. The [dilation paper](../../preprints/hankel-dilations/paper.pdf) and the other results of the [chirp paper](../../preprints/chirp-memory/paper.pdf) are partially formalized. To check the proofs, start at the repository root with elan and Python 3 installed.
+[Theorem 1 of the chirp paper](../../preprints/chirp-memory/paper.tex#L127) is proved in [Chirp.Causal.quadratic_chirp](SectionFourRealization.lean). It gives the [three limits](#the-three-limits) for the original quadratic filter. [Equation (6)](#arbitrary-tolerances-in-section-5) extends the conclusion to arbitrary vanishing tolerances, including oscillatory ones. The [dilation paper](../../preprints/hankel-dilations/paper.pdf) and the other results of the [chirp paper](../../preprints/chirp-memory/paper.pdf) are partially formalized. To check the proofs, start at the repository root with elan and Python 3 installed.
 
 ```sh
 cd lean
@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 733 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 791 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -337,6 +337,24 @@ $$
 The threshold shift can change the critical fraction. For the quadratic chirp, [CausalSandwich.lean](CausalSandwich.lean) combines the count lower bound with the corrected upper bound at the same tolerance. [SectionFourRealization.lean](SectionFourRealization.lean) concludes [Theorem 1](../../preprints/chirp-memory/paper.tex#L127) for every $0<\alpha<1$, fixed $b>0$ and any sequence of direct taps. For $\tau=bH^{-\kappa}$, divide each of the three quantities by $H$. At fixed $\kappa=j/2$ with $j\ge1$ they converge to $F_j(b)$. At fixed $j/2<\kappa<(j+1)/2$ with $j\ge0$ they converge to $P_j$.
 
 The conclusion is asymptotic. It gives neither equality at finite $H$ nor an explicit starting horizon. The [smooth-sweep extension](../../preprints/chirp-memory/smooth.tex) beyond the quadratic case and the [finite integer certificate](../../preprints/chirp-memory/METHODS.md) have separate arguments.
+
+### Arbitrary tolerances in Section 5
+
+[Chirp.Schedule.equation_six](SectionFive.lean) proves [equation (6)](../../preprints/chirp-memory/consequences.tex#L21) for the original quadratic taps. Fix $0<\alpha<1$ and allow any sequence of direct coefficients. For any eventually nonnegative $\tau_H\to0$, each of $n_H,m_H,m_H^{\mathrm{lin}}$ at $\tau_H$, divided by $H$, differs from
+
+$$
+S_H(\tau_H)=P_0+\sum_{j\ge1}\int_0^1 L_j(q(v))\,\mathbf 1_{\{\varepsilon^j W_j(v)>\tau_H\}}\,dv
+$$
+
+by a quantity tending to zero. The fractions can oscillate. For $\alpha=1/2$, take $\tau_H=H^{-1/3}$ on even horizons and $\tau_H=1/(4\sqrt H)$ on odd horizons. Each fraction and the sum then tend to $1/4$ through even horizons and $7/8$ through odd ones.
+
+**Series.** [ScheduleLayers.lean](ScheduleLayers.lean) uses $k=j-1$. For the quadratic chirp, $\varepsilon=1/\sqrt H$, $q(v)=\min(v/\alpha,1)$ and $W_j(v)=\alpha^{(j-1)/2}/(2\sin(\pi v))^j$ on $0<v<\alpha$. For $\alpha\le v<1$, use this formula for $j=1$ and zero for $j>1$. Each term is between zero and $P_j-P_{j-1}$. [ScheduleSeries.lean](ScheduleSeries.lean) sums these bounds by telescoping. [ScheduleFormula.lean](ScheduleFormula.lean) proves $S_H(0)=1$ for $H>0$ and bounds the tail after $J$ terms by $1-P_J$, even with ties. [ScheduleQuadratic.lean](ScheduleQuadratic.lean) makes the bound $\alpha/(2J(J+1))$ for $J\ge1$.
+
+**Uniform comparison.** At a fixed probe $\tau=b\varepsilon^j$ with $b>0$, [ScheduleCritical.lean](ScheduleCritical.lean) proves that the sum tends to $F_j(b)$. Earlier layers saturate, the tested layer keeps its strict threshold and the contribution of later layers tends to zero. [ScheduleTies.lean](ScheduleTies.lean) proves continuity of each critical curve when every positive level has zero mass weighted by $L_j$. The quadratic weights satisfy this condition. [ScheduleGrid.lean](ScheduleGrid.lean) takes a finite grid of target fractions between $P_0$ and one. Each open gap contains a critical value $F_j(b)$. For every tolerance, comparison with the corresponding probe bounds one side or the other by monotonicity. [ScheduleUniform.lean](ScheduleUniform.lean) applies the argument in both directions to the series and the bounds from [ScheduleProcessors.lean](ScheduleProcessors.lean). No limit of any rescaled tolerance is required.
+
+**Strength and scope.** `uniform_quadratic` gives a common absolute error tending to zero over every fixed interval $0\le\tau\le B<1/\sqrt\alpha$ and all direct terms. This strengthens the vanishing-schedule statement. `uniform_truncated` shows that for any prescribed accuracy, one finite layer cutoff suffices for all sufficiently large horizons and every larger cutoff. The proof gives no convergence rate, control at the upper endpoint $1/\sqrt\alpha$, or relative accuracy for a shrinking jump. [SchedulePlateaus.lean](SchedulePlateaus.lean) also proves the between-scale and faster-than-every-power comparisons without a no-ties assumption.
+
+**Other filters.** [ScheduleFilter.lean](ScheduleFilter.lean) proves the implication for scalar finite filters given the layer assumptions, zero weighted tie mass, the two outer estimates in [equation (2)](../../preprints/chirp-memory/smooth.tex#L27) and a lower bound of $P_0$ on the liminf of the cut fraction at one positive tolerance. Proving those analytic estimates for general smooth sweeps remains separate.
 
 ## How the checks fit together
 

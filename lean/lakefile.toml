@@ -48,4 +48,7 @@ roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Di
     "SphereParity", "SphereFlip", "SphereLabels", "SphereSubdivision",
     "SphereCenter", "SphereMesh", "SphereFan", "SphereAxes",
     "SphereLocal", "SphereObstruction", "SphereSigns", "SphereAntipodes",
-    "CausalFinite", "SectionFourRealization"]
+    "CausalFinite", "SectionFourRealization",
+    "ScheduleSeries", "ScheduleCritical", "ScheduleGrid", "ScheduleUniform",
+    "ScheduleLayers", "ScheduleTies", "ScheduleFormula", "SchedulePlateaus",
+    "ScheduleQuadratic", "ScheduleFilter", "ScheduleProcessors", "SectionFive"]

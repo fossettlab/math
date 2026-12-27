@@ -20,7 +20,7 @@ Fossett Laboratory
 
 - [Preprint](preprints/chirp-memory/paper.pdf) and [LaTeX source](preprints/chirp-memory/paper.tex)
 - [Smooth sweeps](preprints/chirp-memory/smooth.tex), [path reduction](preprints/chirp-memory/reduction.tex) and [causal realization](preprints/chirp-memory/causality.tex)
-- [Lean proof of the quadratic chirp theorem](lean/companions/README.md#the-three-limits)
+- Lean proofs of the [quadratic chirp theorem](lean/companions/README.md#the-three-limits) and [equation (6) for arbitrary vanishing tolerances](lean/companions/README.md#arbitrary-tolerances-in-section-5)
 - [Finite comparison](preprints/chirp-memory/certificate.tex), [integer verifier](preprints/chirp-memory/hierarchy/audit/verify.py) and [short replay](preprints/chirp-memory/hierarchy/audit/replay.py)
 - [Build and replication instructions](preprints/chirp-memory/METHODS.md)
 - [Relation to earlier work](preprints/chirp-memory/RELATED.md) and [BibTeX citation](preprints/chirp-memory/citation.bib)
