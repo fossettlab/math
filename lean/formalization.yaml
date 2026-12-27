@@ -20,6 +20,8 @@ companions:
   main_theorems_formalized: false
   quadratic_chirp_theorem: Chirp.Causal.quadratic_chirp
   quadratic_chirp_schedules: Chirp.Schedule.equation_six
+  chirp_transition_shape: Chirp.Shape.equation_seven
+  quadratic_chirp_shape: Chirp.Shape.quadratic_iterated
   proof_map: companions/README.md
   Stream: [Dilation.toBlocks, Dilation.sample_growth, Dilation.clocked_growth, Dilation.stationary_lower]
   Orbit: [Dilation.from_spheres]
@@ -268,3 +270,33 @@ topology:
   ScheduleFilter: [Chirp.Schedule.FIR.cap, Chirp.Schedule.FIR.FixedLevels.estimates, Chirp.Schedule.FIR.equation_six]
   ScheduleProcessors: [Chirp.Schedule.linear_cap, Chirp.Schedule.below_sup, Chirp.Schedule.sandwich, Chirp.Schedule.lower_estimates, Chirp.Schedule.upper_estimates]
   SectionFive: [Chirp.Schedule.uniform_quadratic, Chirp.Schedule.equation_six, Chirp.Schedule.uniform_truncated, Chirp.Schedule.between, Chirp.Schedule.rapid]
+  ShapeTent: [Chirp.Shape.portion_eq, Chirp.Shape.point_mem, Chirp.Shape.portion_point, Chirp.Shape.supported]
+  ShapeSweep: [Chirp.Shape.Sweep.increasing, Chirp.Shape.Sweep.active_image, Chirp.Shape.Sweep.delay_p, Chirp.Shape.Sweep.measurable_delay]
+  ShapeChart: [Chirp.Shape.point_deriv, Chirp.Shape.Sweep.chart_deriv, Chirp.Shape.Sweep.chart_support, Chirp.Shape.Sweep.substitution]
+  ShapeWeight: [Chirp.Shape.Sweep.layers, Chirp.Shape.Sweep.weight_at, Chirp.Shape.Sweep.center_pos, Chirp.Shape.Sweep.factor]
+  ShapeSecant: [Chirp.Shape.point_bound, Chirp.Shape.point_small, Chirp.Shape.point_limit, Chirp.Shape.scaled_point_limit, Chirp.Shape.secant_limit]
+  ShapeRatio: [Chirp.Shape.power_limit, Chirp.Shape.Sweep.scale_deriv, Chirp.Shape.Sweep.ratio_limit]
+  ShapeTies: [Chirp.Shape.Sweep.initial_decrease, Chirp.Shape.Sweep.eventual_singleton, Chirp.Shape.Sweep.eventual_agreement]
+  ShapeIntegral: [Chirp.Shape.Sweep.density_limit, Chirp.Shape.Sweep.density_bound, Chirp.Shape.Sweep.integral_limit]
+  ShapeTriangle: [Chirp.Shape.tent_mass, Chirp.Shape.triangular_full, Chirp.Shape.triangular_empty, Chirp.Shape.triangular_half, Chirp.Shape.triangular_formula]
+  ShapeLimit: [Chirp.Shape.Sweep.jump_eq, Chirp.Shape.Sweep.jump_limit, Chirp.Shape.Sweep.jump_positive, Chirp.Shape.Sweep.tested_limit, Chirp.Shape.Sweep.moving_limit, Chirp.Shape.Sweep.strict_limit, Chirp.Shape.Sweep.weak_limit]
+  ShapeSymbols: [Chirp.Shape.Sweep.D_norm, Chirp.Shape.Sweep.g_norm, Chirp.Shape.Sweep.W_eq, Chirp.Shape.Sweep.B_eq, Chirp.Shape.Sweep.F_eq, Chirp.Shape.Sweep.Fweak_eq]
+  ShapeQuadratic: [Chirp.Shape.quadratic_velocity, Chirp.Shape.quadratic_delay, Chirp.Shape.quadratic_weight, Chirp.Shape.quadratic_level, Chirp.Shape.quadratic_curve, Chirp.Shape.quadratic_center]
+  ShapeIterated: [Chirp.Shape.Sweep.paper_limit, Chirp.Shape.Sweep.paper_weak_limit, Chirp.Shape.Sweep.transfer]
+  ShapeOperators: [Chirp.Shape.Sweep.iterated]
+  ShapeProcessors: [Chirp.Shape.quadratic_limit, Chirp.Shape.of_law, Chirp.Shape.quadratic_iterated]
+  ShapeAreas: [Chirp.Shape.Sweep.delay_integral, Chirp.Shape.Sweep.tail_integral, Chirp.Shape.Sweep.jump_integral, Chirp.Shape.quadratic_areas, Chirp.Shape.unit_areas]
+  ShapeBounds: [Chirp.Shape.bounded_slope, Chirp.Shape.bounded_secant]
+  ShapeHeights: [Chirp.Shape.Sweep.weighted_area, Chirp.Shape.Sweep.step_sizes]
+  ShapeScale: [Chirp.Shape.product_slope, Chirp.Shape.Sweep.scale_slope, Chirp.Shape.Sweep.log_gain]
+  ShapeLog: [Chirp.Shape.secant_ratio, Chirp.Shape.log_remainder, Chirp.Shape.log_linear]
+  ShapeLogRatio: [Chirp.Shape.Sweep.log_scale, Chirp.Shape.Sweep.log_ratio, Chirp.Shape.Sweep.paper_log_ratio]
+  ShapeDensity: [Chirp.Shape.cube_error, Chirp.Shape.Sweep.density_rate]
+  ShapeStrip: [Chirp.Shape.strip_integral, Chirp.Shape.strip_test]
+  ShapeComparison: [Chirp.Shape.Sweep.compare_tests, Chirp.Shape.Sweep.scaled_height]
+  ShapeRate: [Chirp.Shape.triangular_bound, Chirp.Shape.normalized_error, Chirp.Shape.Sweep.threshold_agrees, Chirp.Shape.Sweep.scaled_rate, Chirp.Shape.Sweep.uniform_rate]
+  ShapeLeft: [Chirp.Shape.leftShare_mem, Chirp.Shape.leftPart_eq, Chirp.Shape.leftPart_area]
+  ShapeCenter: [Chirp.Shape.Sweep.center_integral, Chirp.Shape.Sweep.eventual_center, Chirp.Shape.quadratic_decrease, Chirp.Shape.quadratic_center_fraction]
+  ShapeVariation: [Chirp.Shape.centered_part_le, Chirp.Shape.near_center, Chirp.Shape.Sweep.minimum_density, Chirp.Shape.Sweep.jump_pos]
+  ShapeBias: [Chirp.Shape.Sweep.center_difference, Chirp.Shape.Sweep.center_rate, Chirp.Shape.Sweep.center_bias]
+  SectionSix: [Chirp.Shape.equation_seven, Chirp.Shape.late_agreement, Chirp.Shape.uniform_seven, Chirp.Shape.tracking_seven, Chirp.Shape.center_shortfall]

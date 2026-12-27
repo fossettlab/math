@@ -51,4 +51,12 @@ roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Di
     "CausalFinite", "SectionFourRealization",
     "ScheduleSeries", "ScheduleCritical", "ScheduleGrid", "ScheduleUniform",
     "ScheduleLayers", "ScheduleTies", "ScheduleFormula", "SchedulePlateaus",
-    "ScheduleQuadratic", "ScheduleFilter", "ScheduleProcessors", "SectionFive"]
+    "ScheduleQuadratic", "ScheduleFilter", "ScheduleProcessors", "SectionFive",
+    "ShapeTent", "ShapeSweep", "ShapeChart", "ShapeWeight",
+    "ShapeSecant", "ShapeRatio", "ShapeTies", "ShapeIntegral",
+    "ShapeTriangle", "ShapeLimit", "ShapeSymbols", "ShapeQuadratic",
+    "ShapeIterated", "ShapeOperators", "ShapeProcessors", "ShapeAreas",
+    "ShapeBounds", "ShapeHeights", "ShapeScale", "ShapeLog",
+    "ShapeLogRatio", "ShapeDensity", "ShapeStrip", "ShapeComparison",
+    "ShapeRate", "ShapeLeft", "ShapeCenter", "ShapeVariation",
+    "ShapeBias", "SectionSix"]

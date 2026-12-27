@@ -1,6 +1,6 @@
 # Lean proofs for the companion preprints
 
-[Theorem 1 of the chirp paper](../../preprints/chirp-memory/paper.tex#L127) is proved in [Chirp.Causal.quadratic_chirp](SectionFourRealization.lean). It gives the [three limits](#the-three-limits) for the original quadratic filter. [Equation (6)](#arbitrary-tolerances-in-section-5) extends the conclusion to arbitrary vanishing tolerances, including oscillatory ones. The [dilation paper](../../preprints/hankel-dilations/paper.pdf) and the other results of the [chirp paper](../../preprints/chirp-memory/paper.pdf) are partially formalized. To check the proofs, start at the repository root with elan and Python 3 installed.
+[Theorem 1 of the chirp paper](../../preprints/chirp-memory/paper.tex#L127) is proved in [Chirp.Causal.quadratic_chirp](SectionFourRealization.lean). It gives the [three limits](#the-three-limits) for the original quadratic filter. [Equation (6)](#arbitrary-tolerances-in-section-5) extends the conclusion to arbitrary vanishing tolerances, including oscillatory ones. [Equation (7)](#later-transitions-in-section-6) gives the triangular law for late transitions and the iterated limit for the sampled quadratic filter. The [dilation paper](../../preprints/hankel-dilations/paper.pdf) and the other results of the [chirp paper](../../preprints/chirp-memory/paper.pdf) are partially formalized. To check the proofs, start at the repository root with elan and Python 3 installed.
 
 ```sh
 cd lean
@@ -8,7 +8,7 @@ lake exe cache get
 lake build > build-report 2>&1 && python3 ../examples/check_proofs.py build-report
 ```
 
-The [catalogue](../formalization.yaml) names 791 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
+The [catalogue](../formalization.yaml) names 900 companion declarations and 25 earlier ones. The check requires the exact list and permits only `propext`, `Classical.choice` and `Quot.sound`. An axiom check does not discharge a hypothesis in a theorem's type. See the scope below.
 
 ## Dilated filters
 
@@ -355,6 +355,36 @@ by a quantity tending to zero. The fractions can oscillate. For $\alpha=1/2$, ta
 **Strength and scope.** `uniform_quadratic` gives a common absolute error tending to zero over every fixed interval $0\le\tau\le B<1/\sqrt\alpha$ and all direct terms. This strengthens the vanishing-schedule statement. `uniform_truncated` shows that for any prescribed accuracy, one finite layer cutoff suffices for all sufficiently large horizons and every larger cutoff. The proof gives no convergence rate, control at the upper endpoint $1/\sqrt\alpha$, or relative accuracy for a shrinking jump. [SchedulePlateaus.lean](SchedulePlateaus.lean) also proves the between-scale and faster-than-every-power comparisons without a no-ties assumption.
 
 **Other filters.** [ScheduleFilter.lean](ScheduleFilter.lean) proves the implication for scalar finite filters given the layer assumptions, zero weighted tie mass, the two outer estimates in [equation (2)](../../preprints/chirp-memory/smooth.tex#L27) and a lower bound of $P_0$ on the liminf of the cut fraction at one positive tolerance. Proving those analytic estimates for general smooth sweeps remains separate.
+
+### Later transitions in Section 6
+
+[Chirp.Shape.equation_seven](SectionSix.lean) proves [equation (7)](../../preprints/chirp-memory/consequences.tex#L28). Use the [one-based symbols](ShapeSymbols.lean) of [Section 2](../../preprints/chirp-memory/smooth.tex), set $B_j=W_j(p(1/j))$ and $\Delta_j=P_j-P_{j-1}$, and measure the threshold on a natural log scale. For either $>$ or $\ge$,
+
+$$
+R_j^\diamond(s)=\frac{F_j^\diamond(B_j e^s)-P_{j-1}}{\Delta_j}
+\longrightarrow T(s)=\int_{-1}^1(1-|x|)\mathbf 1_{\{x<-s\}}\,dx.
+$$
+
+The [limiting fraction](ShapeTriangle.lean) is one for $s\le-1$, $1-(1+s)^2/2$ on $[-1,0]$, $(1-s)^2/2$ on $[0,1]$ and zero for $s\ge1$. The sign of the displacement matters. Raising the tolerance can only decrease the retained fraction.
+
+**Hypotheses and sizes.** [Sweep](ShapeSweep.lean) takes real $p=f'$ of class $C^2$ and a nonvanishing complex amplitude $a$ of class $C^1$ at every point of $[0,1]$, with $p(0)=0$, $p'>0$ and $p(1)<1$. The constructor `Sweep.ofPhase` takes a $C^3$ phase. Write $\beta=p'(0)$. For $j\ge2$ the [relative errors](ShapeHeights.lean) in approximating $1-P_j$ and $\Delta_j$ by $\beta/(2j(j+1))$ and $\beta/(j(j^2-1))$ are bounded by $C/j$ for a constant depending on the sweep. [Both formulas are exact](ShapeAreas.lean) when $p(q)=\alpha q$.
+
+**An exact change of variables.** For $j\ge2$, use $x=j-1/q$ on the support of $L_j$. The [tent identity](ShapeTent.lean) gives $L_j(q)=q(1-|x|)$ on $-1<x<1$. The inverse $q=1/(j-x)$ has derivative $q^2$. Thus [substitution](ShapeChart.lean) transforms $j^3 L_j(q(v))\,dv$ into $(jq)^3 p'(q)(1-|x|)\,dx$. This density is uniformly bounded and tends to $\beta(1-|x|)$. Its mass tends to $\beta>0$.
+
+**Why the same threshold appears.** Put $M(q)=|a(q)|/\sqrt{p'(q)}$ and $z(q)=2\sin(\pi p(q))M(q)$. Then $W_j(p(q))=M(q)(|a(0)|/z(q))^j$. For $q_0=1/j$, the identity $j(q_0-q)=-xq$ gives
+
+$$
+j\left(\frac{z(q_0)}{z(q)}-1\right)
+=-x\,\frac{\operatorname{sec}(z;q,q_0)}{\operatorname{sec}(z;0,q)}\longrightarrow -x,
+$$
+
+where each secant slope tends to $z'(0)>0$, with the derivative used on the diagonal. Hence the [weight ratio](ShapeRatio.lean) tends to $e^{-x}$. The test converges away from $x=-s$. [Dominated convergence](ShapeIntegral.lean) gives [the limit](ShapeLimit.lean) even for displacements tending to $s$. Near zero, the sine chord and $z$ both increase, so the active weight decreases on the contributing interval for every sufficiently large order. [Ties](ShapeTies.lean) then have zero weighted mass at every threshold.
+
+**Rate and center.** A second estimate, `uniform_seven`, gives $|R_j^\diamond(s)-T(s)|\le C/j$ simultaneously for all real $s$ at every sufficiently large $j$. The [log ratio](ShapeLogRatio.lean) differs from $-x$ by at most $C_1/j$, and the [density error](ShapeDensity.lean) is at most $C_2/j$. The two tests can differ only [within $C_1/j$ of $-s$](ShapeStrip.lean). [Integrating](ShapeComparison.lean) and [dividing by the scaled jump](ShapeRate.lean) proves the bound.
+
+At $s=0$ the decreasing weight retains the part below $1/j$. Its [unweighted share](ShapeLeft.lean) is $(j-1)/(2j)$. Across the contributing interval $|q-1/j|\le 2/j^2$. Subtracting $p'(1/j)$ leaves [an error of order $j^{-2}$](ShapeBias.lean) in that share. Thus $j(1/2-R_j^>(0))\to1/2$, so the uniform rate is sharp. For the quadratic chirp [the share is exact](ShapeCenter.lean) at every $j\ge3$.
+
+**Sampled filters.** [quadratic_iterated](ShapeProcessors.lean) applies to the original quadratic taps with $0<\alpha<1$ and any sequence of direct terms. At tolerance $B_j e^s H^{-j/2}$, replace $F_j^\diamond$ above by the cut count, minimum memory with continuous prefix encoders or minimum stationary linear memory, each divided by $H$. [Take $H\to\infty$ first](ShapeIterated.lean) at fixed order, then $j\to\infty$. For general sweeps [Sweep.iterated](ShapeOperators.lean) assumes the two outer bounds in [equation (2)](../../preprints/chirp-memory/smooth.tex#L27) for the sampled filter. Establishing those bounds beyond the quadratic case remains open in Lean. The profile rate gives no error estimate when $j$ and $H$ grow together.
 
 ## How the checks fit together
 
