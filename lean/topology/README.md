@@ -1,5 +1,15 @@
 # Checking the continuous lower bound with Borsuk–Ulam
 
+Run `bash lean/topology/verify.sh` from the repository root. It builds
+[SphereAntipodes](../companions/SphereAntipodes.lean) and the finite cut
+theorem using the main Lean toolchain. It then checks the three endpoint
+declarations in [Unconditional](Unconditional.lean) and audits their axioms.
+
+## Historical build only
+
+The original dependency was unavailable on the last CI run. The optional
+one-argument mode adapts the sphere theorem import for an archived checkout.
+
 The [HamSandwich project](https://github.com/akopjan/HamSandwich/tree/76202dbbb6610ffcebbccfbf7a56f833a4c2a376) proves the real sphere theorem in Lean 4.28.0. Its [Borsuk–Ulam module](https://github.com/akopjan/HamSandwich/blob/76202dbbb6610ffcebbccfbf7a56f833a4c2a376/HamSandwich/SphereOddDegree/BorsukUlam.lean) is an external dependency under the Apache 2.0 license.
 
 From the root of this repository with elan, Git and Python 3 installed, run

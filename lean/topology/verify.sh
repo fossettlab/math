@@ -1,14 +1,21 @@
 #!/usr/bin/env bash
-# Supply the path of a clean HamSandwich checkout at the documented revision.
+# With no argument verify the in-tree proof. An archived checkout selects Lean 4.28.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
-cd "${1:?Provide the HamSandwich checkout path}"
-revision=76202dbbb6610ffcebbccfbf7a56f833a4c2a376
-test "$(git rev-parse HEAD)" = "$revision"
-test -z "$(git status --porcelain --untracked-files=normal)"
-lake build HamSandwich.SphereOddDegree.BorsukUlam
 report=$(mktemp)
-lake env bash "$here/check.sh" 2>&1 | tee "$report"
+trap 'rm -f "$report"' EXIT
+if [[ $# == 0 ]]; then
+    cd "$here/.."
+    lake build FiniteTheorem SphereAntipodes
+    lake env lean topology/Unconditional.lean 2>&1 | tee "$report"
+else
+    cd "${1:?Provide the HamSandwich checkout path}"
+    revision=76202dbbb6610ffcebbccfbf7a56f833a4c2a376
+    test "$(git rev-parse HEAD)" = "$revision"
+    test -z "$(git status --porcelain --untracked-files=normal)"
+    lake build HamSandwich.SphereOddDegree.BorsukUlam
+    lake env bash "$here/check.sh" 2>&1 | tee "$report"
+fi
 python3 - "$report" <<'PY'
 from pathlib import Path
 import re

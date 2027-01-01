@@ -1,0 +1,117 @@
+\newpart{Uniform bounds for the sampled comparison}\label{app:quant}
+Fix $0<\alpha<1$, $H/(j^3\log j)\to c\in(0,\infty)$ and integral $j\to\infty$. Write $\ell_j =\log j$. Constants below may depend on $\alpha$ and fixed positive lower and upper bounds for $H/(j^3\ell_j )$. In the Gram argument they may also depend on the fixed first label. Only after choosing the global Gram exponent do we allow dependence on the fixed window $C$ and local cutoff $c_0$. All bounds are uniform in admissible indices and centers. We use (19)--(20) with their stated uniform remainders.
+
+\topic{Gram bound before choosing the window}For comparable $X_k,X_i$, angular separation and $|X_i-X_k|=2|i-k|/(\alpha(X_i+X_k))$ give
+$\delta_i\delta_k/|z_i-z_k|^2\le A d_i^2/(i-k)^2$.
+The logarithmic sum is at most $2\pi\sqrt A d_i$ by integrating the decreasing function from zero to infinity (integration by parts). For $X_k$ in a shell of scale $Y$ beyond the comparable region the denominator is at least a fixed multiple of $\max(X_i,Y)^2/H$. There are at most $A Y^2$ labels by the square formula, also for a truncated shell. With $Y=2^{\pm m}X_i$, $m\ge1$, take upper endpoints below and lower endpoints above. Using $\log(1+t)\le t$, each shell costs at most
+\[
+ A' d_i X_i^{-2} 2^{-m}(1+d_i+m\log 2).
+\]
+Summing uses $\sum 2^{-m}=1$ and $\sum m2^{-m}=2$. Taking the first label large enough that $d_i\ge1$ gives a total at most $A''d_i^2/X_i^2$. Thus each inverse diagonal is bounded by $\exp(B d_i)$ with $B$ independent of $C$. Since eventually $d_i\le\log H$ and there are at most $H$ labels, $2C_1=B+1$ suffices. Restriction to earlier columns preserves the lower Gram bound by zero extension.
+
+\topic{Central phase}Here $D,d,\Lambda\asymp \ell_j $, $L^2=j\Lambda$, $T=jL^2$, $e^d\asymp\sqrt{j\ell_j}$. Use $N=\lfloor c_0 L^2\rfloor$ with $0<c_0=c_0(\alpha)<\alpha/4$ small enough that all $N$ predecessors exist, $X\asymp L$ throughout and the local relative errors below are less than one half where needed. For $0\le r=l-i\le A_C \ell_j $, (20) gives
+\[
+ |T\zeta_x-Y(x)|\le A({\ell_j}^3/L^4+j^{-2}+\ell_j /(jL^2))\le A' \ell_j /j^2
+\]
+at every local integer, since $L/X$ stays bounded. At a central label, put $s=2t_i/j$. Taylor expansion of $(d+\tfrac12\log(1+s))/\sqrt{1+s}$ has error $O(\ell_j s^2)$ after the linear term. Multiplication by $j$ costs $O(\ell_j /j)$ in the remainder. The imaginary correction after multiplication by $j$ varies from its value at $s=0$ by $O({\ell_j}^2|s|/\Lambda)$, since the $r_i$ term becomes constant. The angular cubic remainder is $O(T/j^3)=O(\ell_j /j)$. The derivative error in Appendix K is $O({\ell_j}^2/L^2+1/j)$ and $T\delta_i/(2d)=1+O(1/j)$. Thus (21) has relative error $O(\ell_j /j)$ after extracting the common phase, even when that phase grows.
+
+\clearpage
+\subsection*{Summing the ordered QR errors}
+In Appendices N--O let $u=n+h$, $0\le h\le r$. Differentiating $Y$ uses $X'=1/(\alpha X)$ and $d_x'=1/(\alpha X^2)$. The non-leading derivative is $O(\ell_j /L^2+{\ell_j}^2/L^4)$, since $Lr(x)/X(x)$ is constant. Integrating and using $|L/X-1|\lesssim(n+\ell_j )/L^2$ gives the relative errors in $A,A',b$ and $A+b$ bounded by a constant times $(n+\ell_j )/L^2$. The model denominators have moduli $2\pi u$ and $\sqrt{4\pi^2u^2+4d^2}$. Subtracting the two logarithmic derivatives therefore costs at most
+\[
+ K\frac{d(n+\ell_j )}{L^2 n(n+d)}+K/T .
+\]
+The last term uses bounded $f_0'/f_0$ on a fixed disk at zero. Since $(n+\ell_j )/(n+d)$ stays bounded, integrating and summing costs
+$O(rd(1+\log N)/L^2+rN/T)=O({\ell_j}^2/j)$.
+Moving each of the three scaled pole variables to its actual value along segments preserves both denominator lower bounds up to fixed factors. The log derivatives in these variables are $O(1/n+1/(n+d)+1/T)$, including the prefactor. Even the uniform bound costs only $O(N\ell_j/j^2)=O({\ell_j}^2/j)$ in total.
+
+For the distant predecessors $\sum_{k<i}\delta_k\lesssim \ell_j  L/\sqrt H$ by summing $\ell_j Y/\sqrt H$ over descending dyadic shells. The chord has length $O(r/T)$ against separation $\gtrsim L/\sqrt H$, hence the log change is $O(rd/L^2)$. For the model tail integrate $|(\log b_x)'|\le d/(\pi x^2)$ from $n$ to $n+r$ and sum. The telescoping product has numerator tending to $(-1)^r$ for each fixed matrix size as its cutoff tends to infinity. This gives the sign in (22) with $z=e^{-\zeta}$, including the empty product. Interchanging the two arguments of the Gram kernel conjugates its value. The lower factor in the sampled congruence is the ordinary transpose, so no conjugation of the phase is made there.
+
+For the diagonal product use $\epsilon_n=O((n+\ell_j )/L^2+1/j)$ from Appendix P. The mean value theorem bounds the log change by $2|\epsilon_n|\min(1,\beta_0^2/n^2)$. Splitting at $n\asymp \ell_j $ gives
+\[
+ O\left(({\ell_j}^2+{\ell_j}^2(1+\log N))/L^2+\ell_j /j\right)=O({\ell_j}^2/j).
+\]
+The distant contribution is $O((d/T)(H/L^2)\ell_j L/\sqrt H)=O({\ell_j}^2/L^2)$ and the model tail is $O(d^2/N)$. Also $T(1-\bar z_i z_l)=2d+2\pi\mathrm i r+O(\ell_j /j)$ by the same local derivative and exponential estimates. Its modulus is bounded below by a constant times $\ell_j$. Thus the normalized Gram entry has relative error $O(1/j)$.
+
+\clearpage
+\subsection*{Window dependence and conditioning}
+\begin{lemma}[Relative QR error]
+Set $P_*=\sqrt{d/\sinh d}$. Uniformly for $i\le l$ in $J$,
+\[
+ \left|\log\frac{R_{il}}{P_* U_{il}}\right|
+ \lesssim_C
+ \frac{\ell_j^2}{j}+\frac{N\ell_j}{j^2}
+ +\frac{rd+d^2}{L^2}=O_C(\ell_j^2/j).
+\]
+\end{lemma}
+Indeed (22) and the preceding estimates give respectively the
+local sums including the Gram entry, the return to actual poles,
+and the far terms with model tails. The sum of the continuous
+log errors tends to zero, so it is the principal logarithm.
+
+After exponentiating, and absorbing the square roots of (21) near one, each triangular entry differs from the model by at most $K {\ell_j}^2 |U_{il}|/j$. The Frobenius bound with $|J|=O(\ell_j )$ gives
+\[
+ \|E_0U^{-1}\|\le K {\ell_j}^3 e^d/j=O({\ell_j}^{7/2}/\sqrt j)=o(1).
+\]
+For norm error $\epsilon<1/2$, both outside factors have singular values between $1-\epsilon$ and $1+\epsilon$. The scalar modulus is $(1-e^{-2d})^{-1}$, adding $O(e^{-2d})$ to log thresholds. To expose the window dependence, replace $\ell_j $ in the index distances by $C\ell_j$ while retaining $d\asymp \ell_j $. Taylor remainders cost at most $O(C^3\ell_j /j)$, the integrated log estimate at most $O(C^2{\ell_j}^2/j)$ from the numerator and range of integration, and the modulus sum at most $O(C\ell_j^2/j)$. The window length contributes one more $C$, giving $O_{\alpha,c}(C^4 {\ell_j}^{7/2}/\sqrt j)$ for each fixed $C$ and sufficiently large $j$ depending on $C$. This estimate compares all singular values simultaneously, with no division by a small singular value of the scaled diagonal. It is a rate for this comparison alone.
+
+\topic{Transfer of thresholds}Rank perturbations shift counts by boundedly many indices, hence by $o(D)$ after normalization. On compact positive threshold intervals each vanishing additive error changes log thresholds by $o(1)$ by the mean value theorem, also on taking reciprocals.
+
+\topic{The symmetric sum in (16)}In Appendix G put $w=\lambda+2\pi\mathrm i v$. Periodize the cutoff half-line integrand with period $1/H$ in $y$. Before the $H^{-1/2}$ sample weight the jump is one. After weighting it is $H^{-1/2}$. Symmetric Fourier sums converge to their midpoint by piecewise smoothness, so restoration costs $1/(2\sqrt H)$. The leading boundary terms are $H^{-1/2}/(w+2\pi\mathrm i k)$. Since $|\Im w|\le\pi$ and $0<\Re w\le1$, pairing terms of opposite index gives a uniform bound $2|w|/(\pi^2 k^2)$ before scaling. The same midpoint calculation on the pure exponential gives exactly
+\[
+ \frac1{\sqrt H}\left(\frac12+\sum_{k\ne0}^{\rm sym}\frac1{w+2\pi\mathrm i k}\right)
+ =\frac1{\sqrt H(1-e^{-w})}-\frac1{\sqrt H w}.
+\]
+Indeed its periodization on the open cell is $e^{-Hwy}/(1-e^{-w})$. This argument takes the Fourier limit separately for each $H$ and uses uniform estimates only on the paired nonzero terms and the absolutely summable integration-by-parts remainders.
+
+\newpart{Limit passages for the operator proof}\label{app:limits}
+\topic{Strong tests in the move lemma}Write $|M|_D=\|M\|_{\rm HS}/\sqrt D$. Given $\tau>0$ choose $\eta<1$ with $2e^2\eta(\|m_1\|_2+\|m_2\|_2+1)<\tau$. Choose fixed smooth finite angular sums $p_i$ within $\eta$ of $m_i$ in $L^2$, supported inside the margin with $\epsilon$ replaced by $\epsilon/2$ (cut off in frequency, mollify, truncate angular Fourier series). For any fixed test $p$, $\lim|M_i-p_D|_D=\|m_i-p\|_2$ by comparison with a defining approximating sequence and the test isometry. Replace the first factor in the normalized trace and then the second. By Hilbert--Schmidt Cauchy--Schwarz the total limiting upper error is at most
+$e^2\eta(\|m_2\|_2+\|m_1\|_2+\eta)$.
+The same bound holds in the integral since the shift of angle and translation of each frequency fiber preserve area, with zero extension and weight bounded by $e^2$. This works even for unbounded displacement near the seam. The smooth case thus leaves less than $\tau$ discrepancy. No uniform operator bound on the approximants is needed here.
+
+For closure on the surviving branch take $b_\epsilon(x)=(1-(1-x)/\epsilon)_+$. Squaring the graph bound in section~8 and applying it to a fixed localized test $M$, gives at most $(e^2\epsilon/(1-\epsilon)+o(1))|M|_D^2$. First take the trace limit, then use dominated convergence as $\epsilon\downarrow0$ to get the indicator of $X=1$ at the source.
+
+\begin{lemma}[Integer shifts]
+The integer shift bound gives
+$\lim_{M\to\infty}\limsup_{D\to\infty}R_D(M)=0$ for the angular tail below.
+\end{lemma}
+Let $D$ run along any sequence tending to infinity under the manuscript hypotheses. For any sublinear sequence of integer shifts, the block estimate in Appendix A gives a vanishing normalized commutator, with another squared cost $O(k/D)$ for bilateral extension. Failure of the double limit supplies a subsequence of shifts at most $D/l$ with error bounded away from zero by choosing approximate maximizers successively. This proves the integer assertion. Averaging as in section~4 gives angular tightness. In detail, let $R_D(M)$ be the normalized squared kernel mass where circular distance exceeds $M/D$. For $1\le k\le\lfloor D/\sqrt M\rfloor$ the mean squared character difference there is at least $2-O(M^{-1/2})$ for $D$ large. Hence $\lim_{M\to\infty}\limsup_D R_D(M)=0$.
+
+\clearpage
+\subsection*{Real shifts and extraction}
+\begin{lemma}[Real shifts]
+Given angular tightness, every $0\le r=o(D)$ gives $|[X_D,Q_r]|_D=o(1)$.
+The limits in the multiplier estimate are $D\to\infty$, $M\to\infty$,
+then $\delta\downarrow0$.
+\end{lemma}
+Take any nonnegative real $r=o(D)$, including sequences growing arbitrarily slowly or tending to zero. For the angular ratio $m_D$ of $T_r^t$ the seam and displaced seam lie in a fixed strip of width $2\delta$ for large $D$. Outside a doubled strip and on the tight part, the mean value bound is $K_\delta Mr/D$ since $d/D$ is bounded. Each marginal density after normalization is at most $|J|/D$. Thus for its compression $A$,
+\[
+ |[X_D,A]|_D^2\le K_C\delta+4R_D(M)+K_{C,\delta}(Mr/D)^2 .
+\]
+Compression here is exact on the commutator of the zero-extended matrix with the full multiplier. Take the upper limit in $D$, then $M\to\infty$, then $\delta\downarrow0$. Appendix A's Parseval estimate gives $|A^*A-I|_D=o(1)$ since the positive compression loss is a contraction and its normalized trace tends to zero. From $T_r^t=AQ_r$ we have
+\[
+ |[X_D,Q_r]|_D\le |[X_D,T_r^t]|_D+|[X_D,A]|_D+2|I-A^*A|_D.
+\]
+This proves the real assertion by the same approximate maximizer argument. Averaging over the real interval $[0,D/\sqrt M]$ detects every $|n-m|\ge M$ with mean squared difference at least $2-2/(\pi\sqrt M)$. Thus the diagonal tail is tight.
+
+
+\topic{Notation across the two proofs}In the graph argument $J$ is the
+label interval, $E$ its inclusion and $X_D$ the input corner with
+symbol $X$. In the sampled reduction $J$ is the retained window,
+$E$ the early labels and $X_i$ the pole scale. The move $B$ and
+its translation $t$ in Appendix B are local to that calculation.
+The determinant $B$ of section~12 differs from the individual
+disk factors $B_k$ in the sampled proof.
+
+The trace $T$ and meromorphic quotient $R$ in sections~12--16
+are functions of a complex variable. In Appendices G--R the scale
+$T=H/j$ is real, the radius $R$ bounds the compact region in the
+$\xi$ plane and the matrix $R$ in $V=QR$ is upper triangular.
+The height $\gamma$ in (11) belongs to the interpolation nodes.
+The $\gamma$ in (21) is a phase correction.
+
+\clearpage
+\subsection*{Compactness on changing intervals and null sets}
+On each fixed diagonal the cell function at shift $(k+t)/D$ samples index $m+k$ on fraction $1-t$ of cell $m$ and index $m+k+1$ on fraction $t$. Squaring before integrating gives the exact convex combination. For $|y|\le\ell$ it is bounded by the supremum of the squared bilateral commutators up to $\ell D+1$. The cell-variance bound in Appendix A thus gives arbitrarily small limiting error on sufficiently fine fixed meshes. Extract a common subsequence on countably many mesh sizes tending to zero and all integer diagonals. The triangle inequality makes each diagonal Cauchy in $L^2$. First discard the tight tail, then approximate the finitely many retained limits by continuous functions. Their samples converge as step functions, with only $O(1)$ endpoint cells per fixed diagonal lost for bounded centers. Orthogonality of distinct diagonals gives the required strong approximation. Allow any intervals with endpoints $\nu\pm CD+O(1)$. The compression loss for a mode depends only on the length through $\min(|k|,|J|)$. The high diagonal tail and low reciprocal tail bounds each change by at most $e^{O(d/D)}=O(1)$, so the extension argument survives on the union. For two moving centers on their union the graph projections have equal rank, so the two trace errors there are bounded by the rank square root times the respective Hilbert--Schmidt defects, hence $o(D)$. The compression estimate of section~5 and the bounded number of endpoint rows give the same limit for both.
+
+\topic{From fixed shifts to almost every pair in (9)}Before choosing any shift, choose a Borel representative of the consistent global symbol $X$ with values in $[0,1]$ and assign arbitrary finite values at coordinate seams. Use a dummy gain of one outside the mixed set and retain both mixed-set indicators. For fixed $h$ take the same cutoff of index $m$ at both ends. The ratio of gains on the product support is at most $4m^2$. Both expressions in section~10 belong to $L^1$ on the cylinder in $(u,P)$ since the source support has finite area. Polarize against one with coefficients $1$ and $\mathrm i$ using every angular integer and rational real frequency. Continuity extends each Fourier transform in the real frequency, and uniqueness gives equality almost everywhere. Countably many $m$ suffice for all positive finite pairs. On any such pair the right side is positive, forcing the surviving branch and then the log increment. The bad set is defined directly by the two mixed indicators and failure of either conclusion in (9), with $v=\{u+P\}$. It is Borel in $(u,P,h)$. Every fixed $h\in(0,1)$ has a null section by taking $k=\lfloor hD\rfloor$ along the same extracted subsequence. Tonelli applies to its indicator. The linear change $(P,h)\mapsto(P,P+h)$ has determinant one and gives the row-pair assertion. No common exceptional set for uncountably many $h$ is required. Changing representatives preserves the conclusion by translation in $P$ and Tonelli.

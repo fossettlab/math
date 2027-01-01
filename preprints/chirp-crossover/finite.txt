@@ -1,0 +1,50 @@
+0.5 predicted [0.1684221, 0.3257375, 0.5786684, 0.7644407]
+ 24 g=0.5 counts=[4, 8, 16, 20] max_count_err=0.0879983
+    max_moment_err=0.0227113 max_trace_err=0.0369858 max_mesh_change=0.0000099
+ 48 g=0.5 counts=[10, 16, 30, 38] max_count_err=0.0463316
+    max_moment_err=0.0115715 max_trace_err=0.0197325 max_mesh_change=0.0000208
+ 72 g=0.5 counts=[12, 24, 42, 56] max_count_err=0.0133370
+    max_moment_err=0.0076869 max_trace_err=0.0140056 max_mesh_change=0.0000240
+1.0 predicted [0.1360305, 0.2638348, 0.4695685, 0.6018952]
+ 24 g=1.0 counts=[4, 8, 12, 16] max_count_err=0.0694986
+    max_moment_err=0.0270345 max_trace_err=0.0285595 max_mesh_change=0.0000190
+ 48 g=1.0 counts=[8, 14, 24, 30] max_count_err=0.0306362
+    max_moment_err=0.0130048 max_trace_err=0.0154613 max_mesh_change=0.0000274
+ 72 g=1.0 counts=[10, 20, 34, 44] max_count_err=0.0139430
+    max_moment_err=0.0087383 max_trace_err=0.0112333 max_mesh_change=0.0000302
+2.0 predicted [0.0898282, 0.1736884, 0.30295, 0.3564794]
+ 24 g=2.0 counts=[2, 6, 8, 10] max_count_err=0.0763116
+    max_moment_err=0.0215877 max_trace_err=0.0277813 max_mesh_change=0.0000248
+ 48 g=2.0 counts=[4, 10, 16, 18] max_count_err=0.0346449
+    max_moment_err=0.0132158 max_trace_err=0.0111151 max_mesh_change=0.0000285
+ 72 g=2.0 counts=[6, 12, 22, 28] max_count_err=0.0324095
+    max_moment_err=0.0094258 max_trace_err=0.0066551 max_mesh_change=0.0000154
+3.36 predicted [0.0429253, 0.0811955, 0.1268212, 0.1291374]
+ 24 g=3.36 counts=[2, 4, 4, 4] max_count_err=0.0854712
+    max_moment_err=0.0207097 max_trace_err=0.0201867 max_mesh_change=0.0000064
+ 48 g=3.36 counts=[2, 4, 6, 8] max_count_err=0.0375293
+    max_moment_err=0.0089496 max_trace_err=0.0086869 max_mesh_change=0.0000437
+ 72 g=3.36 counts=[4, 6, 10, 10] max_count_err=0.0126302
+    max_moment_err=0.0068354 max_trace_err=0.0055758 max_mesh_change=0.0000171
+4.0 predicted [0.0241999, 0.044122, 0.0572364, 0.0572364]
+ 24 g=4.0 counts=[2, 2, 2, 2] max_count_err=0.0591335
+    max_moment_err=0.0200734 max_trace_err=0.0142571 max_mesh_change=0.0000216
+ 48 g=4.0 counts=[2, 2, 4, 4] max_count_err=0.0260969
+    max_moment_err=0.0110968 max_trace_err=0.0080609 max_mesh_change=0.0000197
+ 72 g=4.0 counts=[2, 4, 4, 6] max_count_err=0.0260969
+    max_moment_err=0.0060772 max_trace_err=0.0041217 max_mesh_change=0.0000152
+4.9 predicted [0.0003954, 0.0003954, 0.0003954, 0.0003954]
+ 24 g=4.9 counts=[0, 0, 0, 0] max_count_err=0.0003954
+    max_moment_err=0.0194739 max_trace_err=0.0193863 max_mesh_change=0.0000230
+ 48 g=4.9 counts=[0, 0, 0, 0] max_count_err=0.0003954
+    max_moment_err=0.0099662 max_trace_err=0.0099242 max_mesh_change=0.0000350
+ 72 g=4.9 counts=[0, 0, 0, 0] max_count_err=0.0003954
+    max_moment_err=0.0067164 max_trace_err=0.0067067 max_mesh_change=0.0000198
+5.0 predicted [0.0, 0.0, 0.0, 0.0]
+ 24 g=5.0 counts=[0, 0, 0, 0] max_count_err=0.0000000
+ 48 g=5.0 counts=[0, 0, 0, 0] max_count_err=0.0000000
+ 72 g=5.0 counts=[0, 0, 0, 0] max_count_err=0.0000000
+6.0 predicted [0.0, 0.0, 0.0, 0.0]
+ 24 g=6.0 counts=[0, 0, 0, 0] max_count_err=0.0000000
+ 48 g=6.0 counts=[0, 0, 0, 0] max_count_err=0.0000000
+ 72 g=6.0 counts=[0, 0, 0, 0] max_count_err=0.0000000

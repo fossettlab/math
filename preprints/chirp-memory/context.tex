@@ -1,0 +1,47 @@
+\subsection{Related analysis and outline of the proof}
+
+The main analytic issue is to resolve a singular value that tends to
+zero in a matrix whose dimension tends to infinity. An error of
+$o(1)$ in norm, for example the addition of $H^{-1/2}I$, can change
+a positive fraction of the count at the first transition. For the
+same reason convergence of normalized traces against fixed continuous
+test functions cannot determine these counts. In the Avram--Parter
+formula~\cite[eq.~(2)]{bgs} a single symbol generates the Toeplitz
+sections. Here the generating polynomial itself changes with $H$.
+Localization of the
+singular support of a fixed Hankel symbol gives addition laws in
+other settings~\cite[Theorem~1.1]{py}. Here each finite symbol is
+a polynomial, and the endpoint and interior contributions act at
+the same frequencies.
+
+There are precedents for describing a projected operator by the time
+a trajectory spends in a region~\cite[eqs.~(1)--(4)]{st} and for using
+weighted shifts along an orbit as an operator symbol~\cite[eq.~(13)]{sss}.
+A shear can be quantized by a phase multiplier
+\cite[Proposition~3.3]{mo}. Concentration along the graph of a canonical
+transformation also underlies decay estimates for time-frequency
+matrices of Fourier integral operators~\cite[Theorem~3.3]{cnr}.
+The proof here uses elementary Fourier estimates to obtain two
+simultaneous controls. Away from strips of arbitrarily small fixed
+area it loses only $O(\sqrt H)$ dimensions and achieves a norm error
+$O(H^{-(j+1)/2})$ for each fixed $j$. The comparison includes both
+the sharp lag boundary and the additional lags used for the processor.
+
+Hankel-norm reduction of finite filters has an established literature,
+including the descriptor approach of Halikias et al.~\cite{halikias}.
+The balanced truncation bound counting multiplicities,
+$2\sum_{i>r}\sigma_i$ in~\cite[eq.~(3.4)]{chahlaoui}, can be too
+large here. For example, fix $0<b_1<b_2\le b$ with
+$F_j(b_1)>F_j(b_2)$ for a quadratic sweep. At rank
+$r=n_H(bH^{-j/2})$ the discarded values include
+$(F_j(b_1)-F_j(b_2)+o(1))H$ values in
+$(b_1H^{-j/2},b_2H^{-j/2}]$. Their sum alone exceeds the error
+budget by a factor growing at least linearly with $H$. This argument
+does not bound the number of distinct discarded values or give a
+lower bound on the actual truncation error.
+
+Section~2 gives the general scalar statement. Sections~3 and~4 derive
+the counts and the causal realization from the path reduction proved
+in Appendix~\ref{app:red}. Sections~5 and~6 treat general vanishing
+tolerances and the shapes of the later transitions. Section~7 gives
+a separate finite comparison by integer verification.

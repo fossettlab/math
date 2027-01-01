@@ -1,0 +1,56 @@
+\subsection{The first and third transitions}
+
+For the half sweep, the first plateau is $P_0=1/4$, followed by
+$P_1=7/8$, $P_2=23/24$ and $P_3=47/48$. At the first transition
+put $t=\pi^{-1}\arcsin(\min\{1,1/(2b)\})$. The test in
+\eqref{eq:quadratic} selects the two arcs of length $t$ next to zero
+and one. On $0<v<1/2$, $L_1=(4v-1)_+$, and on $1/2<v<1$ it is one.
+Consequently
+\[
+ F_1(b)=\frac14+t+2(t-1/4)_+^2 .
+\]
+In particular $F_1=7/8$ for $0<b\le1/2$. For large $b$ the excess
+over $1/4$ is asymptotic to $1/(2\pi b)$. This last comparison takes
+the limit in $H$ first. It gives no uniform error estimate for a
+coefficient that grows with $H$.
+
+For general $\alpha$ and $j=3$, only normalized delays $1/4<q<1/2$ contribute, with
+\[
+L_3(q)=
+\begin{cases}
+4q-1 & 1/4<q<1/3,\\
+1-2q & 1/3\le q<1/2,\\
+0 & \text{otherwise}.
+\end{cases}
+\]
+In particular
+\[
+F_3(b)=1-\alpha/12+\alpha\int_{1/4}^{1/2}
+L_3(q)\mathbf 1_{\{\alpha>8b\sin^3(\pi\alpha q)\}}\,dq .
+\]
+
+For $\alpha=1/2$ the previous plateau is $23/24$ and the new one is $47/48$. The level on these paths decreases from $1/(16\sin^3(\pi/8))$ to $1/(4\sqrt2)$. The first plateau applies above the larger $b$ and the second below the smaller $b$, including equality. In between, integrate up to $q_b=(2/\pi)\arcsin((16b)^{-1/3})$. The approach to full delay-line memory is gradual. At each fixed positive polynomial exponent the limiting fraction is still below one.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{half-sweep.pdf}
+\caption{Quadratic phase with $\alpha=1/2$. \textbf{A.} The horizontal segments give $1-P_j$ for $j/2<\kappa<(j+1)/2$. At the vertical lines the fraction depends on $b$. \textbf{B.} The solid line gives $1024F_3(b)$. Points and bars give the finite count $n_H$ or its enclosure for $H=1024$ from Table~\ref{tab:cert}. These finite enclosures give no convergence rate.}
+\label{fig:half}
+\end{figure}
+
+\subsection{Evaluating the curves without quadrature}
+
+For every $j\ge3$ the contributing frequencies satisfy $v\le\alpha/(j-1)<1/2$. Hence the weight decreases throughout this interval. Set $l=1/(j+1)$, $r=1/(j-1)$ and let $u$ be
+\[
+\frac{1}{\pi\alpha}\arcsin\!\left(\min\left\{1,
+\frac{\alpha^{(j-1)/(2j)}}{2b^{1/j}}\right\}\right)
+\]
+clipped to $[l,r]$. Integrating the rising and falling linear parts of $L_j$ gives
+\[
+F_j(b)=
+\begin{cases}
+P_{j-1}+\alpha(j+1)(u-l)^2/2,& u\le 1/j,\\
+P_j-\alpha(j-1)(r-u)^2/2,& u>1/j.
+\end{cases}
+\]
+For $j=3$ and $\alpha=1/2$ this adds $(u-1/4)^2$ to $23/24$ on the first branch, or subtracts $(1/2-u)^2/2$ from $47/48$ on the second. Equation~\eqref{eq:quadratic} also covers the low orders where both arcs of the sine test may be needed.

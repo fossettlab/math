@@ -1,5 +1,5 @@
 name = "StreamingSAR"
-defaultTargets = ["StreamingSAR"]
+defaultTargets = ["StreamingSAR", "Companions"]
 
 [[require]]
 name = "mathlib"
@@ -10,3 +10,53 @@ rev = "v4.31.0"
 name = "StreamingSAR"
 srcDir = "streaming-sar"
 roots = ["Energy", "Windows", "Imaging", "FiniteBound", "Realization", "Coordinates", "SpectralCut", "CutBounds", "FiniteTheorem", "Antipodes", "Agreement"]
+
+[[lean_lib]]
+name = "Companions"
+srcDir = "companions"
+roots = ["Dilation", "Four", "Stationary", "Periodic", "Chirp", "Threshold", "Direct", "Stream", "Delay", "Orbit", "Minima", "Transition", "PathTest", "Interlace", "Assembly", "PathSum", "Replacement", "Reduction", "Sampled", "FourierRows", "Decay", "SmoothFactor", "Nonstationary", "Localization", "CrossGram", "Kernel", "Transport", "Band", "Sweep", "Separation", "Packets", "Cutoff", "Slow", "Endpoint", "Fresnel", "Moments", "Boundary", "Reference", "Paired", "Aliases", "CompactSaddle", "Mass", "SymbolRate", "SampledSymbol", "TapChain", "TapSampling", "Inactive", "ChirpTaps", "Moving", "ActiveAliases", "ChirpSaddle", "ChirpFactors", "QuadraticA2", "ReturnTail", "CutSymbol", "Reflected", "LocalFactor", "GuardedFactors", "LatticeSymbol", "PacketEdit", "PacketExpansion", "QuadraticPacket", "SamplePacket", "WindowMass", "Segments", "TimeGuards", "TimeMass", "FrequencyGrid", "SweepGrid", "Rectangles", "Coverage", "GridCount", "PacketGrid", "GridLimit", "CarrierLimit", "GuardedPackets",
+    "EditBounds", "PhysicalWindow", "ModulatedCut", "FrameLayout", "WindowEdit",
+    "GramTools", "RawFrame", "WindowGram", "GlobalGram", "NodeFactors",
+    "PathRouting", "Exterior", "ColumnEstimate", "GlobalColumns", "PolarAssembly",
+    "FullAssembly", "RankMargin", "QuadraticCut", "PathEntries", "ExteriorCouplings",
+    "CutCounts", "OccupiedBand", "LagModulation", "NormalizedCut", "AppendixA",
+    "PathMinMax", "PathCoordinates", "PathStrong", "PathRecurrence", "PathEnergy",
+    "PathCoercive", "PathPivot", "PathSharp", "PathSingle", "PathGeometry",
+    "PathWeight", "PathRates", "PathRatio", "PathSamples", "TileSpectrum",
+    "WeakEstimate", "SharpSpectrum", "UniformSharp", "PathThreshold", "PathDecision",
+    "SharpCounts", "PathPerturbation", "ReturnRows", "ReturnUpper", "ShortReturn",
+    "ResonantLower", "ReturnData", "ReturnRates", "ReturnTailBound", "SignedResidual",
+    "CorrectedSpectrum", "ReturnDecision", "UniformReturn", "ReturnCounts", "PathBudget",
+    "CountMargins", "SharpCutCounts", "SectionThree",
+    "CountEmbedding", "HankelCount", "CountLengths", "CountRows", "CountIntegrals",
+    "CountTests", "CountTiles", "CountRetained", "CountDeficit", "CountDensity",
+    "CountContinuity", "CountMarginsFixed", "CountCritical", "CountStrong", "CountPlateau",
+    "CountUniform", "SectionFour",
+    "MaskLevel", "MaskBand", "MaskDesign", "MaskCutoff", "MaskSupport",
+    "MaskCorrection", "MaskCancellation", "MaskInterior", "MaskTest", "MaskCost",
+    "MaskExcess", "MaskRanks", "MaskLags", "MaskReturn", "MaskFIR",
+    "MaskTransfer", "MaskError", "MaskGain", "MaskDirect", "MaskHankel",
+    "MaskMargin", "MaskBudget", "MaskCertificate", "SectionFourCorrection",
+    "CausalWeights", "CausalShift", "CausalSupport", "CausalProjection",
+    "CausalSites", "CausalPolynomial", "CausalExtension", "CausalPadding",
+    "CausalSeed", "CausalGram", "CausalPair", "CausalStrict",
+    "CausalRank", "CausalAAK", "CausalGeometric", "CausalIntegral",
+    "CausalRadial", "CausalRadialFIR", "CausalPrefix", "CausalState",
+    "CausalGain", "CausalCoordinates", "CausalMachine", "CausalConversion",
+    "CausalTail", "CausalAccuracy", "SectionFourUpper", "CausalHistory",
+    "CausalEncoder", "CausalLower", "CausalSandwich", "SphereFaces",
+    "SphereParity", "SphereFlip", "SphereLabels", "SphereSubdivision",
+    "SphereCenter", "SphereMesh", "SphereFan", "SphereAxes",
+    "SphereLocal", "SphereObstruction", "SphereSigns", "SphereAntipodes",
+    "CausalFinite", "SectionFourRealization",
+    "ScheduleSeries", "ScheduleCritical", "ScheduleGrid", "ScheduleUniform",
+    "ScheduleLayers", "ScheduleTies", "ScheduleFormula", "SchedulePlateaus",
+    "ScheduleQuadratic", "ScheduleFilter", "ScheduleProcessors", "SectionFive",
+    "ShapeTent", "ShapeSweep", "ShapeChart", "ShapeWeight",
+    "ShapeSecant", "ShapeRatio", "ShapeTies", "ShapeIntegral",
+    "ShapeTriangle", "ShapeLimit", "ShapeSymbols", "ShapeQuadratic",
+    "ShapeIterated", "ShapeOperators", "ShapeProcessors", "ShapeAreas",
+    "ShapeBounds", "ShapeHeights", "ShapeScale", "ShapeLog",
+    "ShapeLogRatio", "ShapeDensity", "ShapeStrip", "ShapeComparison",
+    "ShapeRate", "ShapeLeft", "ShapeCenter", "ShapeVariation",
+    "ShapeBias", "SectionSix"]

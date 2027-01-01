@@ -1,0 +1,10 @@
+A chirp is a signal whose pitch changes over time. To compare incoming
+readings with a chirp, a device can store one reading for each step of the
+chirp. How much memory can it save if it allows some error? We measure
+error by comparing the square roots of two quantities, the total energy
+of the output error and the total energy of the input.
+For a chirp lasting 1,024 steps, we proved that storing 985 complex numbers at
+a time is enough at one accuracy target. When we reduce the allowed
+error ratio by a factor of six, the device needs at least 999.
+So a designer who tightens this limit must budget for at least
+14 extra storage slots.
