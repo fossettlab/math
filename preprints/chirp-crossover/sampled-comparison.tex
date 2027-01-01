@@ -1,0 +1,484 @@
+\newpart{From the sampled taps to a contour}\label{app:poisson}
+We prove the comparison in section~\ref{transfer}. Throughout
+$0<\alpha<1$ is fixed and $H/(j^3\log j)\to c\in(0,\infty)$.
+The physical cut has entries $h_{r+m+1}$, where
+$h_l=H^{-1/2}e^{\mi\pi\alpha l^2/H}$ for $1\le l\le H$ and zero
+thereafter. Reversing the rows gives
+$e^{\mi\pi\alpha H}e^{-2\pi\mi\alpha n}\mathcal A_{nm}e^{2\pi\mi\alpha m}$.
+In particular the diagonal uses lag $H$.
+
+\topic{Scales}Put $\omega=2\pi\alpha$, $L=\sqrt H/j$, $T=H/j$,
+$\Lambda=H/j^3$ and $d(X)=\log(2\pi\sqrt\alpha X)$, so $d=d(L)$.
+Set $N_0=\lfloor8Dj/9\rfloor$ and define $U_0>0$ by
+$\alpha U_0^2/2=N_0+3/8$. Thus $U_0\sim4L/3$.
+We use the radius $e^{-\lambda_0}$ with
+$x_0=d(U_0)/U_0$, $\lambda_0=x_0/\sqrt H\sim3jd/(4H)$.
+Write
+\[
+ a(z)=H^{-1/2}\sum_{n=0}^{H-1}e^{\mi\omega n^2/(2H)}z^n,\quad
+ z=e^{-\lambda-2\pi\mi v}=e^{-\xi/\sqrt H},\quad |v|\le1/2.
+\]
+There are no zeros at $|z|\le e^{-1}$ by geometric summation.
+For $0.55jd/H\le\lambda\le1$, uniformly in $v$, we have
+\[
+ a(z)=I(\xi)+F(\xi)-1/\xi+O(H^{-3/2}),\qquad
+ F(\xi)=\frac{1}{\sqrt H(1-e^{-\xi/\sqrt H})},                 \tag{16}
+\]
+where $I(\xi)=\int_0^\infty e^{\mi\omega t^2/2-\xi t}\dd t$.
+
+\topic{Aliases}Insert a smooth cutoff in $y=n/H$ equal to one
+through $1/8$ and zero from $1/4$. The sample and zero-alias tail losses together are at most
+$(\sqrt H+1/(\lambda\sqrt H))e^{-0.55jd/8}$ by damping, uniformly
+through $|v|=1/2$. This beats every power of $H^{-1}$. Apply symmetric Fourier summation to the periodized
+half-line function on mesh $1/H$, restoring the missing half
+sample at zero. The zero alias is $I$ after scaling. For $k\ne0$
+the exponent derivative is $H b_k$ with
+$b_k=-\lambda+2\pi\mi(\alpha y-v-k)$. Since $\alpha<1$ gives
+$|\alpha y-v|\le3/4$ on the support, $|b_k|\gtrsim|k|$.
+Twice integrating by parts gives
+$-H^{-1/2}/b_k(0)+O(H^{-3/2}|k|^{-2})$ since $b_k'$ is constant
+and cutoff derivatives are bounded. For $w=\xi/\sqrt H$, the terms
+$(w\pm2\pi\mi k)^{-1}$ pair to $2w/(w^2+4\pi^2 k^2)=O(k^{-2})$ uniformly. The leading terms and the
+half sample sum to $F-1/\xi$ by the same formula for the pure
+decaying exponential. This proves (16).
+
+\newpart{Possible zeros and the compact remainder}\label{app:sectors}
+Write $\xi=x+\mi\omega X$ with real $x,X$. On the strip,
+$|\xi|\le\sqrt{1+\pi^2}\sqrt H$. Rotating the integral
+for $I$ through $\pi/4$ continues it to an entire function. For
+$x>0$, damping controls a small arc next to the real ray and
+Gaussian decay controls the rest. Integration by parts gives
+$\mi\omega I'=1-\xi I$. In particular all zeros of $I$ are simple.
+
+\topic{Compact sets}For fixed $R$, (16) differs from $I$ by
+$O_R(H^{-1/2})$ on $|\xi|\le R$ in the indicated strip. Use a
+slightly larger circle avoiding zeros. Small disjoint disks around
+its finitely many zeros in the open right half-plane are eventually
+inside the strip, and each contains one zero of $a(e^{-\xi/\sqrt H})$
+by Rouch\'e. Near any zero on the imaginary axis the modulus of
+$I$ is bounded below by a positive constant times the distance
+to that zero. Thus for $x\ge x_0$ the lower bound is at least
+$c_R x_0$. The perturbation $O_R(H^{-1/2})=o_R(x_0)$ cannot
+cancel it. Off these
+neighborhoods use compactness. Thus any fixed compact set
+contributes $O_R(1)$ zeros with multiplicity and on its part of
+$x=x_0$ we have $|a|\gtrsim_R x_0$. This argument needs no winding
+number or nonvanishing assertion for the Fresnel integral on the axis.
+
+\topic{Large arguments}On the strip, $|F|\asymp1/|\xi|$ by the
+removable limit of $w/(1-e^{-w})$ at zero and $|\Im w|\le\pi$
+for $w=\xi/\sqrt H$. If $\omega X\le2x$, then
+$I=1/\xi+O(|\xi|^{-3})$. Use the real ray for $X\ge0$ and the
+rotated ray otherwise, expanding the quadratic factor with error
+$O(t^2)$. This excludes $|a|\le H^{-1}$ for large $|\xi|$.
+In the other sector, complete the Gaussian on the whole rotated
+line to obtain
+\[
+ I(\xi)=S(\xi)-I(-\xi),\qquad
+ S(\xi)=\alpha^{-1/2}\exp\big(\mi\pi/4+\mi\xi^2/(2\omega)\big).
+\]
+Here $\Re(-\xi e^{\mi\pi/4})\gtrsim|\xi|$. Expanding through
+degree two on the rotated ray with remainder $O(t^4)$ gives
+\[
+          -I(-\xi)=1/\xi+\mi\omega/\xi^3+O(|\xi|^{-5}).        \tag{17}
+\]
+
+\newpart{Alignment and exhaustion of the large zeros}\label{app:align}
+For $x_0\le x\le\sqrt H$ suppose $|a|\le H^{-1}$ and $|\xi|$ is large.
+By (16)--(17), $|S|\asymp1/X$, so $xX=d(X)+O(1)$. In particular
+$X<2U_0$ eventually, since $x_0 X-d(X)$ increases to the right
+of $2U_0$ and is already unbounded there as $j\to\infty$.
+We may thus expand $F-1/\xi$ as $1/(2\sqrt H)+O(|\xi|/H)$.
+It follows that
+\[
+ \mi\omega X(a-S)=1+\frac{\mi x}{\omega X}
+           +\frac{\mi\omega X}{2\sqrt H}+O(X^{-2}+X^2/H).
+\]
+Both explicit corrections are imaginary. Taking modulus and
+argument, using $X/H=O(X^{-2}+X^2/H)$ and
+$\arg(\mi\omega X S)=3\pi/4+x^2/(2\omega)-\pi\alpha X^2$
+modulo $2\pi$, gives
+\begin{align*}
+ xX &= d(X)+O(X^{-2}+X^2/H),\\
+ \operatorname{dist}(\alpha X^2/2+1/8,\bbZ)
+     &= O((1+d(X))^2/X^2+X/\sqrt H).                           \tag{18}
+\end{align*}
+
+\topic{The contour}For $x=x_0$ the first relation forces
+$X\ge U_0/2$. Indeed $d(X)-x_0 X$ is concave and large at both
+ends of $[X_*,U_0/2]$. For the constant $K_0$ in
+$|xX-d(X)|\le K_0$, fix $X_*$ with $d(X_*)>K_0+1$ and enlarge
+the compact radius to cover smaller $X$ in this sector. Then take
+$j$ large with $x_0X_*<1$, $d(U_0)/2-\log2>K_0$ and $d(U_0)\ge4$. On $[U_0/2,2U_0]$
+its derivative is at most $-d(U_0)/(2U_0)$ eventually. Since
+$U_0^4/H=O(\Lambda/j)=o(1)$, the error in the first relation
+is $o(d(U_0)/U_0^2)$. Hence $X=U_0+o(1/U_0)$, impossible by
+the second relation since $\alpha U_0^2/2+1/8=N_0+1/2$.
+This proves $\min_{|z|=e^{-\lambda_0}}|a(z)|>H^{-1}$.
+
+\topic{Inside}For $x\ge x_0$ the same derivative bound gives
+$X\le U_0+o(1/U_0)$ whenever $X\ge U_0$. Thus the nearest
+integer $i$ in (18) is at most $N_0$. Put
+$X_i^2=2(i-1/8)/\alpha$, $X_i>0$, $d_i=d(X_i)$, $r_i=X_i/\sqrt H$.
+Then $X_i|X-X_i|=O((1+d_i)^2/X_i^2+r_i)$. Substitution into
+the first relation yields
+$|X_i(\xi-\mi\omega X_i)-d_i|=O((1+d_i)^2/X_i^2+r_i)$.
+This localizes every large zero, up to a bounded compact remainder.
+
+\topic{Order of choices}First fix $k_0$ large enough for the
+estimates of Appendix~\ref{app:roots}, including $d_i>2$ for
+$i>k_0$. Next choose a fixed compact radius $R$ sufficiently large.
+In the only remaining sector $\omega X>2x$, hence
+$|\xi|\le\sqrt5\,\omega X/2$. Require $2\alpha R^2/(5\omega^2)>k_0+2$.
+For $|\xi|>R$ the label then exceeds $k_0$. Increase $R$ so the
+localization error above puts each such zero inside its unit
+$w$-disk for all sufficiently large $j$, using $X\le2U_0=o(\sqrt H)$.
+
+\newpart{One pole per large label}\label{app:roots}
+For a sufficiently large fixed $k_0$ and $k_0<i\le N_0$
+set $X=X_i$, $r=r_i$, and $\xi=\mi\omega X+w/X$ on
+$|w-d_i|\le1$. These disks lie in the strip of (16), since
+$(d_i-1)/X_i$ is decreasing there and its last value is
+asymptotic to $3d/(4L)$, hence eventually above $0.55d/L$. They are disjoint by
+$\omega(X_{i+1}-X_i)\sim2\pi/X_i$. Equations (16)--(17) give
+\begin{align*}
+ \mi\omega X a(z)
+ &=1+\mi\left(\frac{w-1}{\omega X^2}+\frac{\omega r}{2}\right)
+ -\exp\left(d_i-w+\frac{\mi w^2}{2\omega X^2}\right)\\
+ &\hspace{28mm}+O((1+d_i)^2/X^4+r^2).                         \tag{19}
+\end{align*}
+Indeed $\mi\omega X/\xi=1+\mi w/(\omega X^2)+O((1+d_i)^2/X^4)$.
+The second endpoint term gives $-\mi/(\omega X^2)$ to this accuracy,
+and $\alpha X^2/2=i-1/8$ fixes the minus sign of the exponential.
+
+Rouch\'e against $1-e^{d_i-w}$ on radii $1$ and $1/10$ gives a
+single simple zero $w_i$. Put $u=w_i-d_i$. Substitution into
+(19) gives $|1-e^{-u}|=O((1+d_i)^2/X^2+r)$. Since $|u|<1/10$,
+\[
+ |1-e^{-u}|\ge |u|-\tfrac12 e^{1/10}|u|^2\ge0.94|u|.
+\]
+Thus $u=O((1+d_i)^2/X^2+r)$. Take the logarithm near one in
+(19) and insert this estimate
+in the corrections. Then
+\begin{align*}
+ w_i &=d_i+\mi\left(\frac{d_i^2/2-d_i+1}{\omega X^2}
+                      -\frac{\omega r}{2}\right)\\
+     &\quad+O((1+d_i)^3/X^4+r^2+(1+d_i)r/X^2).                \tag{20}
+\end{align*}
+For $z_i=e^{-\lambda_i-\mi\theta_i}$ this gives $H\lambda_i=\Re w_i/r$.
+In particular $\Re w_i=d_i+O(X^{-2}+r^2)$. The main depth
+$\sqrt H\,d(X)/X$ decreases by order $\sqrt H\,d_i/X_i^3$ per
+label by differentiation. The error divided by this decrement
+is $O(1/d_i+X_i^4/(H d_i))$, arbitrarily small by increasing
+$k_0$, then $j$. The same estimate covers the half-step from
+$X_{N_0}$ to $U_0$. Thus all listed poles are inside, with
+strictly decreasing depths. The angular gaps are comparable to
+$|X_i-X_k|/\sqrt H$ since $|\Im w_i|<1/10$. By
+Appendices~\ref{app:sectors}--\ref{app:align} only unlisted poles
+inside $|\xi|\le R$ remain within the circle. Their total multiplicity
+is bounded.
+
+\newpart{Residues and control of the geometric columns}\label{app:res}
+For $1-H\le l\le H-1$ the entries of $\mathcal A^{-1}$ at lag
+$l$ are the small-circle integrals of $z^{-l-1}/a(z)$ with
+measure $\dd z/(2\pi\mi)$, zero for $l<0$. Enlarge to the
+circle of Appendix~\ref{app:poisson}, subtracting all crossed
+residues. Multiply by $v_j$, then reverse the rows. At indices
+$n,m$ the exponent is $-H+n+m$ even when $l<0$.
+The outer contribution has norm at most $H^2 v_j e^{H\lambda_0}$.
+It is smaller than any power of $H^{-1}$ since
+$\log v_j=-jd-\frac12\log\alpha+O(1/j)$. A pole of order $p$
+contributes rank at most $p$ by polynomial expansion in $n+m$
+through degree $p-1$ times a geometric factor.
+
+Thus up to vanishing norm and bounded rank, the matrix is minus
+the first $H$ rows and columns of $V\diag(a_i)V^t$ where
+\[
+ V_{ni}=\sqrt{\delta_i}\,z_i^n,\qquad
+ \delta_i=1-|z_i|^2,\qquad
+ a_i=\frac{v_j z_i^{-H}}{a'(z_i)\delta_i}.
+\]
+Use $n\ge0$ and the listed poles only. The transpose is ordinary.
+Cauchy's derivative estimate in (19) gives
+$z_i a'(z_i)=-\sqrt H/(\mi\omega)\,(1+O((1+d_i)^2/X_i^2+r_i))$.
+Since $\delta_i\asymp d_i/(X_i\sqrt H)$, for fixed $C_2$
+\[
+       H^{-C_2}\le |a_i|e^{jd-H\lambda_i}\le H^{C_2}.
+\]
+
+\topic{Gram bound}Let $B_k(z)=(z-z_k)/(1-\bar z_k z)$.
+For $G=V^*V$ the normalized Cauchy determinant gives
+$(G^{-1})_{ii}=\prod_{k\ne i}|B_k(z_i)|^{-2}$. Its logarithm
+is the sum of $\log(1+\delta_i\delta_k/|z_i-z_k|^2)$.
+For $X_i/2\le X_k\le2X_i$ this costs at most
+$\sum_{n\ge1}2\log(1+c' d_i^2/n^2)=O(d_i)$ by integral comparison.
+A remaining shell $X_k\asymp Y$ has $O(Y^2)$ labels, costing
+$O(d_i(1+d(Y))Y/(X_i\max(X_i,Y)^2))$ by angular separation.
+Dyadic summation costs $O(d_i^2/X_i^2)$. Thus
+$\|G^{-1}\|\le\tr G^{-1}\le H^{2C_1}$ for fixed $C_1$.
+Both constants are independent of the central window.
+
+\newpart{The central scale and phase}\label{app:window}
+Take $p_i=i-\nu_{\rm raw}$, $t_i=p_i/D$ and
+$|t_i|\le C+1$ for any fixed $C>8$. Write $O_*(j^{-k})$
+for a bound $O((\log j)^b/j^k)$ with some fixed $b$. Appendix~\ref{app:quant} gives explicit powers. Define
+\[
+ \gamma=\frac{d^2/2-d+1}{\omega\Lambda}-\frac{\omega}{2},
+ \qquad \Omega=-\mi\exp\big(\mi(\omega T-2\pi j\nu_{\rm raw}+\gamma)\big).
+\]
+We claim
+\[
+ a_i=\Omega\,\frac{e^d}{2d}
+        \exp\big(-(d-1)t_i-\mi\pi p_i^2/D\big)
+        (1+O_*(j^{-1})).                                       \tag{21}
+\]
+Here $X_i^2=L^2(1+2t_i/j)$ and $r_i=j^{-1}\sqrt{1+2t_i/j}$,
+so $d_i=d+\frac12\log(1+2t_i/j)$. The remainder in (20) is
+$O_*(j^{-2})$ since $L^2=j\Lambda$. Consequently
+\[
+  \frac{w_i}{r_i}=jd-(d-1)t_i+\mi\gamma+O_*(j^{-1}).
+\]
+The coefficient $d-1$ comes from expanding \emph{both} $d_i$
+and $1/r_i$. The angular part of $z_i^{-H}$ also uses
+\[
+ \omega\sqrt H X_i=\omega T+2\pi j p_i-\pi p_i^2/D+O_C(D/j).
+\]
+Since $i,j$ are integers, $e^{2\pi\mi j p_i}$ is independent
+of $i$. The common phase $\gamma$ may grow, so it must be kept
+until the common factor is extracted.
+
+Finally $z_i=1+O(1/j)$ and
+$\delta_i=(2d/T)(1+O_*(j^{-1}))$ on this window. Combine
+the derivative estimate of Appendix~\ref{app:res} with
+$v_j=\alpha^{-1/2}e^{-jd}(1+O(1/j))$ and
+$\omega T/\sqrt{\alpha H}=e^d$ to obtain (21).
+
+\topic{Choosing the window}With $C_1,C_2$ already fixed for the entire list,
+choose $C>8$ with $C/7>2C_1+C_2+10$.
+Split the labels in order into $E$, $J$ and the late tail
+according as $t_i<-C$, $|t_i|\le C$ or $t_i>C$.
+At the first and last boundaries the rounding cost in depth
+is $O(d/D)=O(1)$. Since $d/\log H\to1/6$, depth monotonicity
+and the prefactor bounds give
+\[
+ \sum_{t_i>C}|a_i|\le H^{1+C_2-C/7}=o(1),\qquad
+ H^{2C_1}\max_{i\in E}|a_i|^{-1}\le H^{2C_1+C_2-C/7}=o(1).
+\]
+
+\newpart{Removing the early coefficients after inversion}\label{app:early}
+The late tail costs $o(1)$ in norm since each geometric column
+has unit norm. Use the thin QR factorization $V=QR$ on the remaining
+$E,J$ in order, with positive diagonal. The Gram lower bound
+still holds by restriction, so $\|R^{-1}\|\le H^{C_1}$.
+Write $P_H$ for restriction to the first $H$ rows. The omitted
+part of $Q=VR^{-1}$ has norm at most
+$\eta=H^{C_1+1/2}e^{-H\lambda_0}=o(1)$ by summing squared column
+tails of $V$. Consequently for $Q_H=P_H Q$ and
+$M=R\diag(a_i)R^t$,
+\[
+ (1-\eta^2)\sigma_\ell(M)\le
+ \sigma_\ell(Q_H M Q_H^t)\le\sigma_\ell(M)
+ \quad(1\le\ell\le |E|+|J|).
+\]
+For the lower bound multiply back by a left inverse and its
+transpose. The remaining $H-|E|-|J|$ values of $Q_H M Q_H^t$
+are zero. This multiplicative step avoids an additive error
+proportional to the largest residue.
+
+\topic{An inverse with a small additive error}The square matrix
+$M$ is invertible. In
+\[
+                 M^{-1}=R^{-t}\diag(1/a_i)R^{-1}
+\]
+set the early reciprocals to zero. The resulting norm error
+is at most $H^{2C_1}\max_E |a_i|^{-1}=o(1)$. Since $R^{-1}$
+is upper triangular, the result is exactly
+\[
+             0_E\oplus M_J^{-1},\qquad
+             M_J=R_{JJ}\diag(a_i:i\in J)R_{JJ}^t .
+\]
+Here $R_{JJ}$ retains the projection off the entire early span.
+
+At a positive threshold $b$, counting $\sigma(M)\ge b$ amounts
+to counting $\sigma(M^{-1})\le1/b$. The zero block contributes
+$|E|$ to this latter count. For $b$ in a compact subinterval of
+$(0,\infty)$ all the norm errors and the truncation loss above
+give vanishing changes of log threshold by the singular-value
+perturbation bound. The unlisted poles cost $O(1)$ counts by rank
+interlacing. Enlarging the log allowance absorbs strict inequalities
+at either side. Thus for $b=e^{-s}$ the sampled lower count is
+bracketed, up to $O(1)$, by
+\[
+                   |E|+\#\{\ell:\sigma_\ell(M_J)\ge b e^{\pm o(1)}\}.
+\]
+It remains to compare $M_J$ to $K$ with relative accuracy.
+
+\newpart{Ordered QR with its complex phases}\label{app:QR}
+For $i,l\in J$, $i\le l$, put $r=l-i$, $\beta_0=d/\pi$.
+With products starting at the first listed pole,
+\[
+ R_{il}=P_i\,G_{il}\prod_{k<i}\frac{B_k(z_l)}{B_k(z_i)},\qquad
+ P_i=\prod_{k<i}|B_k(z_i)|,\quad
+ G_{il}=\frac{\sqrt{\delta_i\delta_l}}{1-\bar z_i z_l}.         \tag{22}
+\]
+Indeed $G_{lm}-G_{lk}G_{km}=G_{lm}\overline{B_k(z_l)}B_k(z_m)$.
+Iterate the scalar Schur complement, carrying the previous diagonal
+factors on the two sides, and normalize the residual row at $i$.
+
+\topic{Local approximation}Use $\zeta_i=\lambda_i+\mi\theta_i$.
+For $|x-i|\le2c_0 L^2$ and sufficiently small fixed $0<c_0(\alpha)<\alpha/4$, write
+$X(x)^2=2(x-1/8)/\alpha$, $r(x)=X(x)/\sqrt H$, $d_x=d(X(x))$.
+By (20) a smooth approximation to $T\zeta_x$ at integer $x$ is
+\[
+ Y(x)=\mi\omega T r(x)+\frac{L}{X(x)}
+ \left[d_x+\mi\left(\frac{d_x^2/2-d_x+1}{\omega X(x)^2}
+                           -\frac{\omega r(x)}{2}\right)\right].
+\]
+Its error is $O_*(j^{-2})$, as $X(x)\asymp L$. Direct
+differentiation gives $Y'=2\pi\mi L/X(x)+O(d/L^2)$.
+For $k=i-n$, $1\le n\le c_0L^2$, $0\le h\le r$,
+put $A=Y(i+h)-Y(k)$, $b=2\Re Y(k)$. Since $r=O(\log j)$,
+\begin{align*}
+ A &=2\pi\mi(n+h)+O((n+h)(n+\log j)/L^2),\\
+ A'&=2\pi\mi+O((\log j)/L^2),\qquad
+ b=2d+O(d(n+\log j)/L^2).
+\end{align*}
+The prime here means differentiation in $h$. In particular
+$|A|\asymp n+h$ and $|A+b|\asymp n+h+d$. For the approximating
+poles $z(x)=e^{-Y(x)/T}$, the Blaschke factor has exact form
+\[
+        -z(k)\,\frac A{A+b}\frac{f_0(A/T)}{f_0((A+b)/T)},
+               \qquad f_0(w)=(1-e^{-w})/w .
+\]
+
+\newpart{Summing the complex errors}\label{app:complex}
+The logarithmic derivative of the last quotient is $O(1/T)$ by
+analyticity at zero. For the middle quotient it is $A'b/[A(A+b)]$.
+Replacing $A,A',b$ by $2\pi\mi(n+h),2\pi\mi,2d$ changes the latter
+by at most
+\[
+             O\left(\frac{d(n+\log j)}{L^2 n(n+d)}\right).
+\]
+Here we decreased $n+h$ to $n$ in the denominator since $h\ge0$.
+Integrate from $0$ to $r$ and sum through $c_0L^2$. The total
+is $O_*(1/j)$ since $L^2=j\Lambda$ and $L^2/T=1/j$.
+Moving the two endpoints and $k$ back to actual poles costs
+$O_*(j^{-2})$ per factor in the logarithmic ratio. Indeed each
+logarithmic derivative in the scaled variables is bounded by a
+constant by the same denominator bounds. Exponentiation gives
+the product of $b_{n+r}/b_n$, $b_n=-n/(n-\mi\beta_0)$, within
+relative $O_*(1/j)$ for these factors. This uses only integrals
+along each path, with no global branch choice.
+
+\topic{The remaining predecessors}Along the chord from $z_i$ to
+$z_l$, both $|z-z_k|$ and $|1-\bar z_k z|$ are $\gtrsim L/\sqrt H$
+for $i-k>c_0 L^2$, by angular separation and the $O(r/T)$ chord
+length. Thus
+\[
+ \left|\frac{B_k'(z)}{B_k(z)}\right|
+       =\frac{\delta_k}{|z-z_k|\,|1-\bar z_k z|}
+       \lesssim\frac{H\delta_k}{L^2}.
+\]
+Since $\sum_{k<i}\delta_k=O(dL/\sqrt H)$ by summation in $X_k$,
+the far change is $O(rd/L^2)$. The model tail has the same
+bound by summing $O(rd/n^2)$. The infinite product telescopes to
+$(-1)^r/\prod_{n=1}^r b_n$. Hence uniformly on the window,
+\[
+ \prod_{k<i}\frac{B_k(z_l)}{B_k(z_i)}
+     =\left(\prod_{n=1}^r(1-\mi\beta_0/n)\right)(1+O_*(j^{-1})).
+\]
+The orientation is fixed by $z_i=e^{-\lambda_i-\mi\theta_i}$.
+Reversing it in the product alone would conjugate a factor
+without changing the quadratic phase in (21).
+
+\newpart{Relative accuracy and the comparison}\label{app:rel}
+By the disk identity in Appendix~\ref{app:res}, for $k=i-n$ in
+the local range,
+\[
+ |B_k(z_i)|^{-2}-1
+ =\frac{\beta_0^2}{n^2}
+  \left(1+O\left(\frac{n+\log j}{L^2}+\frac1j\right)\right).
+\]
+Indeed $T\delta_k=2d(1+O((n+\log j)/L^2+1/j))$, with the same
+bound for $i$, and $T|z_i-z_k|$ equals $2\pi n$ to this relative
+accuracy by Appendix~\ref{app:QR}. Taking logs of one plus this
+term weights the error by $O(\min(1,d^2/n^2))$, for total
+$O_*(1/j)$. Both the far sum and the model tail cost
+$O(d^2/L^2)$ by the preceding separation and radial sum.
+The product for $\sinh$ therefore gives
+\[
+ P_i=\sqrt{d/\sinh d}\,(1+O_*(1/j)).
+\]
+Also $G_{il}=d/(d+\mi\pi r)\,(1+O_*(1/j))$ by the same estimates.
+The entry in (22) after removing $\sqrt{d/\sinh d}$ is thus,
+within relative $O_*(1/j)$,
+\[
+      \frac{d}{d+\mi\pi r}\prod_{n=1}^r(1-\mi\beta_0/n)
+           =\frac{(-\mi\beta_0)_r}{r!}=U_{il},
+\]
+where the factorial in parentheses is rising.
+
+\topic{Conditioning}Absorb the square roots near one of the
+relative factors in (21) into the corresponding columns.
+Write the resulting scaled triangular block as $U+E_0$.
+Since $\|U^{\pm1}\|\le e^{d/2}$, each entry error is at most
+$e^{d/2}O_*(1/j)$. The Frobenius estimate costs another
+$|J|=O(\log j)$, so $\|E_0 U^{-1}\|=e^d O_*(1/j)=o(1)$
+because $e^d=O(\sqrt{j\log j})$. After translating labels by
+$\lfloor\nu_{\rm raw}\rfloor$, we have
+\[
+ M_J=\frac{\Omega}{1-e^{-2d}}\,
+           (I+E_0 U^{-1})K(I+E_0 U^{-1})^t .
+\]
+Both outside matrices and their inverses have norm $1+o(1)$.
+Every singular value is thus compared multiplicatively even
+when the diagonal itself is badly scaled. Since
+$|E|+|J|/2=\nu_{\rm raw}+O(1)$ by consecutive labeling, this
+proves the comparison of section~\ref{transfer}. \hfill$\square$
+
+\newpart{Finite checks on the original taps}\label{app:finite}
+These are synthetic examples at fixed $H$. For each sweep we used
+the actual polynomial $\sqrt H\,a(z)$ and a smaller diagnostic
+window $C=3$. Here $0.57<D<2.55$, and $N_0=\lfloor8Dj/9\rfloor$
+determines both $U_0$ and the contour.
+The columns on the right count singular values of $\mathcal A$
+at most $v_j e^s$.
+\begin{center}
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$\alpha$ & $j$ & $H$ & $|J|$ & $s=-1$ & $-1/2$ & $0$ & $1/2$ & $1$\\
+\midrule
+$1/3$&28&73149&7&15&15&15&15&16\\
+$1/2$&31&102302&10&26&26&26&27&27\\
+$4/5$&24&43934&15&29&29&30&31&31\\
+$1/3$&32&56783&4&9&9&9&9&9\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{Two calculations}A ball enclosure of the contour winding
+and strictly radially ordered Rouch\'e disks accounted for every interior pole.
+The first calculation used the finite geometric Gram and a
+Hermitian inertia test on all the residues. The second passed
+to infinite columns, bounded both discarded blocks, formed the
+ordered products (22) and tested the small projected matrix by
+direct Hermitian dilation. Both calculations share the contour
+and pole enclosures. The numerical eigenvectors only propose a
+basis. Strict diagonal dominance after congruence in ball arithmetic
+determines the signs. Both brackets reduced to the displayed
+integers in every case, conditional on the implementations.
+
+\topic{Stress tests}Omitting the projection changes two counts.
+For example, in the first row at $s=1/2$ it gives 16 instead of 15.
+Replacing the projected block by $K$ happens to preserve all
+twenty counts above. A search at steps of $1/64$ inside $(-1,1)$
+separates them. In the first three rows respectively, at
+$s=34/64,8/64,-26/64$ the original counts are $16,27,30$ and
+$|E|$ plus the ideal counts are $15,26,29$. These were selected
+discrepancies. They illustrate why a finite identity cannot be
+inferred from the limiting comparison.
+
+\topic{Reproduction}The script \file{check\_sampled\_comparison.py}
+reproduces these cases and the finer search. The finite bounds
+are given in \file{METHODS.md}. These examples give no
+onset estimate or convergence rate.

@@ -1,0 +1,1038 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{fossett}
+\newcommand{\dd}{\,d}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\mi}{\mathrm i}
+\newcommand{\bbR}{\mathbb R}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\bbC}{\mathbb C}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\newpart}[1]{\clearpage\section{#1}}
+\newcommand{\topic}[1]{\par\medskip\noindent{\bfseries\color{ink}#1.}\enspace}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2.2pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\begin{document}
+\studytitle{RESEARCH PREPRINT \quad / \quad SAMPLED CHIRPS}{DECEMBER 2026}
+{The finite-ratio crossover for a sampled chirp}{The finite-ratio crossover for a sampled chirp}
+\plainlanguage{A chirp is a signal whose frequency changes over time.
+How much does a small change in the error tolerance change the
+number of signal modes we need to keep? We studied this question as
+the recording length and the transition order grow together. The
+calculation predicts a rounded peak in sensitivity. It shrinks as
+the recording gets shorter relative to the order. Below a critical
+length scale the peak disappears. The proof explains why different
+frequency bands cannot shift the peak independently.}
+
+\noindent
+For a fixed sweep fraction $0<\alpha<1$ let $H\sim c j^3\log j$
+as the order $j$ tends to infinity, with $0<c<\infty$. Define
+\[
+ g=\frac1{2\alpha c},\qquad q=\frac{2g}{\pi^2},\qquad
+ \boxed{\displaystyle \rho_g(s)=\big(1-\sqrt{s^2+q}\big)_+.}\tag{1}
+\]
+Here $s$ is the logarithm of the threshold multiplier. The candidate
+density $\rho_g$ is the horizontal width of a diagonal slice of
+\[
+ \mathcal E_g=\{(u,v)\in(0,1)^2:uv>q/4,\quad (1-u)(1-v)>q/4\}.\tag{2}
+\]
+
+\noindent\includegraphics[width=\linewidth]{geometry.pdf}
+\par\noindent{\small\color{ink}
+At $g=1$, the marked segment has horizontal width $0.448$ to three
+decimals. This gives the height at $s=u-v=0.32$. The dashed triangle
+is the $g\downarrow0$ limit after $D\to\infty$. Both panels plot formulas.}
+
+\topic{Scope}Section~\ref{transfer} gives the sampled count.
+Appendices~\ref{app:poisson}--\ref{app:rel} derive its matrix comparison
+directly from the taps. Independent human
+review and formal verification remain open.
+
+\newgeometry{hmargin=1.23in,vmargin=1.05in,headheight=15pt}
+\linespread{1.17}\selectfont
+\section{The matrix and the assertion}\label{part2}
+Let $D\to\infty$ be real, $d/D\to g\in(0,\infty)$ and $q=2g/\pi^2$. On consecutive
+integer labels $J=\{n:|n-\nu|\le CD\}$ take any fixed $C>8$
+and any bounded sequence of real centers $\nu=\nu_D$. Thus $d\to\infty$.
+The common cutoff $C>8$ leaves room for Appendix~\ref{app:boundary}.
+Constants may absorb $e^{O(C)}$ at fixed $C$.
+Let $N=\diag(n)$,
+$W e_n=e_{n+1}$ with truncation, $Z=W^t$, and
+\[
+ f(z)=(1-z)^{\mi d/\pi},\qquad U=f(Z),\qquad
+ K=U A_{\rm diag} U^t ,
+\]
+where $A_{\rm diag}=\diag(A_n)$ and
+\[
+ A_n=\exp\!\left[-\frac{(d-1)(n-\nu)}{D}
+                 -\frac{\mi\pi(n-\nu)^2}{D}\right].
+\]
+The power uses the analytic logarithm zero at $z=0$. The series
+terminates on the shift. Superscript $t$ denotes ordinary transpose,
+a bar denotes coefficient conjugation and $*$ denotes adjoint.
+The distinction between $d-1$ and $d$ matters.
+
+\begin{theorem}[Proposed reduced law]
+For every continuous compactly supported $\psi$ on $\bbR$,
+\[
+ D^{-1}\sum_{\ell=1}^{|J|}\psi(-\log\sigma_\ell(K))
+ \ \longrightarrow\ \int_{\bbR}\psi(s)\rho_g(s)\dd s .
+\]
+For every subsequential strong symbol of $(1+K^*K)^{-1}$ defined in
+section~\ref{part3}, let $u$ be angle and $p$ frequency. Set
+$P=p+g\cot(\pi u)/(2\pi)$ and $v=\{u+P\}$, the fractional part.
+Where the symbol lies strictly between zero and one, we have
+$u+P=v$ almost everywhere. This sector in $(u,v)$ is $\mathcal E_g$
+up to null sets. Its gain has continuous version $\log\sigma=v-u$.
+\end{theorem}
+
+\topic{Row endpoints}If $q<1$, set $r=\sqrt{1-q}$. Exactly the rows
+$(1-r)/2<u<(1+r)/2$ have positive length in this representative, with
+\[
+                \frac{q}{4u}<v<1-\frac{q}{4(1-u)} .
+\]
+If $q\ge1$, the occupied set is empty up to null sets. An arbitrary
+measurable version of the offset vanishes almost everywhere on the
+occupied rows. Its continuous version vanishes on every such row.
+This distinction is necessary since changing one row does not affect
+a two-dimensional integral.
+
+\topic{Proof strategy}A bounded block of the graph projection records
+all singular values. Shifts show that at each real momentum its mixed
+part lies between two continuous endpoints. An exact interpolation
+identity turns those endpoints into boundary values of an entire
+function. Counting the zeros of one minus its square leaves room for
+at most one mixed interval. Reflection fixes the offset on this
+interval, and the remaining zeros determine its shape.
+
+\newpart{A bounded observable on the whole frequency range}\label{part3}
+In the Fourier convention $e^{2\pi\mi nu}$ the shift $W$ is compressed
+multiplication by $e^{2\pi\mi u}$. For analytic multipliers in $Z$
+compression commutes with products since any label lost below the
+interval cannot return. The analogous statement holds for $W$.
+In particular $U^{-1}=\bar U$ and $\|U^{\pm1}\|\le e^{d/2}$ by
+the argument bound $|\arg(1-z)|<\pi/2$ in the disk.
+
+Let $\Pi$ be the orthogonal projection onto the graph of $K$, and
+let $K=S_L\Sigma S_R^*$ be a singular decomposition. Then
+\[
+ X_D=\Pi_{11}=(1+K^*K)^{-1},\quad
+ \Pi_{21}=KX_D,\quad \Pi_{22}=1-\bar X_D .
+\]
+The last identity uses $K^t=K$. For real continuous compactly
+supported $b$ on $(0,\infty)$ write
+$F_b=S_R b(\Sigma)S_R^*$ and $H_b=S_L b(\Sigma)S_R^*$.
+Then $F_b$ is a continuous function of $X_D$ vanishing at both
+endpoints of $[0,1]$, and $H_b=\Pi_{21}F_{(1+\sigma^2)b/\sigma}$.
+
+\topic{Trace convention}Write $B\simeq B'$ for
+$\|B-B'\|_{\HS}/\sqrt D\to0$. Quantize $e^{2\pi\mi ku}a(p)$ by
+$W^k a(N/D)$, using adjoints for negative powers, with $a$
+continuous. For fixed finite sums, multiplication and adjoints agree
+modulo $\simeq$ by uniform continuity and bounded ranks at the ends.
+The normalized trace $\tr/D$ tends to the integral over
+$0<u<1$, $|p|<C$ with area $du\,dp$. In particular these tests
+give an isometry in the limiting normalized Hilbert--Schmidt norm.
+
+A uniformly bounded family has a \emph{strong symbol} if it is
+approximable with arbitrarily small limiting upper error in this
+norm by fixed sums of tests. The resulting $L^2$ limit is unique and
+bounded by the operator bound. Indeed multiplication on the right
+by any one test gives the corresponding $L^2$ inequality. Strong
+symbols multiply. Approximate the first factor using the uniform
+bound on the second, then approximate the second with the first
+test held fixed. The same estimates hold for the symbols.
+Continuous functional calculus for Hermitian matrices follows by
+polynomial approximation. Bounded angular multipliers converging
+in $L^2$ with a common uniform bound can be used as tests, by
+trigonometric approximation and the bound $|J|\|m\|_2^2$ on
+the squared Hilbert--Schmidt norm of compressed multiplication by $m$.
+
+\newpart{Two intertwining operations}\label{part4}
+For $0<k<D$ integral put $h=k/D$, $Q_k=e^{-2\pi\mi hN}$ and
+\[
+ \lambda_k=e^{-(d-1)h-\mi\pi k^2/D+2\pi\mi\nu h},\qquad
+ L_k=W^kQ_k\lambda_k f(e^{-2\pi\mi h}Z)f(Z)^{-1}.
+\]
+Direct commutation and the ratio $A_{n+k}/A_n$ give
+\[
+ KW^k-L_kK=[U,W^k]\lambda_k Q_k A_{\rm diag} U^t .
+ \tag{3}
+\]
+The commutator vanishes unless the row is among the first $k$ or
+the column is among the last $k$. At source angle $v$ of $L_k$ the ratio including $\lambda_k$ has
+modulus $e^h$ for $v+h<1$ and $e^{h-d}$ otherwise. This follows by
+subtracting the separate arguments of $1-e^{-2\pi\mi(v+h)}$ and
+$1-e^{-2\pi\mi v}$. In particular $\|L_k\|\le e^h$.
+
+For real $0<r<D$, the diagonal commutes with $Q_r=e^{-2\pi\mi rN/D}$.
+The operators
+\[
+ T_r=e^{-dr/D}U Q_r U^{-1},
+ \qquad T_r K=K T_r^t
+ \tag{4}
+\]
+are contractions by the same computation, now with moduli $1,e^{-d}$.
+These two operations differ in an essential way. The fractional
+parameter in (4) detects frequencies differing by integer multiples of $D$.
+
+Appendix~\ref{app:limits} details the uniform limits and extraction.
+\topic{Sublinear shifts}Along any subsequence and for any
+$k=o(D)$ and $r=o(D)$, the operators
+$W^k,L_k,T_r,T_r^t$ satisfy $B^*B\simeq BB^*\simeq1$. To verify this
+for the ratios, the exceptional arcs have vanishing length. Away
+from a fixed seam neighborhood the derivatives of their phases
+are $O_\delta(k)$ or $O_\delta(r)$ by the difference of cotangents.
+Cut off that neighborhood and apply Parseval to the derivative.
+The Fourier mass past any fixed positive multiple of $D$ tends to
+zero after the neighborhood shrinks. Each Fourier mode $j$ loses
+at most $\min(|j|,|J|)$ rows on compression. This proves the claim
+also for the ratios alone. See Appendix~\ref{app:strong}.
+
+For $B=\diag(W^k,L_k)$ or $\diag(T_r^t,T_r)$ the block
+$(1-\Pi)B\Pi$ has rank at most $2k$ or zero, respectively.
+It has bounded norm. The opposite block also vanishes modulo
+$\simeq$, because the difference of the squared norms is, up to
+sign, $\tr\Pi(B^*B-BB^*)=o(D)$. Hence $[\Pi,B]\simeq0$.
+The top left block gives commutation of $X_D$ with the input
+operator. Apply polynomial approximation and use $\Pi_{21}$ to
+obtain $L_kH_b\simeq H_bW^k$ and $T_rH_b\simeq H_bT_r^t$.
+They hold for adjoints of the intertwining operators too by
+approximate unitarity.
+
+\newpart{Why strong compactness holds}\label{part5}
+We prove that $X_D$ has a strong symbol along a subsequence. The
+previous page gives $[X_D,W^k]\simeq0$ for every $k=o(D)$. Extend
+$X_D$ by zero to the full lattice. The commutation still holds for
+the bilateral shift by an edge rank of $O(k)$. Thus for the angular
+kernel the squared mass divided by $D$ is tight in
+$D\,\operatorname{dist}(u-u',\bbZ)$.
+
+For detail, if a fixed mass escaped past $M_D\to\infty$, average
+the squared commutators over $1\le k\le\lfloor D/\sqrt{M_D}\rfloor$.
+On this tail the average of $|1-e^{2\pi\mi k(u-u')}|^2$ is at
+least one eventually by the geometric sum bound. One may take
+$M_D\le D/2$. This contradicts uniform smallness over the averaging
+range. Lemma~\ref{lem:uniform} quantifies both shift estimates.
+
+\topic{Removing aliases}For real $r=o(D)$, $T_r^t$ is a compressed
+angular ratio followed by $Q_r$. The ratio commutes with $X_D$
+modulo $\simeq$. On the tight part this follows from the derivative
+bound on the previous page since $r/D\to0$. The two seam strips cost
+$O_C(\delta)$ in normalized squared mass since both marginals of
+the kernel are bounded by $|J|\|X_D\|^2$ using the Fourier projection.
+Compress back and cancel the approximately unitary ratio. Thus
+$[X_D,Q_r]\simeq0$. If squared entry mass divided by $D$ escaped to
+$|n-m|\ge M_D\to\infty$, average over $0\le r\le D/\sqrt{M_D}$.
+The integral average of $e^{2\pi\mi r(n-m)/D}$ has modulus at most
+$1/(\pi\sqrt{M_D})$ there. The same contradiction proves tightness
+of the actual diagonal index $n-m$.
+
+\topic{Extraction}On each fixed diagonal embed the entries as step
+functions of $m/D$ with mesh $1/D$. These bounded functions have
+uniformly bounded support and $L^2$ changes tending to zero under
+translations tending to zero, by the shift commutator on the full
+lattice. For fractional mesh translations the squared errors
+interpolate, as detailed in Appendix~\ref{app:strong}. Averaging over small fixed cells approximates in $L^2$
+by this estimate, and the cell averages lie in finite dimension.
+Extract on all fixed diagonals and use tightness of the diagonal
+index. Approximating the limiting diagonal functions by continuous
+ones gives the asserted strong symbol $0\le X\le1$.
+Only the diagonal graph blocks need strong symbols in this argument.
+In particular we do not infer that $H_b$ has such a symbol. We will
+use its intertwinings inside traces with the two diagonal filters
+$H_b^*H_b=F_{b^2}$ and $H_b H_b^*=\bar F_{b^2}$.
+
+\newpart{Centers, truncations and the real coordinates}\label{part6}
+\topic{Extension}On the full lattice use bilateral $W$, the bounded
+invertible multiplier $U$, and the maximal diagonal domain for
+the possibly unbounded $A_{\rm diag}$. The closed graph is
+\[
+       \{((U^t)^{-1}\xi,UA_{\rm diag}\xi):\xi,A_{\rm diag}\xi\in\ell^2(\bbZ)\}.
+\]
+Truncations of $\xi$ give a core. The adjoint of $K_\infty$ is
+$\bar K_\infty$ since both outside factors are boundedly invertible.
+The same argument below works for any larger finite interval.
+
+Extend a finite unit graph vector $(x,y)$ by zero. After $U^t$ there
+is no low tail and the high tail has norm at most $e^{d/2}$. That
+tail's output costs at most $e^{d-C(d-1)}$ after the diagonal and
+$U$. On the original labels the intermediate vector after $A_{\rm diag}$
+is $U_J^{-1}y$, of norm at most $e^{d/2}$. The other output error
+is a low tail $z$ of norm at most $e^d$. It is removed by an input
+correction $K_\infty^{-1}z$ of norm at most $e^{d-C(d-1)}\|z\|$,
+as $U^{-1}$ preserves this prefix. Thus the extended graph lies
+within $o(1)$ of the larger graph in one-sided gap. The antiunitary
+$(x,y)\mapsto(-\bar y,\bar x)$ sends each graph to its complement.
+Applying it proves the same estimate for the complements. Hence
+the projections intertwine zero extension in operator norm up to
+$o(1)$. Extract jointly for integer enlargements of $C$. The
+symbols agree on overlaps.
+
+\topic{Center}On the union of the two intervals compare from
+the larger center $\nu$ to the smaller $\nu-\delta$ at each $D$.
+For bounded $\delta\ge0$,
+\[
+ K_{\nu-\delta}=e^{\delta/D+\mi\pi(2\nu\delta-\delta^2)/D}T_\delta K_\nu .
+\]
+Use $T_0=I$. The graph map has first block identity and second
+block the scalar times $T_\delta$. Equal ranks and approximate
+unitarity imply agreement of the corners modulo $\simeq$, even
+for varying centers (Appendix~\ref{app:strong}). We may therefore
+set $\nu=0$ with symmetric labels. Reversal $J_0$ then gives
+$J_0(K^*)^{-1}J_0=K$, so $J_0 X_D J_0=1-X_D$.
+
+\topic{Coordinates}Use $P=p+\Delta(u)$ and the real lift $V=u+P$,
+where $\Delta(u)=g\cot(\pi u)/(2\pi)$. We write $X(u,P)$ for
+the symbol at frequency $P-\Delta(u)$. Reversal gives
+$X(1-u,-P)=1-X(u,P)$. For $p>1$ we have $X=1$ since $K$ on
+$p\ge1+\epsilon$ costs at most $e^{d-(1+\epsilon)(d-1)}$
+by triangularity. Reversal gives $X=0$ on $p<-1$.
+
+\newpart{Two moves with bounded graph norms}\label{part7}
+Use inputs $x$ with $\|x\|,\|Kx\|$ bounded by a common constant.
+All errors below are uniform on that set and $0<k<D$. Write
+$h=k/D$ and absorb fixed factors depending on $C$ in the bounds.
+
+\topic{Increasing the lift}Equation (3) gives an input within
+$o(1)$ of $W^k x$ whose output is $L_k Kx+o(1)$. Indeed
+$A_{\rm diag}U^t x=U^{-1}Kx$ has norm $O(e^{d/2})$, and on the last
+$k$ labels its norm is $O(e^{d/2-(C-1)d})$ by the diagonal.
+The error off the first $k$ rows is negligible by the commutator
+support. The first rows have error $z$ of norm $O(e^d)$, removed
+by subtracting $K^{-1}z$ from the input. Its norm is
+$O(e^{(3-C)d})$ since $U^{-1}$ preserves the first $k$ labels.
+
+The same computation, projected on the finite-gain left space,
+gives for two compact filters $a,b$ the operator-norm identity
+\[
+ H_b^* L_k H_a=F_{\sigma b}W^k F_{a/\sigma}+o(1).
+ \tag{5}
+\]
+Use $x=F_{a/\sigma}y$, $Kx=H_a y$, $H_b^*K=F_{\sigma b}$ and
+$\|H_b^*z\|\le\sup_{\sigma>0}|\sigma b(\sigma)|\,\|K^{-1}z\|$.
+
+\topic{Increasing the angle}For the second move use
+\[
+ x'=(U^t)^{-1}\lambda_k Q_k Z^k U^t x,\qquad Kx'= Z^k Kx .
+\]
+This follows from $A_{\rm diag}\lambda_k Q_k Z^k=Z^k A_{\rm diag}$ and the
+commutation of $Z$ with $U$. Subtracting $L_k^t x$ gives
+\[
+ x'-L_k^t x=(U^t)^{-1}\lambda_k Q_k [Z^k,U^t]x .
+\]
+Off the last $k$ rows the commutator uses only the first $k$
+columns. There $U^t x=A_{\rm diag}^{-1}U^{-1}Kx$ has norm
+$O(e^{d/2-(C-1)d})$. Inverting this lower triangular factor on
+the prefix costs at most $e^{d/2}$. After the commutator and
+the remaining inverse the error from those rows costs
+$O(e^{(3-C)d})$.
+
+On the last $k$ rows before applying $(U^t)^{-1}$ the error
+has norm $O(e^{d/2})$. Remove its image under $(U^t)^{-1}$
+from $x'$. The change in output costs $O(e^{(2-C)d})$
+by the small trailing diagonal and $U$. The resulting input
+is within $o(1)$ of $L_k^t x$, with output $Z^kKx+o(1)$.
+
+\newpart{Transport in the interior}\label{part8}
+Let $k/D\to h\in(0,1)$. On the input, $W^k$ moves $(u,V)$ to
+$(u,V+h)$. The other move $L_k^t$ takes $(u,V)$ to $(u+h,V)$
+when $u+h<1$ and has vanishing amplitude on the crossing branch.
+In fact the transpose first lowers frequency by $k/D$, then
+translates angle by $k/D$. Its ratio multiplier at the destination
+has modulus $e^{k/D}$, with phase divided by $D$ tending
+smoothly away from the seams, up to a constant, to
+\[
+ \frac{g}{\pi}\log\left|\frac{\sin\pi u}{\sin\pi(u+h)}\right|.
+\]
+Thus $p$ moves to $p-h+\Delta(u)-\Delta(u+h)$ by differentiation
+and division by $2\pi$. On the output write $P'=p'-\Delta(v)$.
+There $L_k$ acts at the source with reciprocal sine ratio, translates
+angle forward, and raises frequency. It takes $(v,P')$ to
+$(v+h,P'+h)$ with modulus $e^h$ when $v+h<1$, vanishing otherwise.
+
+\topic{Meaning of transport}For the indicated matrix $B$ and bounded
+strong tests $M_1,M_2$ the limit of
+$D^{-1}\tr(M_1 B^*M_2B)$ integrates their symbols at the source
+and target times the squared limiting modulus. We use this on
+patches giving the source and target tests more than one frequency
+unit of margin in the cylinder. For $L_k^t$ the source margin
+keeps the intermediate lowering shift inside. For $L_k$ the target
+margin removes the intermediate compression before the raising
+shift. The constant $C$ can always be increased first on a compact
+patch. Contributions leaving the cylinder are discarded.
+
+Lemma~\ref{lem:move} in Appendices~\ref{app:moves}--\ref{app:trace}
+proves this rule. For example, on the surviving branch $L_k$
+changes the output frequency by
+$h+\Delta(v+h)-\Delta(v)$. The angular ratio lowers frequency
+before the shift can raise it. Testing on the entire finite
+interval would therefore see a loss at its edges. In the proof
+below, a smooth target cutoff is inserted for the extreme-set
+argument. The two finite-gain filters already localize the source
+and target in the gain argument.
+
+Only the extreme sets are monotone in the sense needed here.
+In fact, within a mixed portion of a row, the gain increases with
+$P$, and $X=1/(1+\sigma^2)$ decreases there. The order argument
+allows a jump up to one at the upper boundary.
+
+\newpart{Continuous endpoints without a gap assumption}\label{part9}
+Use the coordinates $(u,V)$ on $(0,1)\times\bbR$. The set $X=1$
+is closed under increases of either coordinate and $X=0$ under
+decreases, with statements understood up to null sets. To prove
+the first, take a continuous $0\le b_\epsilon\le1$ on $[0,1]$
+supported on $[1-\epsilon,1]$ with value one at 1. For either
+input move $B$ of section~\ref{part7}, fix a compact source patch
+away from the seams and on the surviving branch. Choose one
+enlarged cylinder containing it and its image with more than one
+frequency unit of margin. On this cylinder the graph estimates give
+\[
+ \|(1-X_D)^{1/2} B b_\epsilon(X_D)\|
+          \le e\sqrt{\epsilon/(1-\epsilon)}+o(1).
+\]
+The original output has norm at most $\sqrt{\epsilon/(1-\epsilon)}$.
+Use $\|(1-X_D)^{1/2}z\|\le\|Kz\|$ on the corrected input,
+then remove its small correction by contractivity.
+
+On that same cylinder multiply on the right by a test on the patch.
+On the left insert a smooth frequency cutoff equal to one on the
+target patch as in Appendix~\ref{app:trace}. The squared normalized
+Hilbert--Schmidt norm tends to the integral of
+$(1-X_{\rm target})b_\epsilon(X_{\rm source})^2$ times the
+squared test and the positive transport weight. It is
+$O_C(\epsilon)$ for each fixed test. After $D\to\infty$ let $\epsilon$
+tend to zero. Agreement on overlaps gives the closure for each admissible increment almost
+everywhere. Reversal proves the other closure. Use a countable
+exhaustion of compact patches and all positive rational increments,
+composing finitely many for large changes.
+
+\topic{One-dimensional sections}At fixed $P$, increasing $u$
+increases both coordinates. Thus for almost every $P$ the section
+satisfies, up to null sets,
+\[
+ \begin{array}{c|ccc}
+ u&(0,a(P))&(a(P),b(P))&(b(P),1)\\ \hline
+ X&0&\text{strictly between 0 and 1}&1 .
+ \end{array}
+\]
+Indeed convolve the extreme-set indicators on interior intervals.
+The rational inequalities give monotone convolutions, so the
+claim follows at Lebesgue points. Increasing $V$ at fixed $u$
+makes each endpoint nonincreasing in $P$. Increasing $u$ at
+fixed $V$ gives $a(P-h)\le a(P)+h$, and likewise for $b$.
+These hold almost everywhere for each rational $h>0$. The same
+convolution argument yields nonincreasing 1-Lipschitz versions.
+
+A fixed $P$ probes all $p=P-\Delta(u)$. Joint extraction in
+section~\ref{part6} gives the extreme values for $|p|>1$ on every
+enlarged cylinder. With reflection and continuity this gives everywhere
+\[
+ |P-\Delta(a(P))|,\ |P-\Delta(b(P))|\le1,\qquad a(-P)=1-b(P).
+ \tag{6}
+\]
+Both endpoints are interior, since $\Delta$ decreases from
+$+\infty$ to $-\infty$. See Appendix~\ref{app:measure}.
+Both are $g/(2\pi^2P)+O_g(P^{-2})$
+as $P\to+\infty$ by the cotangent expansion. Lemma~\ref{lem:sections}
+gives the section argument in detail.
+
+\newpart{Pairing in real momentum}\label{part10}
+On the mixed set $S=\{0<X<1\}$ put $\sigma=\sqrt{(1-X)/X}$.
+By functional calculus the right symbol of $F_b$ is
+$\ind_S b(\sigma)$. The corresponding left filter is $\bar F_b$
+by symmetry. Its symbol is obtained by reversing the angle at
+fixed Fourier frequency. Both filters are supported in $|p|\le1$
+or $|p'|\le1$, respectively.
+
+For fixed real $r>0$ and the single label shift we have
+$T_rH_b\simeq H_bT_r^t$ and $L_1H_b\simeq H_bW$. In the first
+relation the input and output symbols are $e^{-2\pi\mi rP}$
+and $e^{-2\pi\mi rP'}$. In the second they are $e^{2\pi\mi u}$
+and $e^{2\pi\mi(v-P')}$. Here $Q_1$ contributes $e^{-2\pi\mi p'}$.
+Indeed the phase of the output ratio
+at fixed $r$ tends to $rg\cot\pi v$ by differentiating the log
+sine, while transposition reverses angle without conjugating.
+The exceptional arcs shrink, so bounded angular $L^2$ approximation
+applies.
+
+Use $L_1^*H_b\simeq H_b W^*$ for negative powers of the angular
+character. Move each word past $H_b$ factor by factor in its given
+order, for instance $W^j T_r^t$ becomes $L_1^j T_r$ for $j\ge0$.
+Only the strong symbols commute in the limit. Take
+traces against $H_b^*$. The right and left squared-filter measures
+agree in the coordinates
+\[
+              (u,P)=(\{v-P'\},P'),\qquad
+              (v,P')=(\{u+P\},P).
+ \tag{7}
+\]
+Here braces denote fractional part. The tested characters determine
+finite measures by Fourier inversion on the real line and
+trigonometric approximation in the angle. The coordinate maps
+are one-to-one off null sets, with unit absolute Jacobian.
+A countable determining family of filters identifies the same
+mixed set and gain under this pairing. Using the left filter's
+coefficient conjugation gives the gain-preserving symmetry
+\[
+               (u,P)\longmapsto(1-\{u+P\},P).
+ \tag{8}
+\]
+
+\topic{Transport of gain}Fix $k/D\to h\in(0,1)$. Multiply (5) on
+the right by a finite linear combination of the input characters
+above, represented by the corresponding matrices. On the left
+side of (5) move this test through $H_a$ by the intertwinings.
+Take squared normalized Hilbert--Schmidt norms. By cyclicity the
+input and output filters on that side are the left filters for
+$a^2,b^2$. On the other side they are right filters for
+$a^2/\sigma^2,\sigma^2 b^2$. Both integrals acquire the same
+squared test modulus in source coordinates by (7).
+
+\newpart{Why an offset is constant on each component}\label{part11}
+Write $a_s$ for the source filter value at $(u,P)$ and $b_t$ for
+the target filter value at $(u,P+h)$, extended by zero off $S$.
+Here the letters for filters are local to this calculation. By the
+transport rule and (7) the two integrands, before the common test
+weight, are
+\[
+ a_s^2 b_t^2 e^{2h}\ind_{\{v+h<1\}},\qquad
+ a_s^2 b_t^2\,\frac{\sigma(u,P+h)^2}{\sigma(u,P)^2}.
+\]
+Interpret the expressions as zero if either endpoint is outside $S$.
+Both are integrable since the filter supports bound the gain ratio
+where both filters contribute and $S$ has finite area.
+On the surviving left branch $(v+h,P+h)$ pairs with $(u,P+h)$.
+The first integrand vanishes on the other branch regardless of
+the target. Polarizing the test against the constant and using
+Fourier uniqueness identifies the integrands. Take all pairs from
+a sequence of continuous filters equal to one on $[1/m,m]$ and zero
+outside $(1/(2m),2m)$ for integers $m\ge2$. This countable family
+covers every pair of positive finite gains. For almost every
+mixed pair at separation $h$,
+\[
+ v+h<1,\qquad
+       \log\sigma(u,P+h)-\log\sigma(u,P)=h .
+ \tag{9}
+\]
+The trace computation holds at each fixed $h$ along the extracted
+subsequence. Fubini applies to the measurable exceptional set in
+$(u,P,h)$.
+
+\topic{Geometry}Use the open representative $a(P)<u<b(P)$ for $S$.
+It cannot cross a line $u+P\in\bbZ$ by the positive-area test
+in Appendix~\ref{app:measure}. Over any connected
+component $I$ of $\{P:b(P)>a(P)\}$ this open set is connected by
+its continuous midpoint section. Thus $\lfloor u+P\rfloor$ is a
+single integer $n$ there, and $v=u+P-n$.
+
+On any small interior box in $(u,v)$, (9) gives
+$\log\sigma=v-u+c(u)$ almost everywhere. By (8) the difference
+$\log\sigma-(v-u)$ also depends only on $v$ there, since the
+reflected box interchanges $u$ and $1-v$. Fubini and overlapping
+boxes make the offset a single constant $c_I$ as detailed in
+Appendix~\ref{app:measure}. At fixed $P$ the
+reflection is $u\mapsto1+n-P-u$. It preserves the interval up to
+null sets for almost every $P$ in $I$. By continuity,
+\[
+                 a(P)+b(P)=1+n-P\qquad(P\in\overline I).
+ \tag{10}
+\]
+Thus $I$ is bounded since $|P-n|<1$ there. The reversal of
+section~\ref{part6} pairs $I$ with $-I$, taking $(n,c_I)$ to $(-n,-c_I)$.
+It remains to prove there is at most one interval.
+
+\newpart{An interpolation identity on the half-line}\label{part12}
+Work with the infinite graph of section~\ref{part6} at $\nu=0$. Put
+$h=1/D$, $\gamma=d/(2\pi D)$ and
+$w(u)=\exp((\mi d/\pi)\log(2\sin\pi u))$. The multipliers of
+$U^t,U$ are $w(u)e^{-d(u-1/2)}$ and $w(u)e^{d(u-1/2)}$.
+Multiply the input by $w$, the output by $\bar w$, and put
+$t=1-u$. The graph becomes the closed span of
+$e^{-dt-2\pi\mi nt}(1,A_n)^t$ on the cell. Apply the isometry
+\[
+ f_{\rm ext}(t+k)=\sqrt{1-e^{-2d}}\,e^{-dk} f_{\rm cell}(t),
+ \qquad 0<t<1,\quad k=0,1,\ldots
+\]
+to both entries. Let $\mathcal P$ project onto this span on the
+positive half-line. For $\Im z>0$ put $V_z c=e^{-2\pi\mi D\bar z t}c$,
+$c\in\bbC^2$, so
+\[
+ V_z^* V_w=k(z,w)I,\qquad k(z,w)=\frac{-1}{2\pi\mi D(z-\bar w)}.
+\]
+The generating vectors are $V_{\zeta_n}c_n$ with
+$\zeta_n=nh+\mi\gamma$ and $c_n=(1,A_n)^t$. We construct a
+contractive analytic two by two matrix $\Theta$ with unitary
+boundary values such that
+\[
+ V_z^*\mathcal P V_w=k(z,w)(I-\Theta(z)\Theta(w)^*),
+ \qquad c_n^*\Theta(\zeta_n)=0 .
+ \tag{11}
+\]
+
+Start with the identity and zero projection. At a fresh node
+$\zeta$ with column $c$, project in $\bbC^2$ onto
+$\Theta(\zeta)^*c$ by $Q$. Multiply $\Theta$ on the right by
+\[
+ I+(b_\zeta(z)-1)Q,\qquad
+ b_\zeta(z)=\frac{\bar\zeta}{\zeta}\frac{z-\zeta}{z-\bar\zeta}.
+\]
+The previous matrix is invertible there by its determinant.
+The increment of the span projection is onto the residual of
+$V_\zeta c$ after the old projection. Substituting (11) gives
+the claimed update since
+\[
+ k(z,\zeta)k(\zeta,w)/k(\zeta,\zeta)
+       =k(z,w)(1-b_\zeta(z)\overline{b_\zeta(w)}).
+\]
+The left null conditions persist. For fixed $D,d$, the factor
+errors are $O((1+|n|)^{-2})$ in the tails locally uniformly off
+the lower poles, by subtraction at zero. The products converge
+there and the projections increase strongly to $\mathcal P$.
+For distinct real arguments use the cell pullback and the
+order-independence argument in Appendix~\ref{app:boundary}.
+
+\newpart{One label shift produces an entire limiting trace}\label{part13}
+The determinant $B=\prod_n b_{\zeta_n}$ has simple zeros precisely
+at the nodes in the upper half-plane, and $B(z+h)=B(z)$ by
+cancellation in symmetric partial products. In fact
+$B(z)=-\sin(\pi D(z-\mi\gamma))/\sin(\pi D(z+\mi\gamma))$
+by the paired sine product. The diagonal ratio is
+\[
+ \bar A_{n+1}/\bar A_n=e^{2\pi\mi\zeta_n+\mi\pi h+h}.
+\]
+Set
+\[
+ M(z)=\diag(1,e^{2\pi\mi z+\mi\pi h+h}),\qquad
+ R_D(z)=\Theta(z)^{-1}M(z)\Theta(z+h).
+\]
+At $\zeta_n$ the simple determinant zero forces rank one, so
+$\operatorname{ran}\Theta(\zeta_n)=\ker c_n^*$. Since
+$c_n^*M(\zeta_n)=c_{n+1}^*$, the adjugate of $\Theta(\zeta_n)$
+annihilates $M(\zeta_n)\Theta(\zeta_{n+1})$. Every upper pole is removable.
+
+On the real axis $\|R_D\|\le e^h$, and the same bound holds
+throughout the upper half-plane. Indeed for fixed $D,d$ the
+inverse is bounded by $1/|B|$ away from the nodes. The sine
+quotient is periodic and its modulus tends uniformly to $e^{-d}$ as
+$\Im z\to\infty$. It is bounded away from zero off small disjoint node disks
+in the closed upper half-plane. Inside the disks use removability
+and the maximum principle. To obtain the sharp bound, apply the
+half-disk maximum principle to scalar matrix elements divided
+by $1-\mi\epsilon z$, then let $\epsilon$ decrease to zero.
+
+\topic{Passage to the limit}Define
+\[
+             T_D(z)=\tfrac12 e^{-\mi\pi z}\tr R_D(z).
+\]
+Then $|T_D(z)|\le e^{h+\pi\Im z}$ above the line. On the line its
+imaginary part is uniformly $O(h)$. Indeed replacing $e^{\mi\pi h+h}$
+by one in $M$ changes the boundary matrices by $O(h)$ and makes
+$e^{-\mi\pi x}R_D(x)$ unitary with determinant one by periodicity.
+Its trace is real.
+
+Take primitives vanishing at zero. They are uniformly bounded
+and equicontinuous on each closed upper half-disk by the preceding
+bound. Extract a locally uniform limit there. It is holomorphic
+inside and real on the line, so extends by reflection. Its derivative
+is an entire function $T$ with
+\[
+                     |T(z)|\le e^{\pi|\Im z|}.
+ \tag{12}
+\]
+On the real axis (12) follows by continuity from above.
+By integration by parts the real values are the distributional
+limit of $T_D$ on the line. This needs no uniform bound on the
+finite matrices in a strip below the line. For a stronger check
+of boundary convergence see Appendix~\ref{app:real}.
+
+\newpart{Identifying the real boundary values}\label{part14}
+For real $P$ put $\mathcal Q_D(P)=B_{P+h}^*\mathcal P_c B_P$ using
+the cell in Appendix~\ref{app:boundary}. Cyclically moving the inverse in the trace
+and using unitarity at $P$ and $Dh=1$ gives
+\[
+ 2T_D(P)=e^{-\mi\pi P}\tr\big(M(P)[I+2\pi\mi\mathcal Q_D(P)]\big).
+ \tag{13}
+\]
+Only the diagonal entries matter. Their limits against smooth
+compact tests of $P$ are
+\begin{align*}
+ Q_{11}(P)&=\int_0^1 e^{-2\pi\mi u}X(u,P)\dd u,\\
+ Q_{22}(P)&=\int_0^1 e^{-2\pi\mi v}(1-X(1-v,P))\dd v
+            =-\overline{Q_{11}(P)} .
+\end{align*}
+
+To verify this, pull back $V_P$ by the half-line isometry.
+The cell exponential gains the factor
+$\sqrt{1-e^{-2d}}/(1-e^{-d-2\pi\mi DP})=1+O(e^{-d})$ uniformly.
+Undo reversal and the gauges. The two waves are
+$\bar w(u)e^{2\pi\mi DPu}$ and $w(v)e^{2\pi\mi DPv}$ up to
+a phase which cancels between $P$ and $P+h$. The shifted bra
+introduces $e^{-2\pi\mi u}$ or $e^{-2\pi\mi v}$.
+
+Insert a smooth real cutoff $\chi$ between zero and one vanishing
+near the seam, equal to one except on length $\eta$. This costs
+$O(\sqrt\eta)$ by contractivity. On compact momentum sets take a
+fixed large $C$ after the cutoff. The phase derivative divided by
+$2\pi D$ is $P\mp(d/(2\pi D))\cot(\pi u)$ on the support.
+Twice integrating by parts gives Fourier coefficients $O_\chi(|n|^{-2})$
+at $|n|>CD$, so we can use the finite blocks by extension.
+
+Testing with $\psi(P)\dd P$ now gives for the input the normalized
+trace of $X_D$ against the compression of
+\[
+        \chi\bar w\,\psi(N_{\rm line}/D)\,w\chi e^{-2\pi\mi u}.
+\]
+Here the multiplier uses line frequency with zero extension and
+restriction, and $d(DP)=D\dd P$ accounts for normalization.
+In Fourier inversion a translation by $\lambda/D$ agrees with
+periodic translation between the cutoffs for fixed $\lambda$
+eventually. The ratio $w(u+\lambda/D)/w(u)$ tends there to
+$e^{2\pi\mi\lambda\Delta(u)}$. Dominated convergence gives
+the symbol $\chi^2 e^{-2\pi\mi u}\psi(p+\Delta(u))$.
+On output the frequency shift reverses and the block is
+$1-\bar X_D$. At $P=p'-\Delta(v)$ the reflected frequency satisfies
+$p'+\Delta(1-v)=P$. Change variables and send $\eta$ to zero to obtain
+the stated limits. Appendices~\ref{app:boundary}--\ref{app:measure} give the
+norm estimates and the order of these limits.
+
+\newpart{Counting extremal values}\label{part15}
+At each typical $P$ the middle value of $X$ is a constant $l$
+because $\log\sigma=P-n+c_I$ there. When $a=b$ take any $l$.
+Thus
+\[
+ 1+2\pi\mi Q_{11}=l e^{-2\pi\mi a(P)}+(1-l)e^{-2\pi\mi b(P)} .
+\]
+Equation (13) gives the convex combination of two cosines which
+agree by (10). By continuity, on the entire real axis
+\[
+       T(P)=\cos(\pi(P+2a(P)))=\cos(\pi(P+2b(P))).
+ \tag{14}
+\]
+In particular $T$ is real and even by (6). Put $F=P+2a(P)-1$,
+$\beta=g/\pi^2$. Then $T=-\cos\pi F$ and by (6)
+$F(P)=P-\operatorname{sgn}(P)+\beta/P+O(P^{-2})$ at both ends.
+It follows that
+\[
+   T(P)=\cos\pi P-\pi\beta\sin(\pi P)/P+O(P^{-2}).
+ \tag{15}
+\]
+For an entire $G$ with bound $C(1+|z|)^k e^{\pi|\Im z|}$ tending
+to zero at both real ends, $G=o(e^{\pi|\Im z|})$ uniformly at
+infinity. Indeed on the upper half-plane bound $e^{\mi\pi z}G$
+by its boundary supremum by first dividing by
+$(1-\mi\epsilon z)^{k+1}$ and then letting $\epsilon$ decrease.
+Repeat after multiplying by $z/(z+\mi R)$, whose boundary product
+has supremum tending to zero as $R$ increases. This factor has
+modulus at least $1/2$ for $|z|\ge R$. Reflect below.
+Apply this to $z(T-\cos\pi z)+\pi\beta\sin\pi z$ using (12) and
+(15). Thus $T-\cos\pi z$ and its derivative are
+$O(e^{\pi|\Im z|}/|z|)$ by Cauchy's formula.
+
+On the boundaries of the squares $|\Re z|,|\Im z|\le N+1/2$ for
+large integers $N$, $|\sin\pi z|\gtrsim e^{\pi|\Im z|}$.
+Comparing $1-T^2$ to $\sin^2\pi z$ by Rouché's theorem gives
+$4N+2$ zeros counted with multiplicity. Every real zero has even
+order since $T$ is real there and $|T|\le1$ by (12)--(14).
+There must be a simple nonreal zero. Otherwise
+\[
+                    R=\frac{T'^2}{\pi^2(1-T^2)}
+\]
+would be entire, since order $m\ge2$ leaves order $m-2$ in the
+quotient. On the square boundaries $R=1+o(1)$ uniformly. The
+maximum principle would give $R=1$, hence $T''=-\pi^2 T$ by
+differentiating off the isolated zeros of $T'$. Equation (15)
+would force $T=\cos\pi z$, contradicting $\beta>0$ at half-integers.
+
+\newpart{Uniqueness and the shape of a nonempty region}\label{part16}
+The expansion preceding (15) gives
+$F(\pm(N+1/2))=\pm(N-1/2)+O(1/N)$. By continuity $F$ takes every
+integer from $-N+1$ through $N-1$ in the square for large $N$. Thus $1-T^2$ has at least $2N-1$ distinct
+real zeros. Each component of $\{P:b(P)>a(P)\}$ requires an extra
+real zero. Inside a component $F=n-(b-a)\in(n-1,n)$ by Lemma~\ref{lem:sections}.
+Both endpoints give the same integer value $n$ of
+$F$ by (10). For any finite selection enlarge $N$ to include their
+endpoints and labels. At any one label, $k$ such disjoint intervals
+have at least $k+1$ distinct endpoints, even if they touch.
+
+In total $k$ selected intervals use at least $2(2N-1+k)$ real
+multiplicities. Since $T(\bar z)=\overline{T(z)}$ by reality on the line,
+the simple nonreal zero has a distinct simple conjugate. Take $N$
+large enough to contain both. At most $4N$ places remain, so $k\le1$.
+If present, it is symmetric and contains zero. Reversal fixes its
+label and offset and also negates them. Thus
+\[
+                    n=c_I=0,\qquad \log\sigma=P=v-u .
+\]
+
+\topic{Solving for the endpoints}Suppose this interval is present.
+For sufficiently large $N$, real zeros use at least $4N$ places.
+The remaining two are a simple
+conjugate pair, purely imaginary by evenness, say $\pm\mi\lambda$.
+All real zeros are double. The even meromorphic function $R$ thus
+has only these two simple poles. Evenness makes their residues
+opposite, so their principal parts sum to $\kappa_0/(z^2+\lambda^2)$.
+Subtract this sum. The entire remainder tends uniformly to one
+on the square boundaries, hence $R=1+\kappa_0/(z^2+\lambda^2)$. Since $0<b(0)-a(0)<1$ we have $|T(0)|<1$,
+and $T'(0)=0$ by evenness. It follows that
+\[
+                      R(z)=\frac{z^2}{z^2+\lambda^2}.
+\]
+On an open positive interval avoiding the zeros the derivative
+of $\arccos T$ is $\pm\pi P/\sqrt{P^2+\lambda^2}$ with fixed sign.
+Integrate and continue along the positive axis to obtain
+$T(P)=\cos(\pi\sqrt{P^2+\lambda^2}+\theta)$.
+Equation (15) at even integers forces $\cos\theta=1$ and at
+half-integers forces $\lambda^2=2\beta=q$. Thus
+\[
+                     T(z)=\cos(\pi\sqrt{z^2+q}).
+\]
+The even power series gives an entire function. If $q=1$ then
+$T(0)=-1$, impossible. If $q>1$ there are further nonreal zeros
+at $\pm\mi\sqrt{q-1}$. Hence $q<1$. Inside the interval
+$T=-\cos(\pi(b-a))$ by (10). Since $0<b-a<1$ there, the cosine
+is injective on the relevant branch. Thus $b-a=1-\sqrt{P^2+q}$
+up to the first positive contact $r=\sqrt{1-q}$. An earlier
+endpoint would contradict continuity, and $r$ cannot be interior.
+
+\newpart{The empty case and the threshold}\label{part17}
+If the mixed set is empty, $a(0)=b(0)=1/2$ by reversal, so
+$T(0)=-1$. Compare with the entire functions
+\[
+ T_*(z)=\cos(\pi\sqrt{z^2+1}),\qquad
+ S_*(z)=z\frac{\sin(\pi\sqrt{z^2+1})}{\sqrt{z^2+1}} .
+\]
+The possible poles of $(T-T_*)/S_*$ are all real. At
+$x=\pm\sqrt{k^2-1}$, $k=2,3,\ldots$, the residue is
+\[
+                  \frac{T(x)-(-1)^k}{\pi(-1)^k x^2/k^2}\le0 .
+\]
+At zero $S_*=-\pi z^3/2+O(z^5)$, $T_*=-1+O(z^4)$ and the
+quadratic coefficient of $T$ is nonnegative. Thus there is at
+most a simple pole with nonpositive residue. At $\pm\mi$ the
+sine quotient is regular with value $\pi$ before multiplying by $z$.
+
+On the large square boundaries take the branch
+$\sqrt{z^2+1}=z+1/(2z)+O(z^{-3})$ near infinity. Then
+$S_*=\sin\pi z+O(e^{\pi|\Im z|}/|z|)$. By the uniform complex
+remainder following (15),
+\[
+             \frac{T-T_*}{S_*}
+                  =-\frac{\pi(\beta-1/2)}{z}+o(1/|z|).
+\]
+The residue theorem gives $-\pi(\beta-1/2)\le0$, since each
+enclosed sum is nonpositive. This proves $q\ge1$. At equality the
+nonpositive sums decrease to zero, so all residues vanish and the
+quotient is entire. The maximum principle then gives $T=T_*$.
+For $q>1$ the empty region suffices. This proof needs no further
+identification of $T$ there.
+
+\topic{The reduced law}For $q<1$, solving (10) with the width from
+the preceding page gives on $|P|<r$
+\[
+      a(P)=\frac{\sqrt{P^2+q}-P}{2},\qquad
+      b(P)=1-\frac{\sqrt{P^2+q}+P}{2}.
+\]
+Substitution of $P=v-u$ gives exactly the stated two hyperbolas.
+The normalized trace for a compact log test integrates over this
+mixed region by continuous functional calculus of $X_D$.
+The change to $(u,P)$ has unit area Jacobian and $s=-P$.
+Therefore the limiting density is $(1-\sqrt{s^2+q})_+$ in both
+cases, and integrating gives mass $r-q\operatorname{atanh}r$ when
+$q<1$. Every subsequence admits this same further limit, proving
+the reduced assertion. \hfill$\square$
+
+\newpart{The sampled count}\label{part18}\label{transfer}
+Use the lower triangular Toeplitz matrix $\mathcal A$ of size $H$.
+Its first column has entries $H^{-1/2}\exp(\mi\pi\alpha k^2/H)$
+for $0\le k<H$. Fix $0<\alpha<1$ and $H\sim c j^3\log j$
+for integers $j\to\infty$. Set
+\[
+ v_j=\frac{1}{\sqrt\alpha}
+       \left(\frac{\sqrt{\alpha/H}}{2\sin(\pi\alpha/j)}\right)^j,
+ \quad c_j=\frac{\alpha H}{2j(j+1)},\quad
+ D_j=\frac{\alpha H}{j(j^2-1)}.
+\]
+Appendices~\ref{app:poisson}--\ref{app:rel} prove the following
+comparison by residues and ordered QR. Put
+\[
+ D=\alpha H/j^3,\quad d=\log(2\pi\sqrt{\alpha H}/j),\quad
+ \nu_{\rm raw}=\alpha H/(2j^2)+1/8.
+\]
+Use the fractional part of $\nu_{\rm raw}$ as center in $K$.
+Choose $C$ after the bounds of Appendix~\ref{app:res}, as specified
+in Appendix~\ref{app:window}. The number of singular values of $\mathcal A$
+at most $v_j e^s$ lies, up to $O(1)$ counts, between
+\[
+ E_{\rm early}+\#\{\ell:\sigma_\ell(K)\ge e^{-s\pm\epsilon_j}\},
+ \qquad \epsilon_j\to0,
+\]
+where $E_{\rm early}=|E|$ and $|E|+|J|/2=\nu_{\rm raw}+O(1)$.
+The allowance is uniform on compact $s$ intervals, with bounded
+count errors depending on fixed $k_0,C$ and compact radius $R$ in the $\xi$ plane. The early
+columns enter the comparison through projection, even after
+their count is separated.
+
+Now $d/D\to g$, $D_j/D\to1$, and
+$(\nu_{\rm raw}-c_j)/D_j=(j-1)/(2j)+1/(8D_j)$.
+Vague convergence alone cannot count a half-line. First take the symmetric
+interval of size $m$ at center zero. Reciprocity gives $(m+t)/2$ values at least one, where
+$t$ counts ties at one and is $o(D)$ by atomlessness. Only the
+signed difference from this anchor uses the integral from zero to $s$.
+For bounded centers $m=|J|+O(1)$. To transfer the count, pad to the
+union of the two intervals by $O(1)$ zero entries. By
+section~\ref{part6} the two $X_D$ differ by $o(\sqrt D)$ in
+Hilbert--Schmidt norm. Hoffman--Wielandt gives $o(D)$ paired
+eigenvalues differing by more than any fixed $\delta>0$.
+Those within $\delta$ of $(1+e^{-2s})^{-1}$ cost arbitrarily
+little after normalization as $\delta\downarrow0$, by atomlessness
+at this interior threshold. This includes $s=0$.
+
+\begin{theorem}[Proposed sampled law]
+With the above hypotheses, locally uniformly in $s\in\bbR$,
+\[
+ \boxed{\displaystyle
+ \frac{\#\{\ell:\sigma_\ell(\mathcal A)\le v_j e^s\}-c_j}{D_j}
+      \ \longrightarrow\ \frac12+\int_0^s\rho_g(x)\dd x .}
+\]
+\end{theorem}
+Indeed the comparison and atomlessness squeeze both threshold
+conventions to the same count up to $o(D_j)$, namely
+$\nu_{\rm raw}+D_j\int_0^s\rho_g(x)\dd x+o(D_j)$.
+The half comes from $(\nu_{\rm raw}-c_j)/D_j$.
+Monotonicity and continuity
+give uniformity on compact sets by a finite mesh. Some bounded
+log window has positive limiting mass precisely for $c>1/(\alpha\pi^2)$,
+or $c>2/\pi^2$ at half sweep. At or below the critical ratio the count in
+each such window is $o(D_j)$ and need not be zero. The count error is $o(\log j)$ with no further rate.
+
+\newpart{Checks and scope of review}\label{part19}
+The following diagnostics use synthetic instances of the reduced
+matrix with $d=gD$, $C=2$ and $\nu=1/2$. This diagnostic uses $C=2$ outside the theorem ($C>8$). The table reports counts of $|\log\sigma|<1$
+divided by $D$, alongside the integral of the proposed density.
+\begin{center}
+\input{table.tex}
+\end{center}
+At $g=4.9$ the proposed mass multiplied by 72 is below one.
+The zeros cannot resolve that positive mass. The table offers
+no rate. Appendix~\ref{app:finite} separately tests the sampled taps.
+
+\topic{Reproduction}The accompanying \file{check\_profile.py} uses
+ball arithmetic for the graph corner and floating point for
+eigenvalues and angular quadrature. The independent
+\file{check\_trace.py} compares the finite analytic factors with a
+direct half-line Gram computation. \file{check\_order.py} tests the
+move identities and boundary corrections. See \file{METHODS.md} for the arithmetic,
+finite bounds and reproduction commands. The two computations in
+Appendix~\ref{app:finite} share contour and root enclosures.
+They test the finite matrices directly and are independent of the
+limiting proof.
+
+\section*{Tool and computational resource disclosure}
+OpenAI Codex contributed arguments, writing, code and computational
+checks. Claude Fable 5.2 contributed repeated adversarial reviews of the
+operator proof, sampled comparison and combined argument. These
+reviews found no counterexample. Some estimates were checked only
+for scaling in the final reading. Independent human review and formal verification remain open.
+The checks use synthetic data. Calculations used Python 3.12,
+NumPy 2.3.5 and python-flint 0.9.0. The illustration uses ReportLab
+4.4.10. Tectonic typeset this preprint. Total cost and energy
+use are unknown.
+\input{proof-details.tex}
+\input{sampled-comparison.tex}
+\input{uniform-estimates.tex}
+\clearpage
+\section*{Related results and attribution}
+\topic{What the count requires}
+The level $v_j e^s$ falls below every fixed negative power of $H$.
+The count changes on the scale $D_j\sim(\alpha c/3)\log H$.
+\href{https://arxiv.org/abs/1903.11572}{Fedele, Theorem 1.1 and
+Proposition 1.3}, gives logarithmic counts for Hankel truncations,
+including a triangular example under additional hypotheses.
+There the symbol is fixed. After row reversal the present coefficients
+depend on $H$. Their normalized squared Frobenius norm tends to
+$1/2$, whereas this norm tends to zero for the triangular sections
+of any fixed square-integrable symbol.
+
+\topic{Interpolation and shifts}
+The product in (11) is the standard tangential Blaschke--Potapov
+construction. Compare \href{https://arxiv.org/abs/0806.1168}{Jacob,
+Partington and Pott, Lemma 2.5}, with subspace $\ker c_n^*$ after
+rotating the half-plane. Cancelling poles by a matrix ratio at
+shifted arguments has a precedent in discrete orthogonal polynomial
+ensembles. See \href{https://arxiv.org/abs/math-ph/0204001}{Borodin
+and Boyarchenko, Theorem 3.1 and Proposition 3.3}.
+Here the ratio comes from the quadratic diagonal and a two-sided
+lattice. The required boundary observable is a Fourier moment
+of each diagonal block of the graph projection.
+
+\topic{The limiting trace}
+The count of $4N+2$ zeros has a direct parallel in the periodic
+Zakharov--Shabat problem. See the counting lemma of
+\href{https://arxiv.org/abs/0907.3938}{Gr\'ebert, Kappeler and
+P\"oschel, Lemma 3.2}. The cosine in section~\ref{part16} is
+exactly the constant-potential Floquet discriminant in the
+half-trace convention of \href{https://arxiv.org/abs/2010.04263}{Biondini,
+Oregero and Tovbis, Appendix A.4}, with $A=\sqrt q$ and
+$L/\epsilon=\pi$. The fourth-order contact at $q=1$ also occurs
+in \href{https://doi.org/10.1007/s00332-007-9002-x}{Calini and
+Ivey, pp.~539--540}.
+
+The proof does not assume a periodic differential equation for
+the chirp. Its extra input is geometric. Both ends of each mixed
+component must realize the same integer in the crossing count.
+This ties the analytic multiplicities to the number of components.
+The gain calculation is separately needed to convert their widths
+to a singular-value law.
+\clearpage
+\section*{The closest scattering comparison}
+Set $x_n=(n-\nu)/D$, $\gamma=d/(2\pi D)$ and $z_n=x_n+\mi\gamma$.
+There is a finite Marchenko operator with the same nonzero singular
+values as $K$. Put $\beta_0=d/\pi$,
+$b_l=\prod_{m=1}^l(1-\mi\beta_0/m)$ and $l_n=n-\min J$.
+Use the integral kernel on the positive half-line
+\[
+ \sum_{n\in J}R_n e^{\mi z_n(y+t)},\qquad
+ R_n=-2\mi\gamma\,\bar A_n\,\bar b_{l_n}^{\,2}.
+\]
+Indeed for $Ve_n(t)=e^{\mi z_nt}$ and $E=\diag(b_{l_n})$,
+\[
+ U^*U=E^*(2\gamma\overline{V^*V})E.
+\]
+This is the pure jump case of the Duduchava--Roch factorization.
+See \href{https://arxiv.org/abs/1406.7594}{B\"ottcher, Fukshansky,
+Garcia and Maharaj, (21)}, with exponents $\mi\beta_0,-\mi\beta_0$.
+Matching the two Grams gives $\sqrt{2\gamma}V\bar E=Q\bar U$
+for an isometry $Q$. Thus $V\diag(R_n)V^t=-\mi Q\bar K Q^t$.
+See \file{MARCHENKO.md} for the entry calculation.
+
+\topic{Observable and regime}The resulting determinant appears in
+\href{https://arxiv.org/abs/nlin/0702010}{Aktosun, Demontis and
+van der Mee, (4.7)--(4.9)}. Their position derivative in (5.6)
+also changes phases. Here the relevant variation multiplies every
+$R_n$ by the same positive number.
+\href{https://arxiv.org/abs/2502.14749}{Gkogkou, Mazzuca and
+McLaughlin, Theorem 2.6}, permit a matching horizontal grid.
+Their field limit holds on compact space-time sets. Extracting
+$e^{\mi\pi D z_n^2}$ in their convention requires time $\pi D/2$,
+and the remaining norming data depend exponentially on position
+along the finite grid. Neither comparison supplies the count.
+
+\topic{The critical parameter}For focusing cubic nonlinear
+Schr\"odinger waves, \href{https://arxiv.org/abs/1606.04215}{Gustafson,
+Le Coz and Tsai, Proposition 3.2}, give a constant minimizer up to
+$q=1$ and a rescaled Jacobi $\mathrm{dn}$ above it when the period
+is $\pi$, the cubic coefficient is $2$ and the mass is $\pi q/2$.
+The scalar threshold is therefore familiar. For our count the key
+step is the relation between the mixed width and the unwrapped
+phase. On $|P|<\sqrt{1-q}$ that width is one minus the phase
+$\pi\sqrt{P^2+q}$ divided by $\pi$. The gain then assigns the
+width to a log threshold.
+\end{document}

@@ -1,0 +1,498 @@
+\appendix
+\newpart{Strong tests and changes of interval}\label{app:strong}
+Write $|A|_D=\|A\|_{\HS}/\sqrt D$, let $E$ include the label
+interval by zero extension and put $P_J=EE^*$. In the angular
+picture, $P_J$ projects onto the span of $e_n(u)=e^{2\pi\mi nu}$
+for $n\in J$. Write $M_m$ for multiplication by $m$.
+
+\topic{Angular tests}For any common bound on $\|m_D\|_\infty$,
+if $m_D\to m$ in angular $L^2$, then $E^*M_{m_D}E$ has strong
+symbol $m$. Indeed for any trigonometric polynomial $p$,
+\[
+ |E^*M_{m_D-p}E|_D^2
+ \le D^{-1}\sum_{n\in J}\|(m_D-p)e_n\|_2^2
+ = (|J|/D)\|m_D-p\|_2^2 .
+\]
+First take the upper limit, then use polynomial density.
+Pointwise convergence off the seam suffices under the common
+bound. In particular every fixed real character involving
+$\Delta(u)$ is allowed, even if it oscillates infinitely often.
+
+\topic{Cancelling a compressed ratio}For a sublinear shift
+let $A=E^*M_{m_D}E$ compress the ratio in section~\ref{part4}.
+For $\theta=2\pi r/D$, $Q_rWQ_r^{-1}=e^{-\mi\theta}W$, hence
+\[
+ T_r^t=AQ_r,\qquad A=e^{-dr/D}f(W)^{-1}f(e^{-\mi\theta}W).
+\]
+The two analytic factors compress as a single multiplier.
+Parseval gives the exact loss
+\[
+ D^{-1}\|(1-P_J)M_{m_D}E\|_{\HS}^2
+ =\sum_{\ell\in\bbZ}\min(|\ell|,|J|)|\widehat m_D(\ell)|^2/D .
+\]
+Below $\epsilon D$ this costs $O(\epsilon)$. Above it, cut out a
+strip of width $\delta$ on each side of the seam. Its squared
+$L^2$ cost is $O(\delta)$. The remaining smooth cutoff times the
+ratio has derivative norm $O_\delta(1+k+r)$, so the tail costs
+$O_{C,\delta}((1+k+r)^2/(\epsilon D)^2)$. Take $D$ large, then
+shrink the strip and $\epsilon$. Since $|m_D|^2\to1$ in $L^2$,
+compression of $|m_D|^2$ and the loss estimate give $A^*A\simeq1$.
+Apply the same proof to $\bar m_D$ for $AA^*$. Thus
+$[X_D,AQ_r]\simeq[X_D,A]\simeq0$ gives $A[X_D,Q_r]\simeq0$.
+Multiplying on the left by $A^*$ gives $[X_D,Q_r]\simeq0$.
+
+\topic{Complements}For section~\ref{part6} write $\mathcal E=E\oplus E$. The unit
+graph estimate says $\|(1-\Pi_\infty)\mathcal E\Pi\|=o(1)$.
+The antiunitary commutes with inclusion, so on unit complement
+vectors $\|\Pi_\infty\mathcal E(1-\Pi)\|=o(1)$ as well.
+Subtract the two blocks to get $\Pi_\infty\mathcal E-\mathcal E\Pi=o(1)$
+in operator norm.
+
+\clearpage
+\subsection*{Uniform shift control and closure of the tests}
+\begin{lemma}\label{lem:uniform}
+For each fixed cylinder, with the extension by zero for the
+bilateral shift, one has
+\[
+ \lim_{\eta\downarrow0}\limsup_{D\to\infty}
+ \left(\sup_{\substack{k\in\bbZ\\0\le k\le\eta D}}
+ |[X_D,W^k]|_D+\sup_{0\le r\le\eta D}|[X_D,Q_r]|_D\right)=0.
+\]
+The second supremum is over real $r$. The two conclusions are
+applied in order in section~\ref{part5}.
+\end{lemma}
+\noindent\emph{Proof.}
+All estimates apply along arbitrary subsequences. For the block
+operator $B$ in section~\ref{part4}, $|(1-\Pi)B\Pi|_D^2$ is at most
+$2e^2 k/D$ for the integer move and zero for the real one.
+The opposite squared norm differs by at most
+$\sqrt{|J|/D}\,|B^*B-BB^*|_D=o(1)$ along every sublinear sequence.
+This gives the first commutator for every $k=o(D)$.
+If the limit failed, for a sequence $\eta_l\downarrow0$ one
+could take $D_l\to\infty$ and $k_l\le\eta_lD_l$ with norm bounded
+below, contradicting that statement. This suffices for angular
+tightness. Next, for each real $r=o(D)$, the ratio in $T_r^t$
+has the same derivative bound as on the preceding page. On the
+region $D\,\operatorname{dist}(u-u',\bbZ)\le M$ away from strips
+of width $\delta$, its increment is $O_\delta(Mr/D)$.
+Bound the rest first by the marginal estimate on the strips
+and angular tightness off this region. Taking $D$ large with
+$M,\delta$ fixed, then $M$ large and $\delta$ small, gives the
+commutator with the ratio. Cancellation gives the one with $Q_r$.
+The same contradiction using approximate maximizers proves
+the second assertion. No step rounds $r$ to a label. \hfill$\square$
+
+\topic{Products and positivity}If $B_D$ has symbol $b$ and
+operator bound $M$, multiplication on the right by a fixed test
+with symbol $p$ gives symbol $bp$ by approximation. Thus
+$\|bp\|_2\le M\|p\|_2$ and $|b|\le M$ almost everywhere by density.
+For two strong families $A_D,B_D$ approximate $A_D$ by a fixed
+test $A_0$ in $|\cdot|_D$. The product error is at most
+$M|A_D-A_0|_D$. Now approximate $B_D$ with $A_0$ held fixed.
+The corresponding symbol errors obey the same bounds with the
+fixed test's supremum norm in the second step. This includes
+mixed angular and diagonal tests. Adjoint passes to complex
+conjugation by isometry. Taking the inner product with the identity
+gives $D^{-1}\tr(A_D B_D)\to\int ab$. A Hermitian symbol is real.
+For $0\le X_D\le1$, the operator bound for $2X_D-1$ yields
+$0\le X\le1$. Uniform polynomial approximation on this interval
+therefore applies on both sides.
+
+\clearpage
+\subsection*{Extraction and moving centers}
+\topic{Diagonal compactness}For a fixed integer $a$, extend the
+entries $X_{m+a,m}$ by zero and let $f_D$ take these values on
+$[m/D,(m+1)/D)$. Its squared $L^2$ translation error at $k/D$
+is bounded by $|[X_D,W^k]|_D^2$ on the bilateral lattice by
+restricting the sum to one diagonal. At $(k+t)/D$, $0\le t\le1$,
+the squared error is the convex combination of those at $k/D$
+and $(k+1)/D$ with weights $1-t,t$, by splitting each cell.
+Negative translations give the same error as their opposites.
+The variance identity bounds the squared error of replacement by
+averages on cells of width $\ell$ by
+\[
+ \frac1{2\ell}\int_{-\ell}^{\ell}
+              \|f_D(\cdot+y)-f_D\|_2^2\dd y .
+\]
+Lemma~\ref{lem:uniform} makes the limiting upper bound vanish with
+$\ell$. For fixed $\ell$ only finitely many cells intersect the
+common support bound. Extract on shrinking meshes and all fixed
+diagonals, then use diagonal-index tightness as in section~\ref{part5}.
+
+\topic{Comparing two centers}At each size order the centers as
+in section~\ref{part6}. On their union let $B$ be the graph map
+there, $\Pi_o$ the projection for the larger center and $\Pi_n$
+that for the smaller. Then $(1-\Pi_n)B\Pi_o=0$, so
+\[
+ \|\Pi_nB(1-\Pi_o)\|_{\HS}^2
+ =\tr(\Pi_nBB^*)-\tr(\Pi_oB^*B)=o(D).
+\]
+Indeed the ranks agree and both products of $B$ with its adjoint
+are identity modulo $\simeq$ since $\delta=O(1)$ and the scalar
+has modulus $e^{\delta/D}$. Thus $\Pi_nB-B\Pi_o\simeq0$. Its
+upper left block is the difference of the two corners.
+
+On the union each endpoint moves by $O(1)$ labels, changing the
+exponential tail estimates in section~\ref{part6} by at most
+$e^{O(d/D)}=O(1)$. Compressing back therefore preserves the corner
+on the common labels up to $o(1)$ in operator norm. Padding
+the remaining boundedly many rows and columns by zero costs
+$O(1)$ in Hilbert--Schmidt norm by contractivity. This proves
+the claim even when the centers change order infinitely often.
+
+\newpart{The interior transport estimate}\label{app:moves}
+Take $h_D=k/D\to h\in(0,1)$, $\Delta(u)=g\cot(\pi u)/(2\pi)$.
+In the following lemma $x$ is the source angle, $p$ the source
+frequency, and the target has coordinates $(x+t,p+\xi(x))$.
+
+\begin{lemma}\label{lem:move}
+Let $M_i$ be uniformly bounded with strong symbols $m_i$
+supported in $|p|<C-1-\epsilon$ for some $\epsilon>0$.
+Extend the symbols by zero. For $B=W^k,L_k,L_k^t$,
+\[
+ \lim D^{-1}\tr(M_1 B^*M_2B)
+ =\int m_1(x,p)\,m_2(x+t,p+\xi(x))\,w_0(x)\dd x\dd p .
+\]
+For $W^k$ take $(t,\xi,w_0)=(0,h,1)$. For $L_k,L_k^t$
+take $t=h$, $w_0=e^{2h}\ind_{0<x<1-h}$, with respective increments
+$\xi=h+\Delta(x+h)-\Delta(x)$ and $-\xi$.
+\end{lemma}
+
+\noindent\emph{Proof.}
+Start with $M_i=W^{j_i}a_i(N/D)$ for fixed integer $j_i$ and
+smooth compactly supported $a_i$ inside the stated margin.
+Each test acts within $J$ on the full lattice for large $D$.
+Write $P=P_J$ and let $\mathcal R_k$ be the bilateral factor
+following $W^k$ in $L_k$, including $Q_k$. With bilateral $W$,
+\[
+ PW^k\mathcal R_kP-EL_kE^*=PW^k(I-P)\mathcal R_kP .
+\]
+The right side has only the bottom $k$ target rows, which both
+sides of $M_2$ avoid. Transposing gives
+\[
+ P\mathcal R_k^t Z^kP-EL_k^t E^*=P\mathcal R_k^t(I-P)Z^kP .
+\]
+Only the bottom $k$ source columns survive here, avoided on both
+sides of $M_1$. The ratio in $\mathcal R_k^t$ is analytic in $W$,
+so paths leaving above $J$ cannot return. Outer projections are
+adjacent to the tests and the diagonal translation preserves $J$.
+
+On the circle write $(Bf)(x+t_D)=b_D(x)f(x)$ for these bilateral
+moves. Set
+\[
+ m_D(x)=\lambda_k f(e^{-2\pi\mi(x+h_D)})/f(e^{-2\pi\mi x}),
+\]
+where $f$ here is the analytic power of section~\ref{part2}.
+The pairs $(t_D,b_D(x))$ are respectively
+\[
+ (0,e^{2\pi\mi kx}),\quad
+ (h_D,e^{2\pi\mi k(x+h_D)}m_D(x)),\quad
+ (h_D,e^{-2\pi\mi kx}m_D(-x-h_D)).
+\]
+Off strips at $0,1-h_D$ the modulus is constant on each arc.
+The phase derivative divided by $2\pi D$ converges to the indicated
+increment on the surviving arc by differentiating the log sine.
+On the other arc the modulus tends to zero. For fixed $\lambda$,
+\[
+ \overline{b_D(x)}\,b_D(x+\lambda/D)
+ \ \longrightarrow\ w_0(x)e^{2\pi\mi\lambda\xi(x)}
+\]
+almost everywhere. The absolute bound is $e^2$.
+
+\newpart{Taking the trace and localizing the tests}\label{app:trace}
+Use the Fourier convention $a(p)=\int\widehat a(\lambda)
+e^{2\pi\mi\lambda p}\dd\lambda$. For the smooth tests of
+Lemma~\ref{lem:move}, expand the trace as
+\[
+ D^{-1}\sum_n a_1(n/D)\langle B e_n,M_2 B e_{n+j_1}\rangle .
+\]
+After Fourier inversion of $a_2$, the integrand against
+$\widehat a_2(\lambda)\dd\lambda$ is exactly the product of
+\begin{align*}
+ &D^{-1}\sum_n a_1(n/D)e^{2\pi\mi\lambda(n+j_1)/D},\\
+ &\int_0^1 e^{2\pi\mi(j_1 x+j_2(x+t_D))}
+        \overline{b_D(x)}b_D(x+\lambda/D)\dd x .
+\end{align*}
+The first line is a bounded Riemann sum with limit
+$\int a_1(p)e^{2\pi\mi\lambda p}\dd p$. The second has the
+pointwise-in-$\lambda$ limit from Appendix~\ref{app:moves}.
+Their product is bounded independently of $\lambda,D$.
+Thus $\widehat a_2\in L^1$ suffices. Equivalently one may first
+discard $|\lambda|>R$ at cost $O(\int_{|\lambda|>R}|\widehat a_2|)$.
+Taylor convergence off fixed strips is uniform on the remaining
+compact set. Inverting again gives the claimed integral.
+
+\topic{Extension to strong tests}Multiplying an angular amplitude
+by a bounded cutoff supported on strips of total width $\delta$
+costs $O_C(\sqrt\delta)$ in $|\cdot|_D$ by Appendix~\ref{app:strong}.
+For a replacement of one test in the normalized trace the error
+is bounded by $|M_i-\widetilde M_i|_D\,|M_{3-i}|_D\,\|B\|^2$.
+Smooth sums supported with a slightly smaller margin approximate
+the symbols in $L^2$, and hence the matrices in limiting $|\cdot|_D$
+by the strong-symbol isometry. The same bound passes to the integral
+by Cauchy--Schwarz and the unit Jacobian. This proves the lemma.
+\hfill$\square$
+
+\topic{Application to the extreme sets}For a compact source patch
+away from both seams in section~\ref{part9}, enlarge $C$ to include
+its image with margin. Insert a smooth frequency cutoff $J_t$
+supported with margin and equal to one on the image. With patch
+test $M$, multiply the operator in the norm estimate on the left
+by $J_t$ and on the right by $M$. The squared trace has tests
+\[
+ M_2=(1-X_D)^{1/2}J_t^2(1-X_D)^{1/2},\quad
+ M_1=b_\epsilon(X_D)MM^*b_\epsilon(X_D).
+\]
+Both symbols have the required supports by the product rule.
+In section~\ref{part10} both finite-gain filters already supply them.
+No assertion about a trace with two unrestricted identity tests
+is needed.
+
+\newpart{Transferring a plane-wave test}\label{app:boundary}
+\subsection*{Real arguments and the choice of cylinder}
+Let $\mathcal J$ denote the isometry from the cell to the half-line
+in section~\ref{part12}, and let $\mathcal P_c$ be the projection on
+the gauged graph on the cell. Then
+$\mathcal P=\mathcal J\mathcal P_c\mathcal J^*$. A real plane wave
+does not belong to the half-line Hilbert space. Instead use
+\[
+ B_z c(t)=
+ \frac{\sqrt{1-e^{-2d}}}{1-e^{-d-2\pi\mi D\bar z}}\,
+               e^{-2\pi\mi D\bar z t}c,\qquad 0<t<1.
+\]
+For $\Im z>0$ this equals $\mathcal J^*V_z c$ by summation.
+It is continuous down to the real line in cell norm, and
+$\|B_x\|^2\le(1+e^{-d})/(1-e^{-d})$ there. Thus the exact
+definition in (13) is
+\[
+             \mathcal Q_D(P)=B_{P+h}^*\mathcal P_c B_P .
+\]
+The two arguments are distinct. The kernel in (11) has a finite
+limit there, justifying passage to the boundary in that identity.
+
+\topic{Order of the nodes}For fixed $D,d$ the summable factor
+estimate in section~\ref{part12} is uniform on compact subsets
+of $\Im z>-\gamma$. Each factor is unitary on the real axis,
+hence so is the locally uniform limit. Different enumerations
+give the same closed span and the same projection. Hence (11)
+gives the same $\Theta(z)\Theta(w)^*$ above the line. Fix a
+nonnodal $w$ where both matrices are invertible by the determinant
+product. The equality at $(w,w)$ gives a constant right unitary
+factor there, and the equalities at $(z,w)$ give that same factor
+for every $z$. This factor conjugates $R_D$ and preserves its trace.
+For a split list one can first take the increasing limit on one
+sublist and then add finitely many factors by (11). The subproduct
+determinant is nonzero at each unused node by summability, so
+$\Theta(\zeta)^*c\ne0$ at each update.
+
+\topic{Order of limits}First extract a single subsequence on the
+original cylinder and all larger integer cylinders by diagonal
+extraction. The extension estimate gives agreement on all overlaps.
+Retain this subsequence when extracting the primitives. Only then
+choose a cutoff and an integer cylinder containing its frequency
+range with margin. With both fixed, take $D\to\infty$ first.
+The $O(\sqrt\eta)$ cost of the angular cutoff follows from the
+cell bound above, independently of this cylinder. Thus one can
+shrink $\eta$ last even when the required radius diverges.
+\clearpage
+\subsection*{From the cell to the finite labels}
+Here $P$ is real momentum. We give the details of the limit in
+section~\ref{part14}. Let $\chi$ be its fixed smooth cutoff and
+let $\psi$ be smooth with compact support. For the input put
+$\phi_P(u)=\chi(u)\bar w(u)e^{2\pi\mi DPu}$ and recall $h=1/D$.
+Work at center zero.
+
+\topic{Restriction to labels}On $\supp\chi$ and the compact set
+of momenta including a small enlargement, the angular derivative
+of the phase of $\bar w e^{2\pi\mi DPu}$ has modulus at most $AD$.
+Choose a fixed integer cylinder radius $C>8+A$ before letting
+$D$ grow. In a Fourier coefficient at $|n|>CD$, subtracting
+$2\pi nu$ from the phase gives derivative bounded below in
+modulus by a fixed multiple of $|n|$. Its next two derivatives
+are $O_\chi(D)$. Twice integrating by parts bounds the coefficient by
+$O_\chi(|n|^{-2}+D|n|^{-3}+D^2|n|^{-4})=O_\chi(n^{-2})$
+uniformly over that compact set. Both waves lose
+$O_\chi(D^{-3/2})$ in norm. Since their norms are bounded by one,
+the extension estimate of Appendix~\ref{app:strong} replaces the
+infinite block pairing by $\langle E^*\phi_{P+h},X_D E^*\phi_P\rangle$
+with uniform $o(1)$ error. The geometric extension factors discarded
+here differ from one by $O(e^{-d})$. At fixed cutoff the error is bounded by
+\[
+ 2K_\chi D^{-3/2}+\|\mathcal E^*\Pi_\infty\mathcal E-\Pi\|+O(e^{-d})=o(1).
+\]
+Section~5 identifies the center-zero symbol with the extracted one.
+That comparison applies in the integrated trace by Cauchy--Schwarz,
+without asserting pointwise control on individual waves.
+
+\topic{The integrated test}Integrating against $\psi(P)\dd P$
+gives $D^{-1}\tr(X_D E^*\mathcal B_D E)$, where
+\[
+ \mathcal B_D=\int \widehat\psi(\lambda)
+       M_{\chi\bar w}\,\mathcal T_{\lambda/D}\,
+       M_{w\chi e^{-2\pi\mi u}}\dd\lambda .
+\]
+Indeed the kernel of $\phi_P\phi_{P+h}^*$ contains
+$e^{2\pi\mi DP(u-u')}e^{-2\pi\mi u'}$. Substitute frequency $DP$
+and use line Fourier inversion. Here $\mathcal T_s f(u)=f(u+s)$
+uses zero extension. Each compressed integrand without its scalar
+weight has norm at most one.
+
+For fixed $\lambda$, translation between the cutoffs becomes
+periodic for large $D$. The compressed integrand is then an
+angular multiplier compressed to $J$ times $e^{2\pi\mi\lambda N/D}$.
+The angular factor converges in $L^2$ by bounded convergence to
+$\chi^2 e^{-2\pi\mi u}e^{2\pi\mi\lambda\Delta(u)}$, since
+$(\log(2\sin\pi u))'=\pi\cot\pi u$. Appendix~\ref{app:strong}
+therefore gives an admissible strong test for each $\lambda$.
+
+\newpart{Measure and endpoint details}\label{app:measure}
+\topic{Completing the boundary limit}The normalized traces in
+Appendix~\ref{app:boundary} are bounded by $|J|/D$ before weighting.
+Integrate their limits using $\widehat\psi\in L^1$. This yields
+\[
+ \int X(u,p+\Delta(u))\chi^2(u)e^{-2\pi\mi u}
+                  \psi(p+\Delta(u))\dd u\dd p ,
+\]
+where $X$ is written in the real momentum coordinates. Enlarge $C$
+at the outset to include the indicated support in $p$. For output,
+conjugate the gauge, replace the block by $1-\bar X_D$, and put
+$P=p-\Delta(v)$. Entrywise conjugation fixes the real shift matrix and conjugates
+the diagonal coefficient of each test, so a real symbol reflects
+in angle alone. The reflected symbol is $X(1-v,P)$.
+After these changes of variable one can let $\chi$ approach one.
+The discarded part of the original pairing is $O(\sqrt\eta)$ by
+Cauchy--Schwarz, uniformly in $D$. Agreement on overlaps lets one
+choose the larger cylinder anew at each cutoff.
+
+\topic{Determining measures}All subsequences used for the symbol
+calculus were chosen for $X_D$ on countably many cylinders. No
+further extraction is needed for any fixed real shift or any
+specific choice $k=\lfloor hD\rfloor$ with $0<h<1$. The products
+in section~\ref{part10} give all characters
+$e^{2\pi\mi(ju-rP)}$ for $j\in\bbZ$, $r\in\bbR$. Their equality
+against two finite measures gives equality against each angular
+monomial times a compactly supported smooth function of $P$ by
+Fourier inversion. Such sums determine finite measures. The same
+argument applies after polarization in section~\ref{part11}.
+Choose Borel versions of the symbols and gains on their domains.
+The exceptions in (9) are measurable by composition with translations
+and fractional part. Every fixed $h$ has null section, which is
+enough for Fubini. On the mixed interval the reflection in (8)
+preserves $P$ and its integer label, taking $v$ to $1-u$.
+
+\topic{Endpoint representatives}Monotonicity statements for
+indicators hold off a common null set for rational increments.
+Convolving on smaller interior intervals and using continuity
+gives the inequalities for real increments there. Take Lebesgue
+points to recover the almost-everywhere sections. For either
+endpoint $f=a,b$ the rational bounds
+$0\le f(P)-f(P+h)\le h$ yield the same bounds for its smooth
+convolutions at every real $h>0$. A locally uniform subsequential
+limit is the unique continuous representative since the convolutions
+also converge locally in $L^1$. The bounds in (6) first enclose
+each endpoint between $\Delta^{-1}(P+1)$ and $\Delta^{-1}(P-1)$
+almost everywhere. These continuous barriers, and then the
+reflection identity, apply everywhere.
+
+\clearpage
+\subsection*{Sections and the single offset on each component}
+\begin{lemma}\label{lem:sections}
+For almost every $P$, the set $\{0<X<1\}$ on that section agrees
+up to null sets with $(a(P),b(P))$, where
+$0<a(P)\le b(P)<1$ for the continuous representatives.
+\end{lemma}
+\noindent\emph{Proof.}
+Apply the rational closure inequalities of section~\ref{part9}
+twice, increasing $u,V$ by the same positive rational amount.
+The translated null sets are still null. Changing variables to
+$(u,P)$ and using Fubini gives, for almost every $P$, all rational
+increments simultaneously, each for almost every $u$.
+Convolving the indicator of $X=1$ in $u$ on smaller intervals
+gives continuous nondecreasing functions, first for rational
+increments and then for all increments. The indicator of $X=0$
+gives nonincreasing ones. At Lebesgue points the limits retain
+this order. The lengths of the initial zero set and final one
+set give measurable $a$ and $1-b$, with $a\le b$ by disjointness.
+The endpoint argument above now applies. The two strict barriers
+in $(0,1)$ imply $b-a<1$ everywhere. \hfill$\square$
+
+\topic{No crossing}Suppose the open representative contains
+$(u_0,P_0)$ with $u_0+P_0=N\in\bbZ$. Take a square about that
+point inside the set. For a sufficiently small fixed rational $h>0$,
+\[
+ |u-u_0|<h/4,\qquad N-3h/4<u+P<N-h/4
+\]
+give positive area with both $(u,P)$ and $(u,P+h)$ inside the
+square. Yet $\{u+P\}+h>1$, contradicting (9).
+
+\topic{Removing dependence on the row}Fix one component $I$
+of positive width and its integer $n$ from section~\ref{part11}.
+At fixed $u$, admissible $P\in I$ form an interval since $a,b$
+are nonincreasing. Its length is at most one since
+$n<u+P<n+1$. By Fubini in (9) and the unit Jacobian of $(P,h)\mapsto(P,P+h)$,
+almost every pair of its points
+has equal values of $\log\sigma-P$. Thus this difference is
+$c(u)$ almost everywhere there. One can take a measurable choice
+by averaging its arctangent on the interval and inverting.
+
+The linear change with translation $(u,P)\mapsto(u,u')$,
+$u'=1+n-P-u$, has absolute Jacobian one and maps the open strip
+homeomorphically to a connected open set. Reflection (8) preserves
+the strip up to null sets. Indeed on each section its interval
+reflects onto itself up to null sets for almost every $P$, hence
+exactly by continuity of the endpoints. Thus $c(u)=c(u')$ almost
+everywhere on the image. On any open rectangle $A\times B$ in
+the image, Fubini makes $c$ a single constant almost everywhere
+on $A\cup B$. Cover by countably many such rectangles with rational
+endpoints. Overlaps have positive area and connectedness makes
+the overlap graph connected. The constants therefore agree.
+Adding $n$ gives the claimed constant for $\log\sigma-(v-u)$.
+
+\newpart{Convergence up to the real line}\label{app:real}
+The proof only needs the weak boundary limit. Here is a stronger
+check for the full lattice of section~\ref{part13}. On a subsequence
+where the primitives converge as there, $T_D$ itself converges to
+$T$ uniformly on compact subsets of the closed upper half-plane.
+
+\topic{A thin strip}Recall $h=1/D$ and $\gamma=d/(2\pi D)$, bounded
+away from zero. For $y\ge0$ the matrix product gives
+\[
+ \|\Theta'(x+\mi y)\|
+ \le\sum_{n\in\bbZ}\frac{2\gamma}{(x-nh)^2+(\gamma+y)^2}
+ \le 4/\gamma+2\pi D.
+\]
+Indeed differentiate any finite product. All the other factors
+are contractions. Keep the nearest node on each side and use the
+integral bound for the remaining terms, then pass to the limit.
+Thus on $0\le y\le D^{-2}$ the matrix is $O(D^{-1})$ from its
+unitary value at $x$. Its inverse has norm at most two eventually.
+Differentiating the shift formula gives $|T_D'|=O(D)$ on this strip.
+
+\topic{An analytic approximation}Fix $R>1$ and $L=R+1$. On the
+upper arc of $|w|=L$ take $G_D(w)=T_D(w)$ and on the lower arc
+take $G_D(w)=\overline{T_D(\bar w)}$. Define
+\[
+ H_D(z)=\frac1{2\pi\mi}\oint_{|w|=L}\frac{G_D(w)}{w-z}\dd w .
+\]
+The functions $H_D$ and their first derivatives are uniformly
+bounded on $|z|\le R+1/2$. Summing the Cauchy integrals on the
+two half-disks, for $\Im z>0$ inside the circle we get
+\[
+ T_D(z)-H_D(z)=\frac1{2\pi\mi}
+ \int_{-L}^L\frac{2\mi\Im T_D(x)}{x-z}\dd x .
+\]
+On $|z|\le R+1/2$, $\Im z\ge D^{-2}$, this costs
+$O_R((\log D)/D)$ by the boundary estimate in section~\ref{part13}.
+For smaller nonnegative heights on $|z|\le R$, compare vertically
+to height $D^{-2}$. The derivative bounds cost just $O_R(D^{-1})$.
+
+The primitives give convergence of $T_D$ on the open upper
+half-plane by differentiation. Hence every subsequential analytic
+limit of $H_D$ is $T$ by uniqueness. This proves the assertion.
+By sections~15--16, for $q\le1$ the identified trace is unique, so convergence holds
+without extraction. Even when $q>1$ every limit has $T(0)=-1$.
+Consequently the full sequence satisfies
+\[
+ T_D(0)\longrightarrow\cos\!\big(\pi\min\{\sqrt q,1\}\big).
+\]
+The error above compares $T_D$ to $H_D$, giving no rate to $T$.

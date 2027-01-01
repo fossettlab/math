@@ -1,5 +1,9 @@
 # Study history
 
+## Joint limit for chirps
+
+[Chirp crossover](preprints/chirp-crossover/paper.pdf) treats simultaneous growth of the horizon and transition order. The earlier chirp memory paper takes successive limits. Its Lean results do not cover this joint limit.
+
 ## Companion preprints under review
 
 - [Chirp memory](preprints/chirp-memory/paper.pdf) resolves the sequence of memory transitions for a truncated sweep. The sampled quadratic result takes the large-horizon limit first.

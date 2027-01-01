@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        study: [streaming-sar, chirp-memory, hankel-dilations]
+        study: [streaming-sar, chirp-memory, hankel-dilations, chirp-crossover]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

@@ -9,6 +9,7 @@ We study mathematical questions that arise in collecting and interpreting geospa
 | [Streaming SAR](preprints/streaming-sar/paper.pdf) | How much of an echo must a radar processor retain? | [Methods](preprints/streaming-sar/METHODS.md) |
 | [Chirp memory](preprints/chirp-memory/paper.pdf) | How does tighter error tolerance change memory requirements? | [Methods](preprints/chirp-memory/METHODS.md) |
 | [Dilated filters](preprints/hankel-dilations/paper.pdf) | How much memory can a clock save? | [Methods](preprints/hankel-dilations/METHODS.md) |
+| [Chirp crossover](preprints/chirp-crossover/paper.pdf) | When do later transitions disappear? | [Methods](preprints/chirp-crossover/METHODS.md) |
 
 ## How much does a radar have to remember?
 
@@ -26,7 +27,15 @@ The paper is a research preprint awaiting independent human review. The main the
 
 These companion preprints have written proofs and await independent human review. [Lean proves Theorem 1 for quadratic chirps](lean/companions/README.md#the-three-limits) from the sampled taps. The strict singular-value count, the least memory with continuous prefix encoders and the least stationary linear memory all have the same limiting fraction at every transition and between transitions for fixed power laws. For [arbitrary vanishing tolerances](lean/companions/README.md#arbitrary-tolerances-in-section-5), all three follow the same series in equation (6), even when the fractions oscillate. [Equation (7)](lean/companions/README.md#later-transitions-in-section-6) gives a common triangular shape for later transitions. For the sampled quadratic chirp the horizon tends to infinity before the order of the transition. The [finite integer certificate](preprints/chirp-memory/METHODS.md) has a separate verifier. For [dilated filters](lean/companions/README.md#dilated-filters), Lean checks the zero-state threshold, the stationary lower bound and the 26-slot processor. The general nonlinear dilation proof still assumes the prime cyclic sphere theorem. Both companions study mathematical filters and make no new radar measurements.
 
+## When does a chirp transition disappear?
+
+[The finite-ratio crossover for a sampled chirp](preprints/chirp-crossover/paper.pdf) studies what happens when the recording length and transition order grow together. A small change in tolerance exposes fewer modes as the recording gets shorter relative to the order. The paper gives the limiting curve and the threshold at which its peak disappears. It concerns singular values and gives no processor construction.
+
+The written proof awaits independent human review. The [reproduction guide](preprints/chirp-crossover/METHODS.md) covers the finite checks and their limits. The crossover theorems have no Lean verification.
+
 ## Tool and computational resource disclosure
+
+Claude Fable 5.2 reviewed the crossover proof.
 
 OpenAI Codex contributed to the arguments, text, software and computational checks. Claude Fable 5.2 contributed ideas and adversarial reviews for the companion papers. The methods for [streaming radar](preprints/streaming-sar/METHODS.md), [chirps](preprints/chirp-memory/METHODS.md) and [dilated filters](preprints/hankel-dilations/METHODS.md) describe the computational environments, checks and limitations. Total costs and energy use are unknown.
 

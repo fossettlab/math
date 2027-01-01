@@ -2,9 +2,9 @@
 
 ## Signal processing
 
-All three preprints await independent human review. The [proof index](lean/README.md)
+All four preprints await independent human review. The [proof index](lean/README.md)
 lists the build targets. The streaming results have finite Lean bounds.
-The chirp proof starts from the original quadratic taps. The nonlinear
+The chirp memory proof starts from the original quadratic taps. The nonlinear
 dilation lower bound uses a prime cyclic sphere hypothesis in Lean.
 
 ### Minimum Streaming State for Sampled Oscillatory Filters
@@ -40,3 +40,11 @@ Fossett Laboratory
 - [Periodic schedules](preprints/hankel-dilations/check_periodic.py) and [exact table calculations](preprints/hankel-dilations/check.py)
 - [Build and replication instructions](preprints/hankel-dilations/METHODS.md)
 - [Relation to earlier work](preprints/hankel-dilations/RELATED.md) and [BibTeX citation](preprints/hankel-dilations/citation.bib)
+
+### The finite-ratio crossover for a sampled chirp
+
+Fossett Laboratory
+
+- [Preprint](preprints/chirp-crossover/paper.pdf) and [LaTeX source](preprints/chirp-crossover/paper.tex)
+- [Operator proof](preprints/chirp-crossover/proof-details.tex), [sampled comparison](preprints/chirp-crossover/sampled-comparison.tex) and [uniform estimates](preprints/chirp-crossover/uniform-estimates.tex)
+- [Reproduction and verification scope](preprints/chirp-crossover/METHODS.md) and [BibTeX](preprints/chirp-crossover/citation.bib)
